@@ -3,6 +3,7 @@ h3. Compiler output/runtime
 Roughly in prioritized order, with higher priority first:
 
 * implement finally
+* implement getter and setter functions for IE 9 (different Syntax than FF & Co, following the new ECMA standard)
 * implement getter and setter functions for IE < 9 (that's a tough one, but now possible\!)
 * add implicit type casts: var x:int = 5.5
 * generate code for @as@ statement: return null if not @is@ 
