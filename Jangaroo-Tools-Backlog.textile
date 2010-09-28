@@ -42,7 +42,7 @@ function(){var Event=/*
 ** run them inside all target browsers (e.g. with Selenium)
 
 
-h4. Done
+*Done:*
 
 * default values for uninitialized fields. Only untyped fields should be initialized with @undefined@!
 * anonymous function binding to @this@ through renaming it to @$this@ (a local variable copy of @this@) => one apply less, no more tampering with Function.prototype 
@@ -57,7 +57,7 @@ h3. Libraries
 
 * add AsDoc for all standard AS3 classes. Adobe-Reference-AsDoc-Screenscraping tool?
 
-h4. Done
+*Done:*
 
 * now that statics of superclass are in scope, remove several patches from FlexUnit, then
 * update to latest FlexUnit (now much simpler because of few remaining patches) => there is no newer FlexUnit 0.9. FlexUnit 4 uses annotations and stuff and is out of scope for now.
