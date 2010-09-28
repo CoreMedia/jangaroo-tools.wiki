@@ -1,0 +1,96 @@
+h2. Compiler output/runtime
+
+* implement finally
+* implement getter and setter functions for IE < 9 (that's a tough one, but now possible\!)
+* add implicit type casts: var x:int = 5.5
+* generate code for @as@ statement: return null if not @is@ 
+* check semantics of @as@ for primitive types (any coercions?)
+* initialize typed local variables with default values depending on type. Do it right after the begin brace of the current function block (possible optimization: use simple flow analysis to determine whether initialization is necessary: first read before first write)
+* remove parentNode, change return type of analyze() to void
+* assign imported classes to variables defined on class level to get rid of fully qualified access, in order to a) reduce dereferencing and b) keep generated code closer to source code (see code example below)
+* exploit the now known inheritance hierarchy/depth to simplify private members in runtime => think about "binary" compatibility after framework refactorings
+* understand and fix method overriding between interfaces (see UI-Toolkit's RemoteBean)
+* understand and fix if override keyword is needed / allowed when overriding Object methods
+* allow other primary declaration types than class, e.g. package-scoped functions, variables, and constants.
+* allow static code blocks without blocks (i.e. without braces)
+
+code example for new import runtime syntax:
+```as3
+   import flash.events.Event;
+   import flash.events.TimerEvent;
+   import flash.utils.Timer;
+   import flexunit.framework.Assert;
+   import flexunit.foo.*;
+```
+becomes
+```as3
+function(){var Event=/*
+   import */flash.events.Event, TimerEvent=/*
+   import */flash.events.TimerEvent, Timer=/*
+   import */flash.utils.Timer, Assert=/*
+   import */flexunit.framework.Assert, Foo=/*
+   import */flexunit.foo.Foo, Bar=flexunit.foo.Bar;
+
+   // function body uses Event, TimerEvent, ...
+}
+```
+
+* compiler/runtime unit tests: 
+** write them in AS3 (strip down FlexUnit 3?) and run them with both Jangaroo runtime inside Rhino and with Flex/Flash runtime 
+** run them inside all target browsers (e.g. with Selenium)
+
+
+h3. Done
+
+* default values for uninitialized fields. Only untyped fields should be initialized with @undefined@!
+* anonymous function binding to @this@ through renaming it to @$this@ (a local variable copy of @this@) => one apply less, no more tampering with Function.prototype 
+* add "local" classes, i.e. class declarations that can only be used inside the same file. These come after the package block and may not be public.
+* get rid of with statements around all class members 
+* automatic method binding for all cases  (well, not really all cases, but we'd need for type inference)
+* special treatment of built-in "Error" class: @Error("foo")@ always creates new object. Let runtime use special Error super constructor call. 
+* do not blindly package src/main/joo-api, because compilation errors are detected late (only when using the API). solved by adding joo-api to the classpath, so that the module can use its own API.
+
+
+h2. Libraries
+
+* add AsDoc for all standard AS3 classes. Adobe-Reference-AsDoc-Screenscraping tool?
+
+h3. Done
+
+* now that statics of superclass are in scope, remove several patches from FlexUnit, then
+* update to latest FlexUnit (now much simpler because of few remaining patches) => there is no newer FlexUnit 0.9. FlexUnit 4 uses annotations and stuff and is out of scope for now.
+
+h2. Maven Integration
+
+Provide option to package test classes in separate artifact with tests classifier (see jar plugin).
+
+Add Maven archetypes:
+* jangaroo-basic  (hello world)
+* jangaroo-webapp (multi-module)
+* jangaroo-lib    (multi-module?)
+
+h2. Jangaroo Website
+
+Replace Download Page by Link to GitHub
+
+IDEA Tipps'n'Tricks
+* Flex plugin required
+* useful inspection settings
+* workarounds (e.g. Maven artifact update problem)
+
+Mention Hudson Plugin
+
+Write introductions to Jangaroo Libraries:
+* jangaroo-browser
+* xmlhttprequest
+* jooflash
+* jooflexframework
+* joounit
+* Ext JS
+** ext-as
+** ext-core
+** ext-all
+* CKEditor:
+** ckeditor
+** ckeditor-ext
+** ckeditor-ext-develop
