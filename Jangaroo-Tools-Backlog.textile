@@ -26,7 +26,7 @@ Code sample for new import runtime syntax (see above) :
    import flexunit.foo.*;
 ```
 becomes
-```as3
+```js
 function(){var Event=/*
    import */flash.events.Event, TimerEvent=/*
    import */flash.events.TimerEvent, Timer=/*
