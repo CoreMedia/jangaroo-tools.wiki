@@ -1,4 +1,6 @@
-h2. Compiler output/runtime
+h3. Compiler output/runtime
+
+Roughly in prioritized order, with higher priority first:
 
 * implement finally
 * implement getter and setter functions for IE < 9 (that's a tough one, but now possible\!)
@@ -6,15 +8,15 @@ h2. Compiler output/runtime
 * generate code for @as@ statement: return null if not @is@ 
 * check semantics of @as@ for primitive types (any coercions?)
 * initialize typed local variables with default values depending on type. Do it right after the begin brace of the current function block (possible optimization: use simple flow analysis to determine whether initialization is necessary: first read before first write)
-* remove parentNode, change return type of analyze() to void
-* assign imported classes to variables defined on class level to get rid of fully qualified access, in order to a) reduce dereferencing and b) keep generated code closer to source code (see code example below)
+* AST: remove parentNode, change return type of analyze() to void
+* new import runtime syntax: assign imported classes to variables defined on class level to get rid of fully qualified access, in order to a) reduce dereferencing and b) keep generated code closer to source code (see code example below)
 * exploit the now known inheritance hierarchy/depth to simplify private members in runtime => think about "binary" compatibility after framework refactorings
 * understand and fix method overriding between interfaces (see UI-Toolkit's RemoteBean)
 * understand and fix if override keyword is needed / allowed when overriding Object methods
 * allow other primary declaration types than class, e.g. package-scoped functions, variables, and constants.
 * allow static code blocks without blocks (i.e. without braces)
 
-code example for new import runtime syntax:
+Code sample for new import runtime syntax (see above) :
 ```as3
    import flash.events.Event;
    import flash.events.TimerEvent;
@@ -40,7 +42,7 @@ function(){var Event=/*
 ** run them inside all target browsers (e.g. with Selenium)
 
 
-h3. Done
+h4. Done
 
 * default values for uninitialized fields. Only untyped fields should be initialized with @undefined@!
 * anonymous function binding to @this@ through renaming it to @$this@ (a local variable copy of @this@) => one apply less, no more tampering with Function.prototype 
@@ -51,16 +53,16 @@ h3. Done
 * do not blindly package src/main/joo-api, because compilation errors are detected late (only when using the API). solved by adding joo-api to the classpath, so that the module can use its own API.
 
 
-h2. Libraries
+h3. Libraries
 
 * add AsDoc for all standard AS3 classes. Adobe-Reference-AsDoc-Screenscraping tool?
 
-h3. Done
+h4. Done
 
 * now that statics of superclass are in scope, remove several patches from FlexUnit, then
 * update to latest FlexUnit (now much simpler because of few remaining patches) => there is no newer FlexUnit 0.9. FlexUnit 4 uses annotations and stuff and is out of scope for now.
 
-h2. Maven Integration
+h3. Maven Integration
 
 Provide option to package test classes in separate artifact with tests classifier (see jar plugin).
 
@@ -69,7 +71,7 @@ Add Maven archetypes:
 * jangaroo-webapp (multi-module)
 * jangaroo-lib    (multi-module?)
 
-h2. Jangaroo Website
+h3. Jangaroo Website
 
 Replace Download Page by Link to GitHub
 
