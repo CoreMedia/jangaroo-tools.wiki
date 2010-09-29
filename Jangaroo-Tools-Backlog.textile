@@ -42,16 +42,24 @@ function(){var Event=/*
 ** run them inside all target browsers (e.g. with Selenium)
 
 
-*Done:*
+h4. Done:
 
-* implement @finally@ correctly
+*Version 0.7.8-SNAPSHOT*
+* provide metadata / annotations at runtime
 * default values for uninitialized fields. Only untyped fields should be initialized with @undefined@!
-* anonymous function binding to @this@ through renaming it to @$this@ (a local variable copy of @this@) => one apply less, no more tampering with Function.prototype 
 * add "local" classes, i.e. class declarations that can only be used inside the same file. These come after the package block and may not be public.
-* get rid of with statements around all class members 
+
+*Version 0.7.2*
+* anonymous function binding to @this@ through renaming it to @$this@ (a local variable copy of @this@) => one apply less, no more tampering with Function.prototype 
+* get rid of @with@ statements around all class members 
+
+*Version 0.7.1*
 * automatic method binding for all cases  (well, not really all cases, but we'd need for type inference)
 * special treatment of built-in "Error" class: @Error("foo")@ always creates new object. Let runtime use special Error super constructor call. 
 * do not blindly package src/main/joo-api, because compilation errors are detected late (only when using the API). solved by adding joo-api to the classpath, so that the module can use its own API.
+
+*Version 0.7.0*
+* implement @finally@ correctly
 
 
 h3. Libraries
