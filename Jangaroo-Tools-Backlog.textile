@@ -2,7 +2,6 @@ h3. Compiler output/runtime
 
 Roughly in prioritized order, with higher priority first:
 
-* implement finally
 * implement getter and setter functions for IE 9 (different Syntax than FF & Co, following the new ECMA standard)
 * implement getter and setter functions for IE < 9 (that's a tough one, but now possible\!)
 * add implicit type casts: var x:int = 5.5
@@ -45,6 +44,7 @@ function(){var Event=/*
 
 *Done:*
 
+* implement @finally@ correctly
 * default values for uninitialized fields. Only untyped fields should be initialized with @undefined@!
 * anonymous function binding to @this@ through renaming it to @$this@ (a local variable copy of @this@) => one apply less, no more tampering with Function.prototype 
 * add "local" classes, i.e. class declarations that can only be used inside the same file. These come after the package block and may not be public.
