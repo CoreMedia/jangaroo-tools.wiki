@@ -6,7 +6,6 @@ Roughly in prioritized order, with higher priority first:
 * implement getter and setter functions for IE 9 (different Syntax than FF & Co, following the new ECMA standard)
 * implement getter and setter functions for IE < 9 (that's a tough one, but now possible\!)
 * add implicit type casts: var x:int = 5.5
-* generate code for @x as Y@ expression: @(x is Y ? x : null)@ 
 * initialize typed local variables with default values depending on type. Do it right after the begin brace of the current function block (possible optimization: use simple flow analysis to determine whether initialization is necessary: first read before first write)
 * AST: remove parentNode, change return type of analyze() to void
 * new import runtime syntax: assign imported classes to variables defined on class level to get rid of fully qualified access, in order to a) reduce dereferencing and b) keep generated code closer to source code (see code example below)
@@ -45,6 +44,7 @@ function(){var Event=/*
 h4. Done:
 
 *Version 0.7.8-SNAPSHOT*
+* generate code for @x as Y@ expression: @as(x,Y)@, where @as@ is implemented as @is(x,Y) ? x : null@ 
 * provide metadata / annotations at runtime
 * default values for uninitialized fields. Only untyped fields should be initialized with @undefined@!
 * add "local" classes, i.e. class declarations that can only be used inside the same file. These come after the package block and may not be public.
