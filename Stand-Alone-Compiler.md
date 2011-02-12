@@ -2,7 +2,7 @@ If you want to use Jangaroo without Maven, here is a step-by-step description of
 
 Lines starting with `>` are what you are supposed to type into a command shell, everything else is output.
 
-Instructions are for Windows; if you use Linux or OS X, you have to replace `\` by `/`, `%VAR%` by `$VAR` and `type` by `cat`. (It would be nice of you to submit a *nix version of this documentation!)
+Instructions are for Windows; if you use Linux or OS X, you have to replace `\` by `/`, `%VAR%` by `$VAR`, `;` inside `-classpath` by `:`, and `type` by `cat`. (It would be nice of you to submit a *nix version of this documentation!)
 
 1. You need a Java JRE 1.6
 2.  Download the following jars to a directory of your choice (say ...`\jooc`):  
@@ -36,13 +36,14 @@ usage: jooc [options] <file> ...`
 9. Now, compile net.jangaroo.example.HelloWorld (see [here](http://www.jangaroo.net/documentation/compiler/1636/cli.html) for documentation of all compiler parameters):
 ```bat
 >java -jar %JOOC%\jangaroo-compiler-0.8.1.jar -v -g source
-      -classpath %JOOLIBS%\jangaroo-browser-0.8.2.jar  
+      -classpath %JOOLIBS%\jangaroo-runtime-0.8.1.jar;%JOOLIBS%\jangaroo-browser-0.8.2.jar  
       -sourcepath joo -d webapp\joo\classes joo\net\jangaroo\example\HelloWorld.as
 -genarateapi: false
 -g option values:
 source=true
 lines=false
 Parsing src\main\joo\net\jangaroo\example\HelloWorld.as
+Parsing jooc\libs\jangaroo-runtime-0.8.1.jar!META-INF/joo-api/String.as
 Parsing jooc\libs\jangaroo-browser-0.8.2.jar!META-INF/joo-api/window.as
 writing file: 'src\main\webapp\joo\classes\net\jangaroo\example\HelloWorld.js'
 ```
