@@ -64,13 +64,10 @@ h4. Done:
 * implement @finally@ correctly
 
 
-h3. Libraries
+h3. Standard Classes Library
 
 *Done:*
-
 * add AsDoc for all standard AS3 classes. Adobe-Reference-AsDoc-Screenscraping tool!
-* now that statics of superclass are in scope, remove several patches from FlexUnit, then
-* update to latest FlexUnit (now much simpler because of few remaining patches) => there is no newer FlexUnit 0.9. FlexUnit 4 uses annotations and stuff and is out of scope for now.
 
 h3. Maven Integration
 
@@ -91,18 +88,3 @@ IDEA Tipps'n'Tricks
 * workarounds (e.g. Maven artifact update problem in IDEA 9)
 
 Mention Hudson Plugin
-
-Write introductions to Jangaroo Libraries:
-* jangaroo-browser
-* xmlhttprequest
-* jooflash
-* jooflexframework
-* joounit
-* Ext JS
-** ext-as
-** ext-core
-** ext-all
-* CKEditor:
-** ckeditor
-** ckeditor-ext
-** ckeditor-ext-develop
