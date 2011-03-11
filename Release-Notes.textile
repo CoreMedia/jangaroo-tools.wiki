@@ -1,0 +1,24 @@
+*Version 0.8.0*
+* exploit the now known inheritance hierarchy/depth to simplify private members in runtime. Compatibility after framework refactorings: when increasing dependency version number, you will rebuild your project, anyway.
+
+*Version 0.7.12*
+* change runtime compatibility check to accept the same runtime version only if the compiler version is the same or higher. This allows backwards-compatible extensions to the runtime API without having to increment runtime API version.
+* implement getter and setter functions for IE 9 (different Syntax than FF & Co, following the new ECMA standard)
+
+*Version 0.7.8*
+* generate code for @x as Y@ expression: @as(x,Y)@, where @as@ is implemented as @is(x,Y) ? x : null@ 
+* provide metadata / annotations at runtime
+* default values for uninitialized fields. Only untyped fields should be initialized with @undefined@!
+* add "local" classes, i.e. class declarations that can only be used inside the same file. These come after the package block and may not be public.
+
+*Version 0.7.2*
+* anonymous function binding to @this@ through renaming it to @$this@ (a local variable copy of @this@) => one apply less, no more tampering with Function.prototype 
+* get rid of @with@ statements around all class members 
+
+*Version 0.7.1*
+* automatic method binding for all cases  (well, not really all cases, but we'd need for type inference)
+* special treatment of built-in "Error" class: @Error("foo")@ always creates new object. Let runtime use special Error super constructor call. 
+* do not blindly package src/main/joo-api, because compilation errors are detected late (only when using the API). solved by adding joo-api to the classpath, so that the module can use its own API.
+
+*Version 0.7.0*
+* implement @finally@ correctly
