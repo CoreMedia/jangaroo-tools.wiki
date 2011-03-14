@@ -7,6 +7,8 @@
 *Version 0.8.1*
 * *Runtime:* Got rid of separate @publicConstructor@ that delegates to the supplied constructor function. Now, the initializing constructor is replaced directly by the supplied constructor function and all static members are attached to the new constructor. This eliminates the function call overhead that used to be there when constructing Jangaroo objects (runtime performance) and makes stack traces and JavaScript profiles more readable, since the supplied constructor function actually has the class name as function name. Instead of setting the "constructor" property on every single instance creation, we now set it in the corresponding prototype (like Ext JS does), which is more efficient.
 * *Runtime*: fix: @joo.classLoader.complete()@ callbacks might be called more than once in IE
+* *Runtime*: change: also allow @#joo.debug=true@ (not only @#joo.debug@) to activate single-class-loading debug mode
+* *Maven*: fix: when there is no @joo/<artifactId>.module.js@, but a @joo/<groupId>.<artifactId>.classes.js@, PackageMojo now correctly creates one loading the complete generated module code in non-debug mode.
 
 *Version 0.8.0*
 * Revamped modular build process. Stay tuned for extensive documentation.
