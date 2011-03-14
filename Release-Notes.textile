@@ -1,19 +1,29 @@
 *Version 0.8.2*
-* *Runtime:* fix @is@ (and thus @as@) for @int@ and @uint@
-* *Maven:* changed default of @properties@ goal to look for .properties files under @src/main/joo@ instead of @src/main/resources@. This is consistent with EXML, which also places files that generate AS3 code under @src/main/joo@.
+* *Compiler:* change: package all dependencies into compiler jar
 * *Compiler:* fix super invocation bug (occurred when using @super.x()@ without overriding method @x@)
 * *Compiler:* fix: absolute @[Embed(...)]@ paths were interpreted as relative to the current directory
+* *Runtime:* fix @is@ (and thus @as@) for @int@ and @uint@
+* *Runtime:* new: experimental support for embedding text resources (loaded via XHR)
+* *Maven:* changed default of @properties@ goal to look for .properties files under @src/main/joo@ instead of @src/main/resources@. This is consistent with EXML, which also places files that generate AS3 code under @src/main/joo@.
 
 *Version 0.8.1*
+* *Compiler:* fix: correct API code generation for namespaces and for constructors to make API stubs work with ASDoc
+* *Runtime:* fix: cleaned up and documented Jangaroo bootstrap API. Now debugging mode also works in IE, since we no longer use nester document.write() scripts
 * *Runtime:* Got rid of separate @publicConstructor@ that delegates to the supplied constructor function. Now, the initializing constructor is replaced directly by the supplied constructor function and all static members are attached to the new constructor. This eliminates the function call overhead that used to be there when constructing Jangaroo objects (runtime performance) and makes stack traces and JavaScript profiles more readable, since the supplied constructor function actually has the class name as function name. Instead of setting the "constructor" property on every single instance creation, we now set it in the corresponding prototype (like Ext JS does), which is more efficient.
 * *Runtime*: fix: @joo.classLoader.complete()@ callbacks might be called more than once in IE
 * *Runtime*: change: also allow @#joo.debug=true@ (not only @#joo.debug@) to activate single-class-loading debug mode
+* *Runtime*: fix helper classes in IE (broke in 0.8.0)
+* *Runtime*: change: complemented built-in classes and updated their ASDoc from the Adobe live docs
+* *Maven*: change: moved @jangaroo-lifecycle@ into @jangaroo-maven-plugin@. You have to remove @jangaroo-lifecycle@ from your Maven POM and add @<extensions>true</extensions>@ to the @jangaroo-maven-plugin@.
+* *Maven*: cleaned up Maven build process, especially configuration of (intermediate) output directories. Now, typical projects work with minimal configuration in pom.xml
+* *Maven*: fix: unit tests of modules with custom @*.module.js@ forgot to add it to @jangaroo-application.js@
 * *Maven*: fix: when there is no @joo/<artifactId>.module.js@, but a @joo/<groupId>.<artifactId>.classes.js@, PackageMojo now correctly creates one loading the complete generated module code in non-debug mode.
 
 *Version 0.8.0*
 * Revamped modular build process. Stay tuned for extensive documentation.
 ** target directory @scripts@ => @joo@
 ** custom JavaScript module code @scripts/jangaroo-module.js@ => @joo/<artifactId>.module.js@
+** all modules' custom JavaScript code @scripts/jangaroo-modules.js@ => @joo/jangaroo-application.js@ (also includes Runtime bootstrap!)
 ** generated JavaScript module code @scripts/<artifactId>.js@ => @joo/<groupId>.<artifactId>.classes.js@
 ** simple switch to debug via appending @#joo.debug@ to the Web app URL
 * *Compiler+Runtime:* exploit the now known inheritance hierarchy/depth to simplify private members in runtime. Compatibility after framework refactorings: when increasing dependency version number, you will rebuild your project, anyway.
