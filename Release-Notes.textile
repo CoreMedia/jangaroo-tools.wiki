@@ -2,9 +2,12 @@
 * *Compiler:* change: package all dependencies into compiler jar
 * *Compiler:* fix super invocation bug (occurred when using @super.x()@ without overriding method @x@)
 * *Compiler:* fix: absolute @[Embed(...)]@ paths were interpreted as relative to the current directory
+* *Compiler:* fix: in variable declaration @a:*=undefined@ without white-space, @*=@ was mistakenly parsed as the "multiply-and-assign" operator. To fix this, @:*@ is now parsed as a single token and handled as "any type". Note that @a: *= undefined@ still incorrectly produces a syntax error.
 * *Runtime:* fix @is@ (and thus @as@) for @int@ and @uint@
 * *Runtime:* new: experimental support for embedding text resources (loaded via XHR)
-* *Maven:* changed default of @properties@ goal to look for .properties files under @src/main/joo@ instead of @src/main/resources@. This is consistent with EXML, which also places files that generate AS3 code under @src/main/joo@.
+* *Maven:* change: default of @properties@ goal to look for .properties files under @src/main/joo@ instead of @src/main/resources@. This is consistent with EXML, which also places files that generate AS3 code under @src/main/joo@.
+* *Maven:* new: EXML Maven goal: @test-extxml@, bound to phase @generate-test-sources@, compiles @*.exml@ files in @${project.build.testSourceDirectory}@ into @target/generates-test-sources/joo@. Thus, you can write AS3 test code in EXML!
+* *Maven:* fix: do not re-compile production sources in goal @testCompile@, instead compile _generated_ test sources.
 
 *Version 0.8.1*
 * *Compiler:* fix: correct API code generation for namespaces and for constructors to make API stubs work with ASDoc
