@@ -1,3 +1,9 @@
+*Version 0.8.2*
+* fix @is@ (and thus @as@) for @int@ and @uint@
+* changed default of @properties@ goal to look for .properties files under @src/main/joo@ instead of @src/main/resources@. This is consistent with EXML, which also places files that generate AS3 code under @src/main/joo@.
+* fix super invocation bug (use @super.x@ without overriding @x@)
+* fix: absolute @[Embed(...)]@ paths were interpreted as relative to the current directory
+
 *Version 0.8.0*
 * exploit the now known inheritance hierarchy/depth to simplify private members in runtime. Compatibility after framework refactorings: when increasing dependency version number, you will rebuild your project, anyway.
 
