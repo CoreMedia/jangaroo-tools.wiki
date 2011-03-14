@@ -1,13 +1,22 @@
+*Version 0.8.3*
+
+* *Runtime*: fix: broken @boundMethod@ works again, and better as before (see "correctly binding non-existent..." below)
+
 *Version 0.8.2*
+* *Runtime*: _*broken*_: @boundMethod@ broken. It no longer returns the same function when invoked twice with the same object and method name.
+* *Runtime*: fix: correctly binding non-existent or non-function members, which now returns the original member (usually @undefined@), not a broken function.
 * *Compiler:* change: package all dependencies into compiler jar
 * *Compiler:* fix super invocation bug (occurred when using @super.x()@ without overriding method @x@)
 * *Compiler:* fix: absolute @[Embed(...)]@ paths were interpreted as relative to the current directory
 * *Compiler:* fix: in variable declaration @a:*=undefined@ without white-space, @*=@ was mistakenly parsed as the "multiply-and-assign" operator. To fix this, @:*@ is now parsed as a single token and handled as "any type". Note that @a: *= undefined@ still incorrectly produces a syntax error.
+* *Compiler:* fix: incorrect syntax error on @return ++x;@
 * *Runtime:* fix @is@ (and thus @as@) for @int@ and @uint@
 * *Runtime:* new: experimental support for embedding text resources (loaded via XHR)
 * *Maven:* change: default of @properties@ goal to look for .properties files under @src/main/joo@ instead of @src/main/resources@. This is consistent with EXML, which also places files that generate AS3 code under @src/main/joo@.
 * *Maven:* new: EXML Maven goal: @test-extxml@, bound to phase @generate-test-sources@, compiles @*.exml@ files in @${project.build.testSourceDirectory}@ into @target/generates-test-sources/joo@. Thus, you can write AS3 test code in EXML!
 * *Maven:* fix: do not re-compile production sources in goal @testCompile@, instead compile _generated_ test sources.
+* *EXML*: change: Ext AS code generated from EXML now applies the handed-in configuration over its own defaults, not the other way round as previously. Thus, you can override a component default configuration when using it.
+* *EXML*: change: declarative Ext Actions now work much more predictably: they no longer lose their identity (get copied) or force early creation of the containing component.
 
 *Version 0.8.1*
 * *Compiler:* fix: correct API code generation for namespaces and for constructors to make API stubs work with ASDoc
