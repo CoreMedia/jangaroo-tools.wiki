@@ -4,6 +4,7 @@
 
 *Version 0.8.2*
 * *Runtime*: _*broken*_: @boundMethod@ broken. It no longer returns the same function when invoked twice with the same object and method name.
+* *Compiler+Runtime:* support for @Vector.<Type>@: type annotations, initializers (both @Vector.<String>(["foo", "bar"])@ and @new <String>["foo", "bar"]@). At runtime, a @Vector@ is simply an @Array@, but you don't need to change your Flash 10 source code and profit when using static type checking tools (IDE, Flex compiler, ASDoc).
 * *Runtime*: fix: correctly binding non-existent or non-function members, which now returns the original member (usually @undefined@), not a broken function.
 * *Compiler:* change: package all dependencies into compiler jar
 * *Compiler:* fix super invocation bug (occurred when using @super.x()@ without overriding method @x@)
