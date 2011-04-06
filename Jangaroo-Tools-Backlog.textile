@@ -2,8 +2,9 @@ h3. Compiler output/runtime
 
 Roughly in prioritized order, with higher priority first:
 
-* implement getter and setter functions for IE < 9 (that's a tough one, but now possible\!)
+* do NOT bind "this" in non-method functions! Although some tools (IDEA) think so, AS3 does not work like this!
 * add implicit type casts: var x:int = 5.5
+* implement getter and setter functions for IE < 9 (that's a tough one, but now possible\!)
 * initialize typed local variables with default values depending on type. Do it right after the begin brace of the current function block (possible optimization: use simple flow analysis to determine whether initialization is necessary: first read before first write)
 * AST: remove parentNode, change return type of analyze() to void
 * new import runtime syntax: assign imported classes to variables defined on class level to get rid of fully qualified access, in order to a) reduce dereferencing and b) keep generated code closer to source code (see code example below). Problem: initializing constructor changes class object on first usage! Maybe only shortcuts for packages?
