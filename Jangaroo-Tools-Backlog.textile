@@ -46,6 +46,8 @@ h3. Standard Classes Library
 
 h3. Maven Integration
 
+Allow filtering for properties files before they are compiled to AS3.
+
 Provide option to package test classes in separate artifact with tests classifier (see jar plugin).
 
 Add Maven archetypes:
