@@ -4,6 +4,7 @@ Roughly in prioritized order, with higher priority first:
 
 * do NOT bind "this" in non-method functions! Although some tools (IDEA) think so, AS3 does not work like this!
 * add implicit type casts: var x:int = 5.5
+* reuse original error messages and codes, see "AS3 Compile Errors":http://www.adobe.com/livedocs/flash/9.0/ActionScriptLangRefV3/compilerErrors.html
 * implement getter and setter functions for IE < 9 (that's a tough one, but now possible\!)
 * initialize typed local variables with default values depending on type. Do it right after the begin brace of the current function block (possible optimization: use simple flow analysis to determine whether initialization is necessary: first read before first write)
 * AST: remove parentNode, change return type of analyze() to void
