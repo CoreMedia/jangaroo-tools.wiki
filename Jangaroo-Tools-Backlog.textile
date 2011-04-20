@@ -2,12 +2,10 @@ h3. Compiler output/runtime
 
 Roughly in prioritized order, with higher priority first:
 
-* do NOT bind "this" in non-method functions! Although some tools (IDEA) think so, AS3 does not work like this!
 * add implicit type casts: var x:int = 5.5
 * reuse original error messages and codes, see "AS3 Compile Errors":http://www.adobe.com/livedocs/flash/9.0/ActionScriptLangRefV3/compilerErrors.html
 * implement getter and setter functions for IE < 9 (that's a tough one, but now possible\!)
 * initialize typed local variables with default values depending on type. Do it right after the begin brace of the current function block (possible optimization: use simple flow analysis to determine whether initialization is necessary: first read before first write)
-* AST: remove parentNode, change return type of analyze() to void
 * new import runtime syntax: assign imported classes to variables defined on class level to get rid of fully qualified access, in order to a) reduce dereferencing and b) keep generated code closer to source code (see code example below). Problem: initializing constructor changes class object on first usage! Maybe only shortcuts for packages?
 * understand and fix method overriding between interfaces (see UI-Toolkit's RemoteBean)
 * understand and fix if override keyword is needed / allowed when overriding Object methods
@@ -39,6 +37,10 @@ function(){var Event=/*
 ** write them in AS3 (strip down FlexUnit 3?) and run them with both Jangaroo runtime inside Rhino and with Flex/Flash runtime 
 ** run them inside all target browsers (e.g. with Selenium)
 
+*Done:*
+
+* do NOT bind "this" in non-method functions! Although some tools (IDEA) think so, AS3 does not work like this!
+* AST: remove parentNode, change return type of analyze() to void
 
 h3. Standard Classes Library
 
@@ -66,3 +68,4 @@ IDEA Tipps'n'Tricks
 * workarounds (e.g. Maven artifact update problem in IDEA 9)
 
 Mention Hudson Plugin
+
