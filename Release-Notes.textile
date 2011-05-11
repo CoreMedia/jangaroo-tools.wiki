@@ -1,4 +1,4 @@
-h4.Version 0.8.4
+h4. Version 0.8.4
 
 * *EXML*: Generated code now uses AS3-compatible initializer, allowing to generate ASDoc.
 * *Compiler*: Even if the rest parameter is the only one, use @Array.prototype.slice@, so that the @arguments@ object is always converted to a real @Array@.
