@@ -1,14 +1,21 @@
 h3. Version 0.8.4
 
+04/06/2011
+
 * *EXML*: Generated code now uses AS3-compatible initializer, allowing to generate ASDoc.
 * *Compiler*: Even if the rest parameter is the only one, use @Array.prototype.slice@, so that the @arguments@ object is always converted to a real @Array@.
 * *Runtime*: fix: @Vector$object@ not defined in non-debug mode.
 
-*Version 0.8.3*
+h3. Version 0.8.3
+
+03/11/2011
 
 * *Runtime*: fix: broken @boundMethod@ works again, and better as before (see "correctly binding non-existent..." below)
 
-*Version 0.8.2*
+h3. Version 0.8.2
+
+03/11/2011
+
 * *Runtime*: _*broken*_: @boundMethod@ broken. It no longer returns the same function when invoked twice with the same object and method name.
 * *Compiler+Runtime:* support for @Vector.<Type>@: type annotations, initializers (both @Vector.<String>(["foo", "bar"])@ and @new <String>["foo", "bar"]@). At runtime, a @Vector@ is simply an @Array@, but you don't need to change your Flash 10 source code and profit when using static type checking tools (IDE, Flex compiler, ASDoc).
 * *Runtime*: fix: correctly binding non-existent or non-function members, which now returns the original member (usually @undefined@), not a broken function.
@@ -25,7 +32,10 @@ h3. Version 0.8.4
 * *EXML*: change: Ext AS code generated from EXML now applies the handed-in configuration over its own defaults, not the other way round as previously. Thus, you can override a component default configuration when using it.
 * *EXML*: change: declarative Ext Actions now work much more predictably: they no longer lose their identity (get copied) or force early creation of the containing component.
 
-*Version 0.8.1*
+h3. Version 0.8.1
+
+02/04/2011
+
 * *Compiler:* fix: correct API code generation for namespaces and for constructors to make API stubs work with ASDoc
 * *Runtime:* fix: cleaned up and documented Jangaroo bootstrap API. Now debugging mode also works in IE, since we no longer use nester document.write() scripts
 * *Runtime:* Got rid of separate @publicConstructor@ that delegates to the supplied constructor function. Now, the initializing constructor is replaced directly by the supplied constructor function and all static members are attached to the new constructor. This eliminates the function call overhead that used to be there when constructing Jangaroo objects (runtime performance) and makes stack traces and JavaScript profiles more readable, since the supplied constructor function actually has the class name as function name. Instead of setting the "constructor" property on every single instance creation, we now set it in the corresponding prototype (like Ext JS does), which is more efficient.
@@ -38,7 +48,10 @@ h3. Version 0.8.4
 * *Maven*: fix: unit tests of modules with custom @*.module.js@ forgot to add it to @jangaroo-application.js@
 * *Maven*: fix: when there is no @joo/<artifactId>.module.js@, but a @joo/<groupId>.<artifactId>.classes.js@, PackageMojo now correctly creates one loading the complete generated module code in non-debug mode.
 
-*Version 0.8.0*
+h3. Version 0.8.0
+
+01/17/2011
+
 * Revamped modular build process. Stay tuned for extensive documentation.
 ** target directory @scripts@ => @joo@
 ** custom JavaScript module code @scripts/jangaroo-module.js@ => @joo/<artifactId>.module.js@
@@ -47,24 +60,30 @@ h3. Version 0.8.4
 ** simple switch to debug via appending @#joo.debug@ to the Web app URL
 * *Compiler+Runtime:* exploit the now known inheritance hierarchy/depth to simplify private members in runtime. Compatibility after framework refactorings: when increasing dependency version number, you will rebuild your project, anyway.
 
-*Version 0.7.12*
+h3. Version 0.7.12
+
+11/18/2010
+
 * change runtime compatibility check to accept the same runtime version only if the compiler version is the same or higher. This allows backwards-compatible extensions to the runtime API without having to increment runtime API version.
 * implement getter and setter functions for IE 9 (different Syntax than FF & Co, following the new ECMA standard)
 
-*Version 0.7.8*
+h3. Version 0.7.8
+
+11/04/2010
+
 * generate code for @x as Y@ expression: @as(x,Y)@, where @as@ is implemented as @is(x,Y) ? x : null@ 
 * provide metadata / annotations at runtime
 * default values for uninitialized fields. Only untyped fields should be initialized with @undefined@!
 * add "local" classes, i.e. class declarations that can only be used inside the same file. These come after the package block and may not be public.
 
-*Version 0.7.2*
+h3. Version 0.7.2
 * anonymous function binding to @this@ through renaming it to @$this@ (a local variable copy of @this@) => one apply less, no more tampering with Function.prototype 
 * get rid of @with@ statements around all class members 
 
-*Version 0.7.1*
+h3. Version 0.7.1
 * automatic method binding for all cases  (well, not really all cases, but we'd need for type inference)
 * special treatment of built-in "Error" class: @Error("foo")@ always creates new object. Let runtime use special Error super constructor call. 
 * do not blindly package src/main/joo-api, because compilation errors are detected late (only when using the API). solved by adding joo-api to the classpath, so that the module can use its own API.
 
-*Version 0.7.0*
+h3. Version 0.7.0
 * implement @finally@ correctly
