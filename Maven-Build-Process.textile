@@ -1,5 +1,3 @@
-h1. Libraries and Applications
-
 A Jangaroo application is a Web application comprised of several modules. These modules contain reusable code and resources that are added to the application. If you come from Flash, think of a library as an SWC, and the application as an SWF. If you come from Java, think of a library as a JAR, and the (Web) application as a WAR.
 
 h1. Maven
@@ -18,7 +16,7 @@ All the information needed to build a module as well as to use the module when b
 * dependencies on other modules
 The POM may specify many more aspects which Maven can handle, e.g. version, release management, or test information.
 
-Let's take a look into the structure of a Jangaroo Maven project. As an example, we use a minimal project consisting of a Jangaroo code module and a Jangaroo application module.
+Let's take a look into the structure of a Jangaroo Maven project. As an example, we use a minimal project consisting of a Jangaroo library module and a Jangaroo application module.
 
 We first start with things both kinds of modules have in common, then we proceed with Jangaroo modules (because they are simpler), wrapping up with a Jangaroo application module.
 
