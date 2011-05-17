@@ -4,7 +4,7 @@ The setup of a simple Jangaroo application via Maven is described in the [[Janga
 
 h1. Maven
 
-Jangaroo uses [[Maven 3|http://maven.apache.org/]] to handle libraries and applications (which are both just special modules), and dependencies between these. Maven calls the result of building a module an "artifact". A module always has one primary artifact that should contain everything you need to use it. There are additional artifact with so-called classifiers ("-sources", "-asdoc"), which contain e.g. source code or documentation.
+Jangaroo uses [[Maven 3|http://maven.apache.org/]] to handle libraries and applications (which are both just special modules) and dependencies between these. Maven calls the result of building a module an "artifact". A module always has one primary artifact that should contain everything you need to use it. There are additional artifact with so-called classifiers ("-sources", "-asdoc"), which contain e.g. source code or documentation.
 
 A Maven module is named by a @groupId@ (e.g. for vendor / product, a namespace for the module name) and an @artifactId@ (the actual module name). Modules are available in different versions. Each release results in a new (higher) version number, and a dependency to another module always states which version(s) of that other module can be used. To be able to use an intermediate state of a module during development, without increasing the version number on every round-trip, there are so-called @SNAPSHOT@ versions. A released module must never have any @SNAPSHOT@ dependencies.
 
@@ -34,7 +34,7 @@ pre. Maven Module
 
 All sources go into sub-directories of @src/main@. The following sub-directory name stands for the type of files: @java@, @resources@, @webapp@ are source directories predefined by Maven. For Jangaroo, we added @joo@ as the default directory to contain AS3 source files that are to be compiled by Jangaroo. We did not use @as@, @as3@ or @flex@, since these are reserved by the "real" AS3 compiler by Adobe that targets the FlashPlayer.
 
-There are two kinds of resources: those that generate code and are to be compiled, too, in Jangaroo, @*.properties@ files and @*.exml files@, and those that are copied as-is to your Web application. The former go under @src/main/joo@ (because they are AS3 classes written in another input format), the latter under @src/main/resources@ (module) or @src/main/webapp@ (application).
+There are two kinds of resources: those that are to be compiled (in Jangaroo, @*.properties@ files and @*.exml@ files), and those that are copied as-is to your Web application. The former go under @src/main/joo@ (because they are treated as AS3 classes written in another input format), the latter under @src/main/resources@ (module) or @src/main/webapp@ (application).
 
 All Jangaroo modules must activate Jangaroo's Maven lifecycle extension and dependency management through the @jangaroo-maven-plugin@ in their @pom.xml@ like so:
 
@@ -291,7 +291,7 @@ h3. Module Loader Script
 
 The module loader script is needed when assembling an application using this module (see below). It contains JavaScript code to initialize or "bootstrap" your module's Jangaroo or JavaScript code.
 
-If you do not provide a file according to the naming convention given above (for the example, you would have to place it in @/src/main/resources/joo/my-joo-lib.module.js@), it is created with the content @joo.loadModule("<groupId>", "<artifactId>");@, here @joo.loadModule("com.acme", "my-joo-lib");@. This lets the Jangaroo Runtime load all generated JavaScript code of your module (see above) in one request (unless in debug mode).
+If you do not provide a file according to the naming convention given above (in our example you would have to place it in @/src/main/resources/joo/my-joo-lib.module.js@), it is created with the content @joo.loadModule("<groupId>", "<artifactId>");@, here @joo.loadModule("com.acme", "my-joo-lib");@. This lets the Jangaroo runtime load all generated JavaScript code of your module (see above) in one request (unless in debug mode).
 
 |_.Standard source file path   | @/src/main/resources/joo/<artifactId>.module.js@ |
 | &nbsp;&nbsp;Example          | @/src/main/resources/joo/my-joo-lib.module.js@   |
