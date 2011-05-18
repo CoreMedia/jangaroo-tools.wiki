@@ -18,7 +18,7 @@ All the information needed to build a module as well as to use the module when b
 * dependencies on other modules
 The POM may specify many more aspects which Maven can handle, e.g. version, release management, or test information.
 
-Let's take a look into the structure of a Jangaroo Maven project. As an example, we use a minimal project consisting of a Jangaroo library module and a Jangaroo application module.
+Let's take a look into the structure of a Jangaroo Maven project. As an example, we use a minimal project consisting of a Jangaroo library module and a Jangaroo application module. The sources of the complete project can be downloaded or cloned from the [[jangaroo-quickstart git repository|https://github.com/CoreMedia/jangaroo-quickstart]].
 
 We first start with things both kinds of modules have in common, then we proceed with Jangaroo modules (because they are simpler), wrapping up with a Jangaroo application module.
 
