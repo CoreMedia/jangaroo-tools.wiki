@@ -73,14 +73,44 @@ IDEA offers excellent Maven support. In a project imported from a Maven POM, you
 
 !IDEA-Plugin-Jangaroo-Language-Maven-install.png(Calling Maven from IDEA)!
 
-IDEA's Maven window even lets you run specific goals of the Jangaroo Maven plugin, which is in some cases much faster than running the whole build process. For example, you find the @war-package@ goal of the @my-app@ module under "@my-joo-apps@ > Plugins > @jangaroo@ > @jangaroo:war-package@". You can run this goal just like the @install@ goal. For details on what the different Jangaroo Maven goals do, see [Maven Build Process].
+The Maven build process is started and you can watch its progress in the "Run" console window output. The output should end with @BUILD SUCCESS@.
+
+You can now open the file @jangaroo-quickstart/my-joo/my-joo-app/target/my-joo-app-0.1-SNAPSHOT/index.html@ in any browser and it runs the Jangaroo application (Enter your name and see a colorful greeting). Starting a Jangaroo application from the file system does not work for all application and in some cases makes debugging harder. For how to start a Web server (Jetty) via Maven and configure a corresponding IDEA run configuration is described in section "Debugging Applications".
+
+After changing any source file, you can rebuild the whole project via Maven and reload the application in the browser. You may have to clear the browser cache to see your changes.
+
+IDEA's Maven window even lets you run specific goals of the Jangaroo Maven plugin, which is in some cases much faster than running the whole build process. For example, you find the @war-package@ goal of the @my-app@ module in the "Maven Projects" window's tree under "@my-joo-app@ > Plugins > @jangaroo@ > @jangaroo:war-package@". You can run this goal just like the @install@ goal by clicking the "Run Maven Build" button. For details on what the different Jangaroo Maven goals do, see [[Maven Build Process]].
 
 !IDEA-Plugin-Jangaroo-Language-Maven-war-package.png(Calling Jangaroo's Maven goal 'war-package' from IDEA)!
 
-h2. Changing Jangaroo Compiler Settings
+If you run some Maven goal(s) over and over again, it comes in handy that IDEA lets you store this call in a "Run Configuration". Just right-click the desired goal and chose "Create '<goal>'...". In the dialog that appears, you can do all kinds of Maven settings corresponding to command line options of the @mvn@ tool, but for now, just confirm by clicking "OK". The new Run Configuration appears in drop down box in the center of the top toolbar. The green arrow next to it re-runs the currently selected Run Configuration, here, your Maven build, and can be invoked with the keyboard shortcut @Shift+F10@.
 
-The Jangaroo Language Plugin adds a new _facet_ to IDEA. IDEA uses facets to store module settings for a certain tool, for example there is a Web facet and a Flex facet. In the Jangaroo facet, the Jangaroo compiler settings can be inspected and changed. When importing from Maven (as described in the previous section), you usually do not have to care about facets, since the facet is created and configured by the Jangaroo Language IDEA plugin automatically.
+h3. Building With IDEA's Incremental Build Process
+
+Rebuilding the whole project on every change is quite cumbersome and takes too long. This is where IDEA's incremental build process comes in. It is invoked "Build | Make project" or by the keyboard shortcut @Strg+F9@. While on first invocation, an IDEA build run may not seem much faster than the Maven one, every following "Make Project" only compiles (and copies) files that have been changed, resulting in a lightning-fast turn-around!
+
+There is one important thing: to be able to recompile and update single files, the incremental build process implemented by the Jangaroo Language IDEA plugin relies on Jangaroo's debug mode (see [[Maven Build Process]] and the [[Debugging Tutorial|http://www.jangaroo.net/tutorial/debugging/]]. In debug mode, every JavaScript file resulting from an ActionScript file is loaded into the browser separately. To activate debug mode, always make sure to add @#joo.debug@ to the URL of your Jangaroo application. For the example project, assuming you use Windows and placed your project in @C:\tmp@, the debug-enabled URL would be
+
+@file:///C:/tmp/jangaroo-quickstart/my-joo/my-joo-app/target/my-joo-app-0.1-SNAPSHOT/index.html#joo.debug@
+
+In detail, the Jangaroo Language IDEA plugin adds support for two things that happen when you build via IDEA:
+# For each changed @*.as3@ file under a source root of a module with a Jangaroo facet, Jangaroo's ActionScript-to-JavaScript compiler is invoked and creates or updates the corresponding JavaScript files in the module output directory configured in the Jangaroo Facet.
+# All changed resources of a Jangaroo module (this includes the output of the compiler from step one!) are updated in the Web application output directory.
+
+The second step is not applicable for very simple Jangaroo projects that just consist of a single module that contains the Jangaroo code _and_ the Web application, because there, the compiler generates JavaScript code directly into the Web output directory. But for multi-module projects (like the example project used here), code is generated into the module output directory first, and then copied into every Web application module that uses this module (just one in the example). See section "Jangaroo Packaging Output" for details.
+
+h2. Inspecting and Changing Jangaroo Compiler Settings
+
+The Jangaroo Language Plugin adds a new _facet_ to IDEA. IDEA uses facets to store module settings for a certain tool, for example there is a Web facet and a Flex facet. In the Jangaroo facet, the Jangaroo compiler settings can be inspected and changed. When importing from Maven (as described in the previous section), you usually do not have to care about facets, since they are created and configured by the Jangaroo Language IDEA plugin automatically.
+
+However, if you want to check the settings or set up a Jangaroo project without Maven (which is not recommended, because it is much cumbersome work to download and unpack all needed libraries), you can find all facets in the "Project Structure" ("File | Project Structure", corresponding toolbar button, or @Strg+Alt+Shift+S@).
+
+There are two views on the project's (Jangaroo) facets: One is opened by selecting "Modules" and clicking the @+@ handle (first screen shot), the second by selecting "Facets" and clicking the @+@ handle (second screen shot). Note that the @my-joo-app@ module has a Jangaroo facet in addition to a Web facet, while the @my-joo-lib@ module only has a Jangaroo facet.
 
 !IDEA-Plugin-Jangaroo-Language-Modules-Facet.png(Jangaroo Facet lets you edit compiler settings)!
 
 !IDEA-Plugin-Jangaroo-Language-Facets.png(You can see all Jangaroo Facets at once)!
+
+On the right-hand side, you can inspect the Jangaroo compiler settings this facet has stored for the corresponding module. These correspond to the [[command line switches of the ActionScript-to-JavaScript compiler|http://www.jangaroo.net/documentation/compiler/cli.html]]. Most importantly, the "Output directory" can be checked and modified here.
+
+Note that reimporting the Maven project from which these settings were imported overwrites your changes. Thus, the preferred way to change settings is to edit your @pom.xml@. IDEA will automatically reimport when @pom.xml@ is changed, unless you did not follow the advice above and did not check "Import Maven projects automatically". Then, a yellow banner will appear after editing @pom.xml@, where you can click a link to re-import. Last resort is to click the yellow refresh button in the "Maven Projects" window ("Force Reimport All Maven Projects").
