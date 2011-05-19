@@ -13,6 +13,7 @@ The Jangaroo Language plugin adds the following features:
 * *Jangaroo compiler configuration:* IDEA can be extended by so-called facets to let you edit module settings for new languages or tools. The Jangaroo Language plugin adds such a facet for the ActionScript-to-JavaScript compiler.
 * *Adapted Maven import:* IDEA can import Maven projects, but does not know about Jangaroo's Maven extensions. The Jangaroo Language plugin adds support for dependencies between Jangaroo modules and automatically configures the Jangaroo compiler.
 * *Incremental compile:* while you could just invoke Maven to compile your Jangaroo classes, IDEA offers much more elegant and faster compiler support. The plugin integrates the Jangaroo compiler into IDEA's incremental build process, so that only changed files are recompiled and redeployed. This results in a much faster turn-around.
+* *Deployment:* A Jangaroo application aggregates scripts and other resources from all its modules. When building a multi-module project in IDEA, the Jangaroo Language IDEA plugin takes care of all changed Jangaroo files being deployed into the Web application. Thus, the fast turn-around even works for multi-module projects.
 
 h2. Installation
 
@@ -61,3 +62,21 @@ If you like (stupid) questions, in the "New Project" wizard, select
 * "Name" and "Project file location" can also be kept as-is. "Finish"
 
 IDEA imports the project and updates its indexes.
+
+h2. Building the Project
+
+Jangaroo's multi-module [Build Process] is based on Maven for managing dependencies and downloading the corresponding artifacts. Because IDEA's incremental build process could not easily be extended to support the Jangaroo extensions, _you have to build via Maven once before building with IDEA_. IDEA plus Jangaroo plugin do _not_ support the full build process, but only what's necessary to update resources and debuggable JavaScripts after AS3 code changes in the project's modules. Thus, you also have to build via Maven if you use SNAPSHOT versions of external modules.
+
+h3. Building via Maven from IDEA
+
+IDEA offers excellent Maven support. In a project imported from a Maven POM, you can browse the project, its modules, the Maven plugins and their goals in the "Maven Projects" window. To build the whole example project, select "@my-joo@ > Lifecycle > install", then click the green 'play' button with the tooltip "Run Maven Build".
+
+!IDEA-Plugin-Jangaroo-Language-Maven-install.png(Calling Maven from IDEA)!
+
+IDEA's Maven window even lets you run specific goals of the Jangaroo Maven plugin, which is in some cases much faster than running the whole build process.
+
+h2. Changing Jangaroo Compiler Settings
+
+The Jangaroo Language Plugin adds a new _facet_ to IDEA. IDEA uses facets to store module settings for a certain tool, for example there is a Web facet and a Flex facet. In the Jangaroo facet, the Jangaroo compiler settings can be inspected and changed. When importing from Maven (as described in the previous section), you usually do not have to care about facets, since the facet is created and configured by the Jangaroo Language IDEA plugin automatically.
+
+!IDEA-Plugin-Jangaroo-Language-Maven-war-package.png(Calling Jangaroo's Maven goal 'war-package' from IDEA)!
