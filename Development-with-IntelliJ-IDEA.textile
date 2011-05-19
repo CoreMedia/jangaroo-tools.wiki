@@ -1,0 +1,61 @@
+[[IntelliJ IDEA|http://www.jetbrains.com/idea/]] is an IDE by JetBrains that started as a Java IDE, but in the meantime supports many other languages, among them AS3 (in Ultimate Edition only!). IDEA 10.5 Ultimate Edition offers many convenient features you need for Jangaroo development:
+* AS3 language support
+* Maven integration
+* JavaScript debugging (Firefox and Chrome)
+
+We have created a dedicated Jangaroo IDEA plugin called "Jangaroo Language" to complement Jangaroo support in IDEA. Because of the plugin, IDEA is currently the recommended choice for professional Jangaroo development.
+
+h2. Features
+
+The Jangaroo Language plugin adds the following features:
+* *Jangaroo compiler configuration:* IDEA can be extended by so-called facets to let you edit module settings for new languages or tools. The Jangaroo Language plugin adds such a facet for the ActionScript-to-JavaScript compiler.
+* *Adapted Maven import:* IDEA can import Maven projects, but does not know about Jangaroo's Maven extensions. The Jangaroo Language plugin adds support for dependencies between Jangaroo modules and automatically configures the Jangaroo compiler.
+* *Incremental compile:* while you could just invoke Maven to compile your Jangaroo classes, IDEA offers much more elegant and faster compiler support. The plugin integrates the Jangaroo compiler into IDEA's incremental build process, so that only changed files are recompiled and redeployed. This results in a much faster turn-around.
+
+h2. Installation
+
+The Jangaroo Language plugin can be installed as usual using the IDEA plugin manager. Note that you need IDEA Ultimate Edition, because the Community Edition does not include AS3 support. Also, the bundled plugins "Maven Integration" and "Java EE Integration" must be activated for the Jangaroo Language plugin to be enabled.
+
+Invoke IDEA's plugin manager, either through the button on the top right of the welcome screen, or through "File | Settings | Plugins". In the plugin manager, click on the "Available" tab and search for "Jangaroo". Select "Jangaroo Language" and hit the "Download and Install" button. You will have to restart IDEA for the plugin to install (alas, it's not Eclipse).
+
+!IDEA-Plugin-Jangaroo-Language-install.png(Installing the Jangaroo Language plugin in IntelliJ IDEA)!
+
+Only after having installed the plugin, importing a Jangaroo Maven project ends with the expected result. (Without the plugin, IDEA does not import libraries correctly.)
+
+h2. Setting up the demo Jangaroo Maven Project
+
+To have a project to start with, we use a Jangaroo demo project available on github. For the following steps, you need to have a git client installed and git enabled in IDEA. If you have neither, you can also download the project files to a local directory.
+
+h3. Cloning from github
+
+You can clone the project directly from IDEA, like follows. Select "Version Control | Checkout from Version Control | git" (not "github", since this only allows to do a local clone of your own github repositories!).
+
+In the opened dialog, enter @git://github.com/CoreMedia/jangaroo-quickstart.git@ for "Git Repository URL", and specify the directory where you store your local projects as "Parent Directory". ("Directory Name" is automatically filled by IDEA, and "Origin Name" defaults to @origin@.) Press "Clone" and wait for IDEA to download the project.
+
+Next, IDEA asks: "Would you like to create an IntelliJ IDEA project for the sources you have checked out to .../jangaroo-quickstart?" Answer "Yes". Continues with section "Importing a Jangaroo Maven Project".
+
+h3. Downloading Project
+
+Alternatively, download the project sources from github:
+# Open [[https://github.com/CoreMedia/jangaroo-quickstart]]
+# Click "Downloads" button
+# Click "Download .zip" button
+# Save the file and unpack into a directory of your choice
+
+Back in IDEA, select "File | New Project..." and follow instructions in the next section.
+
+h2. Importing a Jangaroo Maven Project
+
+For importing a Jangaroo Maven Project, you have two options: either use IDEA's "New Project" wizard (either directly after checking out from version control or by selecting "File | New Project...", see previous section), or select "File | Open Project...". While the "New Project" wizard gives you more control over the import settings, the latter option is much faster, as it simply lets you chose the directory containing the @pom.xml@ and opens the project without further (stupid) questions.
+
+If you like stupid questions, in the "New Project" wizard, select
+* "Import project from external model", "Next >"
+* "Maven", "Next >"
+* Check that the "Root directory" points to your local project directory. If not, click "..." and select it.
+* Check "Search for projects recursively" and "Import Maven projects automatically".
+  If you have not used Maven from IDEA before, you may have to set "Environment settings...".
+  Then, "Next >"
+* The (only) Maven project @com.acme:my-joo:0.1-SNAPSHOT [my-joo]@ is already preselected. "Next >"
+* "Name" and "Project file location" can also be kept as-is. "Finish"
+
+IDEA imports the project and updates its indexes.
