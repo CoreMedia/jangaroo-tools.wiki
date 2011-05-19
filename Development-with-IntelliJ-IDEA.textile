@@ -131,4 +131,4 @@ When you have a complex project with more than one Jangaroo application module, 
 
 h2. Debugging your Jangaroo Application
 
-IDEA comes with a Firefox plugin that enable remote debugging JavaScript applications from IDEA in Firefox. IDEA 10.5 adds a Chrome plugin for the same purpose. Since Jangaroo compiles ActionScript to very-similar-looking JavaScript, you can remote-debug your Jangaroo application with this debugger.
+IDEA comes with a Firefox plugin that allows to use IDEA's built-in debugger to connect to a JavaScript application running in Firefox. IDEA 10.5 adds a Chrome plugin for the same purpose. Since Jangaroo compiles ActionScript to very-similar-looking JavaScript, you can debug your Jangaroo application from inside IDEA!
