@@ -65,7 +65,7 @@ IDEA imports the project and updates its indexes.
 
 h2. Building the Project
 
-Jangaroo's multi-module [Build Process] is based on Maven for managing dependencies and downloading the corresponding artifacts. Because IDEA's incremental build process could not easily be extended to support the Jangaroo extensions, _you have to build via Maven once before building with IDEA_. IDEA plus Jangaroo plugin do _not_ support the full build process, but only what's necessary to update resources and debuggable JavaScripts after AS3 code changes in the project's modules. Thus, you also have to build via Maven if you use SNAPSHOT versions of external modules.
+Jangaroo's multi-module [[build process|Maven Build Process]] is based on Maven for managing dependencies and downloading the corresponding artifacts. Because IDEA's incremental build process could not easily be extended to support the Jangaroo extensions, _you have to build via Maven once before building with IDEA_. IDEA plus Jangaroo plugin do _not_ support the full build process, but only what's necessary to update resources and debuggable JavaScripts after AS3 code changes in the project's modules. Thus, you also have to build via Maven if you use SNAPSHOT versions of external modules.
 
 h3. Building via Maven from IDEA
 
