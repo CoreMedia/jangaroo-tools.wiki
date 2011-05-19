@@ -1,0 +1,22 @@
+[[IntelliJ IDEA|http://www.jetbrains.com/idea/]] is an IDE by JetBrains that started as a Java IDE, but in the meantime supports many other languages, among them AS3 (in Ultimate Edition only!). IDEA as-is offers many features you need for Jangaroo development:
+* AS3 language support
+* Maven integration
+* JavaScript debugging (Firefox and Chrome)
+
+We have created a dedicated Jangaroo IDEA plugin called "Jangaroo Language" to complement Jangaroo support in IDEA. Because of the plugin, IDEA is currently the recommended choice for professional Jangaroo development.
+
+h2. Features
+
+The Jangaroo Language plugin adds the following features:
+* *Jangaroo compiler configuration:* IDEA can be extended by so-called facets to let you edit module settings for new languages or tools. The Jangaroo Language plugin adds such a facet for the ActionScript-to-JavaScript compiler.
+* *Adapted Maven import:* IDEA can import Maven projects, but does not know about Jangaroo's Maven extensions. The Jangaroo Language plugin adds support for dependencies between Jangaroo modules and automatically configures the Jangaroo compiler.
+* *Incremental compile:* while you could just invoke Maven to compile your Jangaroo classes, IDEA offers much more elegant and faster compiler support. The plugin integrates the Jangaroo compiler into IDEA's incremental build process, so that only changed files are recompiled and redeployed. This results in a much faster turn-around.
+
+h2. Installation
+
+The Jangaroo Language plugin can be installed as usual using the IDEA plugin manager. Note that you need IDEA Ultimate Edition, because the Community Edition does not include AS3 support. Also, the bundled plugins "Maven Integration" and "Java EE Integration" must be activated for the Jangaroo Language plugin to be enabled.
+
+Invoke IDEA's plugin manager, either through the button on the top right of the welcome screen, or through "File | Settings | Plugins". In the plugin manager, click on the "Available" tab and search for "Jangaroo". Select "Jangaroo Language" and hit the "Download and Install" button. You will have to restart IDEA for the plugin to install (alas, it's not Eclipse).
+
+!IDEA-Plugin-Jangaroo-Language-install.png(Installing the Jangaroo Language plugin in IntelliJ IDEA)!
+
