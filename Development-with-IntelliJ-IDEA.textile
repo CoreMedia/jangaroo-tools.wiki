@@ -69,14 +69,18 @@ Jangaroo's multi-module [Build Process] is based on Maven for managing dependenc
 
 h3. Building via Maven from IDEA
 
-IDEA offers excellent Maven support. In a project imported from a Maven POM, you can browse the project, its modules, the Maven plugins and their goals in the "Maven Projects" window. To build the whole example project, select "@my-joo@ > Lifecycle > install", then click the green 'play' button with the tooltip "Run Maven Build".
+IDEA offers excellent Maven support. In a project imported from a Maven POM, you can browse the project, its modules, the Maven plugins and their goals in the "Maven Projects" window. To build the whole example project, select "@my-joo@ > Lifecycle > @install@", then click the green 'play' button with the tooltip "Run Maven Build".
 
 !IDEA-Plugin-Jangaroo-Language-Maven-install.png(Calling Maven from IDEA)!
 
-IDEA's Maven window even lets you run specific goals of the Jangaroo Maven plugin, which is in some cases much faster than running the whole build process.
+IDEA's Maven window even lets you run specific goals of the Jangaroo Maven plugin, which is in some cases much faster than running the whole build process. For example, you find the @war-package@ goal of the @my-app@ module under "@my-joo-apps@ > Plugins > @jangaroo@ > @jangaroo:war-package@". You can run this goal just like the @install@ goal. For details on what the different Jangaroo Maven goals do, see [Maven Build Process].
+
+!IDEA-Plugin-Jangaroo-Language-Maven-war-package.png(Calling Jangaroo's Maven goal 'war-package' from IDEA)!
 
 h2. Changing Jangaroo Compiler Settings
 
 The Jangaroo Language Plugin adds a new _facet_ to IDEA. IDEA uses facets to store module settings for a certain tool, for example there is a Web facet and a Flex facet. In the Jangaroo facet, the Jangaroo compiler settings can be inspected and changed. When importing from Maven (as described in the previous section), you usually do not have to care about facets, since the facet is created and configured by the Jangaroo Language IDEA plugin automatically.
 
-!IDEA-Plugin-Jangaroo-Language-Maven-war-package.png(Calling Jangaroo's Maven goal 'war-package' from IDEA)!
+!IDEA-Plugin-Jangaroo-Language-Modules-Facet.png(Jangaroo Facet lets you edit compiler settings)!
+
+!IDEA-Plugin-Jangaroo-Language-Facets.png(You can see all Jangaroo Facets at once)!
