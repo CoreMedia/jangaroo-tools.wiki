@@ -115,7 +115,7 @@ On the right-hand side, you can inspect the Jangaroo compiler settings this face
 
 Note that reimporting the Maven project from which these settings were imported overwrites your changes. Thus, the preferred way to change settings is to edit your @pom.xml@. IDEA provides very good assistance for editing a Maven POM: code completion (@Strg-Space@), documentation lookup (@Strg-Q@), error detection (red markers) and so on. IDEA will automatically do a Maven reimport when a @pom.xml@ is changed, unless you did not check "Import Maven projects automatically". In that case, after editing a @pom.xml@, a yellow banner will appear, where you can click a link to reimport. Last resort is to click the yellow refresh button in the "Maven Projects" window ("Force Reimport All Maven Projects").
 
-h2. Inspecting and Changing Web Application Build Settings
+h2. Inspecting and Changing Jangaroo Application Build Settings
 
 Similar to Jangaroo compiler settings, Jangaroo packaging settings are also imported from the Maven POM and can also be inspected and changed through IDEA's user interface.
 
@@ -127,4 +127,8 @@ Starting with version 10, IDEA has adopted Maven's notion of an _artifact_. An a
 
 One important control in this dialog is the check box labeled "Build on make". The Jangaroo Language IDEA plugin checks this option by default for every Jangaroo application module (i.e. a Web module that also has a Jangaroo facet). Otherwise, invoking "Make Project" (@Strg-F9@) after changing Jangaroo code in a library module would not have any effect on the deployed Web application!
 
-When you have a complex project with more than one Jangaroo application module, it speeds up the development turn-around a bit if you uncheck "Build on make" for all but the application you are currently working on. Having multiple Jangaroo applications within one project sounds like a strange idea, but we have such a situation with integration test modules. Recall that Jangaroo library modules cannot be run on their own, but only as part of a Jangaroo application...
+When you have a complex project with more than one Jangaroo application module, it speeds up the development turn-around a bit if you uncheck "Build on make" for all but the application you are currently working on. Having multiple Jangaroo applications within one project sounds like a strange idea, but we have such a situation e.g. with integration test modules. Recall that Jangaroo library modules cannot be run on their own, but only as part of a Jangaroo application...
+
+h2. Debugging your Jangaroo Application
+
+IDEA comes with a Firefox plugin that enable remote debugging JavaScript applications from IDEA in Firefox. IDEA 10.5 adds a Chrome plugin for the same purpose. Since Jangaroo compiles ActionScript to very-similar-looking JavaScript, you can remote-debug your Jangaroo application with this debugger.
