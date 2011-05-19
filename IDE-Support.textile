@@ -18,11 +18,11 @@ There are plans to add even better Jangaroo support to FlashDevelop (comparable 
 
 h1. IntelliJ IDEA
 
-[[IntelliJ IDEA|http://www.jetbrains.com/idea/]] is a IDE by JetBrains that started as a Java IDE, but in the meantime supports many other languages.
+[[IntelliJ IDEA|http://www.jetbrains.com/idea/]] is an IDE by JetBrains that started as a Java IDE, but in the meantime supports many other languages.
 
 Since the Jangaroo team has good experience with IntelliJ IDEA when working with Java, and with version 8, IDEA started to support ActionScript 3, it was quite straight-forward for us to build a Jangaroo plugin for IDEA.
 
-The plugin is called "Jangaroo Language" and can be installed like any other plugin directly from IDEA's plugin manager. Note that you need IDEA's Ultimate Edition, because the Community Edition does not include AS3 support.
+The plugin is called "Jangaroo Language" and can be installed like any other plugin using the IDEA plugin manager. Note that you need IDEA Ultimate Edition, because the Community Edition does not include AS3 support.
 
 Because of the plugin, IDEA is currently the recommended choice for professional Jangaroo development. You get the most feature-complete support:
 * perfect AS3 support, including code navigation, completion, UML diagrams and many refactorings
