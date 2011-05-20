@@ -98,6 +98,8 @@ IDEA's Maven window even lets you run specific goals of the Jangaroo Maven plugi
 
 If you run some Maven goal(s) over and over again, it comes in handy that IDEA lets you store this call in a "Run Configuration". Just right-click the desired goal and chose "Create '<goal>'...". In the dialog that appears, you can do all kinds of Maven settings corresponding to command line options of the @mvn@ tool, but for now, just confirm by clicking "OK". The new Run Configuration appears in drop down box in the center of the top toolbar. The green arrow next to it re-runs the currently selected Run Configuration, here, your Maven build, and can be invoked with the keyboard shortcut @Shift+F10@.
 
+The IDEA Web Help contains extensive documentation of the [[Maven Projects Tool Window|http://www.jetbrains.com/idea/webhelp/maven-projects-tool-window.html]], which also covers creating Run Configurations.
+
 h3. Building With IDEA's Incremental Build Process
 
 Rebuilding the whole project on every change is quite cumbersome and takes too long. This is where IDEA's incremental build process comes in. It is invoked "Build | Make project" or by the keyboard shortcut @Strg+F9@. While on first invocation, an IDEA build run may not seem much faster than the Maven one, every following "Make Project" only compiles (and copies) files that have been changed, resulting in a lightning-fast turn-around!
@@ -110,15 +112,15 @@ In detail, the Jangaroo Language IDEA plugin adds support for two things that ha
 # For each changed @*.as3@ file under a source root of a module with a Jangaroo facet, Jangaroo's ActionScript-to-JavaScript compiler is invoked and creates or updates the corresponding JavaScript files in the module output directory configured in the Jangaroo Facet.
 # All changed resources of a Jangaroo module (this includes the output of the compiler from step one!) are updated in the Web application output directory.
 
-The second step is not applicable for very simple Jangaroo projects that just consist of a single module that contains the Jangaroo code _and_ the Web application, because there, the compiler generates JavaScript code directly into the Web output directory. But for multi-module projects (like the example project used here), code is generated into the module output directory first, and then copied into every Web application module that uses this module (just one in the example). See section "Jangaroo Packaging Output" for details.
+The second step is not applicable for very simple Jangaroo projects that just consist of a single module that contains the Jangaroo code _and_ the Web application, because there, the compiler generates JavaScript code directly into the Web output directory. But for multi-module projects (like the example project used here), code is generated into the module output directory first, and then copied into every Web application module that uses this module (just one in the example). See section "Inspecting and Changing Jangaroo Application Build Settings" for details.
 
 h2. Inspecting and Changing Jangaroo Compiler Settings
 
-The Jangaroo Language Plugin adds a new _facet_ to IDEA. IDEA uses facets to store module settings for a certain tool, for example there is a Web facet and a Flex facet. In the Jangaroo facet, the Jangaroo compiler settings can be inspected and changed. When importing from Maven (as described in the previous section), you usually do not have to care about facets, since they are created and configured by the Jangaroo Language IDEA plugin automatically.
+The Jangaroo Language plugin adds a new [[facet|http://www.jetbrains.com/idea/webhelp/facet.html]] to IDEA. IDEA uses facets to store module settings for a certain tool, for example there is a Web facet and a Flex facet. In the Jangaroo facet, the Jangaroo compiler settings can be inspected and changed. When importing from Maven (as described in the previous section), you usually do not have to care about facets, since they are created and configured by the Jangaroo Language IDEA plugin automatically.
 
 However, if you want to check the settings or set up a Jangaroo project without Maven (which is not recommended, because it is much cumbersome work to download and unpack all needed libraries), you can find all facets in the "Project Structure" ("File | Project Structure", corresponding toolbar button, or @Strg+Alt+Shift+S@).
 
-There are two views on the project's (Jangaroo) facets: One is opened by selecting "Modules" and clicking the @+@ handle (first screen shot), the second by selecting "Facets" and clicking the @+@ handle (second screen shot). Note that the @my-joo-app@ module has a Jangaroo facet in addition to a Web facet, while the @my-joo-lib@ module only has a Jangaroo facet.
+There are two views on the project's (Jangaroo) facets: One is opened by selecting "Modules" and clicking the @+@ handle (first screen shot), the second by selecting "Facets" and clicking the @+@ handle (second screen shot). Note that the @my-joo-app@ module has a Jangaroo facet in addition to a Web facet, while the @my-joo-lib@ module only has a Jangaroo facet. The IDEA Web Help provides more [[information on facets|http://www.jetbrains.com/idea/webhelp/facets.html]].
 
 !IDEA-Plugin-Jangaroo-Language-Modules-Facet.png(Jangaroo Facet lets you edit compiler settings)!
 
@@ -140,9 +142,9 @@ Starting with version 10, IDEA has adopted Maven's notion of an _artifact_. An a
 
 One important control in this dialog is the check box labeled "Build on make". The Jangaroo Language IDEA plugin checks this option by default for every Jangaroo application module (i.e. a Web module that also has a Jangaroo facet). Otherwise, invoking "Make Project" (@Strg-F9@) after changing Jangaroo code in a library module would not have any effect on the deployed Web application!
 
-For more information on artifacts, see the [[IDEA Web Help page on artifacts|http://www.jetbrains.com/idea/webhelp/artifacts.html]].
-
 When you have a complex project with more than one Jangaroo application module, it speeds up the development turn-around a bit if you uncheck "Build on make" for all but the application you are currently working on. Having multiple Jangaroo applications within one project sounds like a strange idea, but we have such a situation e.g. with integration test modules. Recall that Jangaroo library modules cannot be run on their own, but only as part of a Jangaroo application...
+
+For more information on artifacts, see the [[IDEA Web Help page on artifacts|http://www.jetbrains.com/idea/webhelp/artifacts.html]].
 
 h2. Debugging your Jangaroo Application
 
