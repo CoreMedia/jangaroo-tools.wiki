@@ -149,3 +149,15 @@ For more information on artifacts, see the [[IDEA Web Help page on artifacts|htt
 h2. Debugging your Jangaroo Application
 
 IDEA comes with a Firefox plugin that allows to use IDEA's built-in debugger to connect to a JavaScript application running in Firefox. IDEA 10.5 adds a Chrome plugin for the same purpose. Since Jangaroo compiles ActionScript to very-similar-looking JavaScript, you can debug your Jangaroo application from inside IDEA!
+
+h3. Changing Project Settings for Debugging
+
+Unfortunately, IDEA only allows setting breakpoints in files that are not excluded, and when (re)importing a project from Maven, _all_ files under  @target@ are excluded in IDEA. Since Jangaroo generates JavaScript, the JavaScript files are located under @target@, namely at @target/my-joo-app-0.1-SNAPSHOT/joo/classes@. We need a trick to keep IDEA from excluding this directory. The trick is to manually remove the exclusion of @target@, then mark @target/my-joo-app-0.1-SNAPSHOT/joo/classes@ as a source directory (blue folder, see screen shot TODO).
+
+When reimporting the Maven project, IDEA excludes all folders under @target@ _but_ the @my-joo-app-0.1-SNAPSHOT/joo/classes@ folder, so the generated JavaScript files are accessible now.
+
+h3. Creating a JavaScript Debug Configuration
+
+Next, let's create a JavaScript debug Run Configuration. From IDEA's main menu, select "Run | Edit Configurations". In the "Run/Debug Configuration" dialog which opens, click the yellow plus button ("Add New Configuration") and in the drop down menu, select "JavaScript Debug | Remote".
+
+_To be continued..._
