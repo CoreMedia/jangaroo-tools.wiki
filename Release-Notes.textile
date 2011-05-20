@@ -1,3 +1,7 @@
+h1. Jangaroo Release Notes
+
+h2. Version 0.8
+
 h3. Version 0.8.4
 
 04/06/2011
@@ -59,6 +63,8 @@ h3. Version 0.8.0
 ** generated JavaScript module code @scripts/<artifactId>.js@ => @joo/<groupId>.<artifactId>.classes.js@
 ** simple switch to debug via appending @#joo.debug@ to the Web app URL
 * *Compiler+Runtime:* exploit the now known inheritance hierarchy/depth to simplify private members in runtime. Compatibility after framework refactorings: when increasing dependency version number, you will rebuild your project, anyway.
+
+h2. Version 0.7
 
 h3. Version 0.7.12
 

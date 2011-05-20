@@ -1,8 +1,10 @@
+h1. Jangaroo IDE Support
+
 You can develop Jangaroo applications with any ActionScript-capable IDE like FlashDevelop, Adobe Flash Builder, Eclipse/axdt, Powerflasher FDT, or IntelliJ IDEA Ultimate Edition and use the command line for building the application with Maven. However, you still have to set up the project by hand (source path, libraries, external commands, ...) and in the worst case, when compiling, navigate to compiler errors manually.
 
 To provide an optimal developer experience, we offer two better solutions. We provide a project template and set up tips for FlashDevelop, and a full-featured plugin for IntelliJ IDEA Ultimate 9 to 10.5.
 
-h1. FlashDevelop
+h2. FlashDevelop
 
 [[FlashDevelop|http://www.flashdevelop.org]] is an Open Source ActionScript/Flash IDE based on .NET, and as such only available for Windows.
 
@@ -16,7 +18,7 @@ The project template provides the following features:
 
 There are plans to add even better Jangaroo support to FlashDevelop (comparable to the Jangaroo IDEA plugin described below), featuring incremental compilation and debugging.
 
-h1. IntelliJ IDEA
+h2. IntelliJ IDEA
 
 [[IntelliJ IDEA|http://www.jetbrains.com/idea/]] is an IDE by JetBrains that started as a Java IDE, but in the meantime supports many other languages.
 
@@ -34,7 +36,7 @@ Because of the plugin, IDEA is currently the recommended choice for professional
 
 You can find all details on the dedicated Jangaroo Language IDEA Plugin page.
 
-h1. Eclipse
+h2. Eclipse
 
 [[Eclipse|http://eclipse.org]] is an Open Source framework / platform that is the basis for [[many Language IDEs|http://eclipse.org/home/categories/index.php?category=ide]]. Although Eclipse itself is Open Source, extensions / plugins may be commercial.
 

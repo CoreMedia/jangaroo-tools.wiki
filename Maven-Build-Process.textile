@@ -1,8 +1,10 @@
+h1. Jangaroo Maven Build Process
+
 A Jangaroo application is a Web application comprised of several library modules, aggregated by one application module. Library modules contain reusable code and resources that are added to the application. Library modules cannot be run on their own, but only as part of a Jangaroo application. If you come from Flash, think of a library as an SWC, and the application as an SWF. If you come from Java, think of a library as a JAR, and the (Web) application as a WAR.
 
 The setup of a simple Jangaroo application via Maven using only predefined library modules is described in the [[Jangaroo Tutorial|http://www.jangaroo.net/tutorial/using_the_compiler/]] and on the [[Jangaroo Maven introduction page|http://www.jangaroo.net/documentation/compiler/maven.html]] and suffices for getting started. The following description goes much deeper and you should consider reading it to gain a deeper understanding, especially when building multi-module applications or when integrating Jangaroo into another tool.
 
-h1. Maven
+h2. Maven
 
 Jangaroo uses [[Maven 3|http://maven.apache.org/]] to handle libraries and applications (which are both just special modules) and dependencies between these. Maven calls the result of building a module an "artifact". A module always has one primary artifact that should contain everything you need to use it. There are additional artifact with so-called classifiers ("-sources", "-asdoc"), which contain e.g. source code or documentation.
 
@@ -22,7 +24,7 @@ Let's take a look into the structure of a Jangaroo Maven project. As an example,
 
 We first start with things both kinds of modules have in common, then we proceed with Jangaroo modules (because they are simpler), wrapping up with a Jangaroo application module.
 
-h1. Common Module Structure
+h2. Common Module Structure
 
 The @pom.xml@, described above, is always located in the module root directory. Maven organizes a module by defining default paths for different kinds of files. While you can change these defaults, it is best practice to keep them, unless you know what you are doing and have good reasons for a custom setup.
 
@@ -58,7 +60,7 @@ The @target@ folder is filled when invoking @mvn install@.
 To make sure no temporary files are left behind and unintentionally change the resulting artifact, get rid of all files under @target@ using the command @mvn clean@. You can also chain goals and invoke @mvn clean install@.
 
 
-h1. Library Modules
+h2. Library Modules
 
 A Jangaroo Maven module has the packaging type @jangaroo@, defined as a Maven extension by the @jangaroo-maven-plugin@. Using this packaging type, Maven and the Jangaroo Maven plugin ease writing the POM a lot. In the simplest case, all you need to do is set the source directory and declare a dependency on the Jangaroo Runtime. So a minimal Jangaroo module POM looks like this:
 
@@ -96,7 +98,7 @@ A Jangaroo Maven module has the packaging type @jangaroo@, defined as a Maven ex
 </project>
 ```
 
-h2. Sources
+h3. Sources
 
 Consider the following example. The module "my-joo-lib" contains a @HelloWorld@ ActionScript class, a properties file to use in ActionScript, and a CSS file to package as a resource. These files have to be located like so:
 
@@ -113,7 +115,7 @@ pre. my-joo-lib
             └───css
                     main.css
 
-h2. Artifact Content
+h3. Artifact Content
 
 For Jangaroo modules with packaging type @jangaroo@, the primary artifact is named @<artifactId>-<version>.jar@ (e.g. @my-joo-lib-0.1-SNAPSHOT.jar@).
 
@@ -154,7 +156,7 @@ The JAR contains several items:
 All types of files are explained in section "Jangaroo Library Build Lifecycle".
 
 
-h2. Temporary Output
+h3. Temporary Output
 
 To build the final artifact, Jangaroo creates several temporary files. While you usually do not have to care about where these files are, it may be helpful to understand the process and is documented here for the sake of completeness.
 
@@ -181,7 +183,7 @@ pre. my-joo-lib
                             HelloWorld.js
                             HelloWorld_properties.js
 
-h2. Jangaroo Library Build Lifecycle
+h3. Jangaroo Library Build Lifecycle
 
 This section offers a detailed description of all file processing taking place during the Jangaroo library module build process.
 
@@ -189,7 +191,7 @@ A file processing is a step in the build process, in Maven called a _goal_ execu
 
 The Maven build process is organized in _phases_, and each goal has a default phase in which it is executed.
 
-h3. ActionScript Generated from Properties Files
+h4. ActionScript Generated from Properties Files
 
 |_.Phase|_.Plugin |_.Goal|
 | @generate-sources@ | @jangaroo-maven-plugin@ | @properties@ |
@@ -199,7 +201,7 @@ h3. ActionScript Generated from Properties Files
 |_.Temporary output file path | @/target/generated-sources/joo/<package>/<class>_properties.as@   |
 | &nbsp;&nbsp;Example         | @/target/generated-sources/joo/com/acme/HelloWorld_properties.as@ |
 
-h3. Resources
+h4. Resources
 
 |_.Phase|_.Plugin |_.Goal|
 | @process-resources@ | @maven-resources-plugin@ | @resources@ |
@@ -216,7 +218,7 @@ Additional resource mappings can be configured in the POM via @<resources>@ elem
 All resources are added to the JAR using their relative path from the source directory.
 
 
-h3. Debuggable JavaScript Compiled from ActionScript
+h4. Debuggable JavaScript Compiled from ActionScript
 
 |_.Phase|_.Plugin |_.Goal|
 | @compile@ | @jangaroo-maven-plugin@ | @compile@ |
@@ -234,7 +236,7 @@ Jangaroo ActionScript code is compiled to JavaScript containing white-space and 
 | &nbsp;&nbsp;Examples         | @/joo/classes/com/acme/HelloWorld.js@
                                  @/joo/classes/com/acme/HelloWorld_properties.js@                  |
 
-h3. Minified JavaScript Compiled from ActionScript
+h4. Minified JavaScript Compiled from ActionScript
 
 |_.Phase|_.Plugin |_.Goal|
 | @compile@ | @jangaroo-maven-plugin@ | @compile@ |
@@ -249,7 +251,7 @@ Jangaroo ActionScript code is compiled to "minified" JavaScript, i.e. without wh
 | &nbsp;&nbsp;Examples         | @/target/temp/jangaroo-output/classes/com/acme/HelloWorld.js@
 								 @/target/temp/jangaroo-output/classes/com/acme/HelloWorld_properties.js@ |
 
-h3. ActionScript Source Stubs
+h4. ActionScript Source Stubs
 
 |_.Phase|_.Plugin |_.Goal|
 | @compile@ | @jangaroo-maven-plugin@ | @compile@ |
@@ -269,7 +271,7 @@ The AS3 source stubs are also helpful for IDEs and for ASDoc, since they are mor
                                  @/META-INF/joo-api/com/acme/HelloWorld_properties.as@                    |
 
 
-h3. Aggregated JavaScript from Compiled ActionScript
+h4. Aggregated JavaScript from Compiled ActionScript
 
 |_.Phase|_.Plugin |_.Goal|
 | @package@ | @jangaroo-maven-plugin@ | @package@ |
@@ -284,7 +286,7 @@ All minified JavaScript files are concatenated to create a single, aggregated Ja
 |_.Artifact path               | @/joo/<groupId>.<artifactId>.classes.js@                                 |
 | &nbsp;&nbsp;Example          | @/joo/com.acme.my-joo-lib.classes.js@                                    |
 
-h3. Module Loader Script
+h4. Module Loader Script
 
 |_.Phase|_.Plugin |_.Goal|
 | @package@ | @jangaroo-maven-plugin@ | @package@ |
@@ -300,7 +302,7 @@ If you do not provide a file according to the naming convention given above (in 
 |_.Artifact path               | @/joo/<artifactId>.module.js@                    |
 | &nbsp;&nbsp;Example          | @/joo/my-joo-lib.module.js@                      |
 
-h3. Library Module Main Artifact
+h4. Library Module Main Artifact
 
 |_.Phase|_.Plugin |_.Goal|
 | @package@ | @jangaroo-maven-plugin@ | @package@ |
@@ -312,7 +314,7 @@ All files under @target/classes@ are zipped into the primary artifact JAR.
 |_.Output file path            | @/<artifactId>-<version>.jar@  |
 | &nbsp;&nbsp;Example          | @/my-joo-lib-0.1-SNAPSHOT.jar@ |
 
-h3. Library Module Source Artifact
+h4. Library Module Source Artifact
 
 |_.Phase|_.Plugin |_.Goal|
 | @verify@ | @maven-source-plugin@ | @jar@ |
@@ -327,7 +329,7 @@ As a secondary artifact, a standard Maven plugin packs all source files into a J
 | &nbsp;&nbsp;Example          | @/my-joo-lib-0.1-SNAPSHOT-sources.jar@                            |
 
 
-h3. Install in Local Maven Repository
+h4. Install in Local Maven Repository
 
 |_.Phase|_.Plugin |_.Goal|
 | @install@ | @maven-install-plugin@ | @install@ |
@@ -335,7 +337,7 @@ h3. Install in Local Maven Repository
 A standard step in Maven is to install the artifacts in the local Maven repository.
 This is where artifacts of dependencies are looked up.
 
-h3. Deploy to Remote Maven Repository
+h4. Deploy to Remote Maven Repository
 
 |_.Phase|_.Plugin |_.Goal|
 | @deploy@ | @maven-deploy-plugin@ | @deploy@ |
@@ -345,7 +347,7 @@ Maven can deploy the artifacts to a remote Maven repository, so that they can be
 To execute this lifecycle phase, instead of @mvn install@, you have to invoke the command @mvn deploy@.
 
 
-h1. Application Modules
+h2. Application Modules
 
 For Jangaroo applications, we decided to reuse the standard Maven packaging type @war@. For those not familiar with Java, a WAR is actually an archive of Web resources in ZIP format. The advantage is that you can easily complement a Java Web application with a Jangaroo client side. Maven supports so-called _overlays_ to combine two or more WARs.
 
@@ -414,7 +416,7 @@ As for library modules, we use the @jangaroo-maven-plugin@ with @<extensions>tru
 The POM defines a dependency on the Jangaroo module @my-joo-lib@ defined above, and another on the Jangaroo standard library @net.jangaroo.jangaroo-browser@, which is the standard browser API (DOM and BOM) written down as ActionScript.
 
 
-h2. Sources
+h3. Sources
 
 While the primary goal of a Jangaroo application module is to assemble the Web application using library modules, it also allows adding some Jangaroo glue code. In our example, we define a single class @com.acme.main.Main@, which contains a @main@ method that bootstraps the application. Like in library modules, ActionScript source files go into @src/main/joo@.
 
@@ -436,7 +438,7 @@ pre. my-joo-app
 
 Again, the module is built by invoking the command @mvn install@ in the module root folder.
 
-h2. Artifact Content
+h3. Artifact Content
 
 For Jangaroo applications (packaging type @war@), the primary artifact is named @<artifactId>-<version>.war@ (here: @my-joo-lib-0.1-SNAPSHOT.jar@).
 
@@ -485,7 +487,7 @@ The files contained in this Web archive are used for different purposes:
 * Maven by default adds some meta information to the primary artifact under @/META-INF@.
 
 
-h2. Temporary Output
+h3. Temporary Output
 
 The so-called "exploded" Web app, i.e. everything that will be packaged into the WAR, is assembled in @target/<artifactId>-<version>@.
 
@@ -514,18 +516,18 @@ pre. my-joo-app
                                 Main.js
 
 
-h2. Jangaroo Application Build Lifecycle
+h3. Jangaroo Application Build Lifecycle
 
 Though similar to the library build lifecycle, the application build life needs a detailed description, too.
 
 Actually, there is no Jangaroo application build lifecycle---we reuse Maven's built-in Web archive (WAR) packaging type and lifecycle. However, the POM above shows how the Jangaroo Maven plugin contributes to the WAR lifecycle to result in a Jangaroo application build. For reader unfamiliar with Maven, we repeat parts of the WAR lifecycle here that are essential for Jangaroo applications.
 
-h3. ActionScript Generated from Properties Files
+h4. ActionScript Generated from Properties Files
 
 Usually, property files are not needed for application glue code. If you still want to place properties files into an application module, all you have to do is add the goal @properties@ to the @jangaroo-maven-plugin@'s goals, and everything will work as in library modules.
 
 
-h3. Resources
+h4. Resources
 
 |_.Phase|_.Plugin |_.Goal|
 | @package@ | @maven-war-plugin@ | @war@ |
@@ -542,7 +544,7 @@ Unlike @/src/main/resources@ in library modules, application resources are locat
 All resources are added to the WAR using their relative path from the source directory.
 
 
-h3. Debuggable JavaScript Compiled from ActionScript
+h4. Debuggable JavaScript Compiled from ActionScript
 
 |_.Phase|_.Plugin |_.Goal|
 | @compile@ | @jangaroo-maven-plugin@ | @compile@ |
@@ -559,7 +561,7 @@ This goal behaves like in library modules, only that it has to be activated expl
 |_.Artifact path               | @/joo/classes/<package>/<class>.js@                         |
 | &nbsp;&nbsp;Example          | @/joo/classes/com/acme/main/Main.js@                        |
 
-h3. Minified JavaScript Compiled from ActionScript
+h4. Minified JavaScript Compiled from ActionScript
 
 |_.Phase|_.Plugin |_.Goal|
 | @compile@ | @jangaroo-maven-plugin@ | @compile@ |
@@ -575,7 +577,7 @@ This goal behaves like in library modules, only that it has to be activated expl
 | &nbsp;&nbsp;Example          | @/target/temp/jangaroo-output/classes/com/acme/main/Main.js@ |
 
 
-h3. Aggregated JavaScript from Compiled ActionScript
+h4. Aggregated JavaScript from Compiled ActionScript
 
 |_.Phase|_.Plugin |_.Goal|
 | @prepare-package@ | @jangaroo-maven-plugin@ | @war-package@ |
@@ -591,7 +593,7 @@ This goal behaves like @package@ in library modules, only that it has to be acti
 |_.Artifact path               | @/joo/<groupId>.<artifactId>.classes.js@                                 |
 | &nbsp;&nbsp;Example          | @/joo/com.acme.my-joo-app.classes.js@                                    |
 
-h3. Module Loader Script
+h4. Module Loader Script
 
 |_.Phase|_.Plugin |_.Goal|
 | @prepare-package@ | @jangaroo-maven-plugin@ | @war-package@ |
@@ -607,7 +609,7 @@ If you do not provide a file according to the naming convention given above (for
 |_.Artifact path               | @/joo/<artifactId>.module.js@                    |
 | &nbsp;&nbsp;Example          | @/joo/my-joo-lib.module.js@                      |
 
-h3. Dependent Modules Scripts
+h4. Dependent Modules Scripts
 
 |_.Phase|_.Plugin |_.Goal|
 | @prepare-package@ | @jangaroo-maven-plugin@ | @war-package@ |
@@ -616,7 +618,7 @@ For all transitive dependencies of type @jangaroo@, the corresponding module loa
 
 The module loader files are concatenated into the application script (see next section), so in fact they are not needed in the artifact, but only kept for reference or for other tools that e.g. want to update the application script incrementally.
 
-h3. Application Script
+h4. Application Script
 
 |_.Phase|_.Plugin |_.Goal|
 | @prepare-package@ | @jangaroo-maven-plugin@ | @war-package@ |
@@ -625,7 +627,7 @@ The file @joo/jangaroo-application.js@ is created by assembling all module loade
 
 The module loader files of all Jangaroo modules that the application has a direct or indirect dependency on are concatenated respecting dependency order, so that a "base" module contributes its module loader code before any module that depends on it.
 
-h3. Library Module Main Artifact
+h4. Library Module Main Artifact
 
 |_.Phase|_.Plugin |_.Goal|
 | @package@ | @maven-war-plugin@ | @war@ |

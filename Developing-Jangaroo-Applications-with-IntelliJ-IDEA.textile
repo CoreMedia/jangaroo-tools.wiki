@@ -1,3 +1,5 @@
+h1. Developing Jangaroo Applications with IntelliJ IDEA 
+
 [[IntelliJ IDEA|http://www.jetbrains.com/idea/]] is an IDE by JetBrains that started as a Java IDE, but in the meantime [[supports many other languages|http://www.jetbrains.com/idea/webhelp/supported-languages.html]], among them AS3. [[IDEA 10.5 Ultimate Edition|http://www.jetbrains.com/idea/index.html#ultimate]] offers many convenient features you need for Jangaroo development:
 * AS3 language support
 * Maven integration
