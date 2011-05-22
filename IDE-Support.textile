@@ -34,7 +34,7 @@ Because of the plugin, IDEA is currently the recommended choice for professional
 * UI for compiler settings
 * perfect Maven integration for building and starting Jangaroo Web apps directly from the IDE
 
-You can find all details on the dedicated Jangaroo Language IDEA Plugin page.
+You can find all details on the dedicated page [[Developing Jangaroo Applications with IntelliJ IDEA]].
 
 h2. Eclipse
 
