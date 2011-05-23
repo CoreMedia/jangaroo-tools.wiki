@@ -668,7 +668,7 @@ When using the Jangaroo packaging type, the plugin for handling EXML is automati
 
 If you also want to generate test sources, you have to add an execution for the goal @test-extxml@, too.
 
-EXML sources are placed in the same directory as ActionScript files. They are first compiled to the @generated-sources@ before they are compiled to JavaScript and follow the path of the other files from then on.
+EXML sources are placed in the same directory as ActionScript files. They are first compiled to the @generated-sources@ directory before they are further compiled to JavaScript and follow the path of the other files from then on.
 
 pre. my-joo-lib
 │   pom.xml
