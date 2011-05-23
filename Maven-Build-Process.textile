@@ -638,3 +638,8 @@ All files under @target/<artifactId>-<version>@ are zipped into the primary arti
 | &nbsp;&nbsp;Examples         | @/target/my-joo-app-0.1-SNAPSHOT/...@          |
 |_.Output file path            | @/<artifactId>-<version>.war@  |
 | &nbsp;&nbsp;Example          | @/my-joo-app-0.1-SNAPSHOT.war@ |
+
+h2. EXML
+
+Jangaroo supports the development of Ext JS applications by generating ActionScript sources from an XML dialect called EXML. EXML is Jangaroo's equivalent of Flex's MXML. It provides a source file syntax that is well supported by IDEs and allows to describe graphical user interface in a declarative fashion.
+
