@@ -1,3 +1,47 @@
 h1. Ext AS: Creating Ext JS Applications with ActionScript and EXML
 
-Ext JS is a JavaScript framework for building Rich Internet Applications (RIA).
+[[Ext JS 3|http://www.sencha.com/products/extjs3/]] is a JavaScript framework for building Rich Internet Applications (RIA). It is capable of building enterprise UI applications that run in the browser. However, using such a rich API from untyped JavaScript can be quite a pain.
+
+Ext AS is the approach to combine Jangaroo's Enterprise JavaScript approach with the proven and rich Ext JS 3 framework. You write your application code in ActionScript, using an AS3 version of the Ext JS API, and translate it to JavaScript using Jangaroo tools. At runtime, the standard Ext JS code is invoked from your compiled code.
+
+*EXML*
+
+In addition to using ActionScript instead of JavaScript for the application code, Ext AS allows to write _declarative components_ in an XML language called EXML. While Ext JS allows to use JavaScript object literals to specify components instead of assembling them in procedural code, Ext AS, like Flex, JavaFX, JSF, Silverlight and may others, uses XML, because it can be typed through an XML Schema. There are many tools providing development support for XML for which a Schema exists, so that you take advantage of features like code completion, documentation lookup, and verification. The Jangaroo EXML tool translates EXML into ActionScript, and then the Jangaroo AS3-to-JS compiler translates it to JavaScript. You can mix and match components written in ActionScript, EXML or JavaScript.
+
+h1. Getting Started
+
+As for any Jangaroo development, you have to install Java 1.6 and Maven 3. If you have not done so, you find the according links and instructions in the [[Jangaroo Tutorial|http://www.jangaroo.net/tutorial]].
+
+To give you a quick start, we have set up an [[Ext AS quick start project on github|TODO]]. If you are not familiar with cloning projects from github, you can simply download all files as zip by pressing the prominent "Download" button and unzip to a directory of your choice.
+
+The quick start application @hello-world@ contains all basic elements an Ext AS application requires:
+* a Maven POM using the @jangaroo-maven-plugin@ and with a dependency on @ext-as@
+* an HTML wrapper @index.html@
+* a class containing a static @main()@ method, using the Ext AS API
+
+@hello-world@ starts as a simple application and does not use EXML. We'll continue with EXML later in another example.
+
+The key to developing Ext JS applications in ActionScript is a Jangaroo library called @ext-as@, which contains AS3 APIs for all Ext JS components and classes. Simply add a dependency to your @pom.xml@, or start with the POM from one of the Ext AS quick start projects that already include this dependency:
+
+```xml
+<project ...>
+  ...
+  <dependencies>
+    <dependency>
+      <groupId>net.jangaroo</groupId>
+      <artifactId>ext-as</artifactId>
+      <type>jangaroo</type>
+      <version>0.8.8</version>
+    </dependency>
+  </dependencies>
+</project>
+```
+
+Note that you should check for newer versions from time to time, best by following [[Jangaroo on Twitter|http://twitter.com/Jangaroo]] or watching our [[Jangaroo Libraries Repository on github|https://github.com/CoreMedia/jangaroo-libs]].
+
+This dependency makes the [[Jangaroo Maven Build Process]] use the Ext AS API for reference during compile and copy all needed Ext JS artifacts into the resulting Web application.
+
+Since the quick start project only contains the sources, you have to build the project before you can see anything running in the browser. An Ext AS application is built like any other Jangaroo application,
+as described in the [[Jangaroo Tutorial|http://www.jangaroo.net/tutorial]], by opening a command shell in the project directory where the @pom.xml@ is (here: @hello-world@) and type @mvn install@. The build process should end with @BUILD SUCCESSFUL@.
+
+Now, you can open the resulting HTML file @target/hello-world-0.1-SNAPSHOT/index.html@ in any browser. The example shows a toolbar with a single button. When you click on the button, you see an awesome personalized greeting dialog.
