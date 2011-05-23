@@ -643,3 +643,45 @@ h2. EXML
 
 Jangaroo supports the development of Ext JS applications by generating ActionScript sources from an XML dialect called EXML. EXML is Jangaroo's equivalent of Flex's MXML. It provides a source file syntax that is well supported by IDEs and allows to describe graphical user interface in a declarative fashion.
 
+When using the Jangaroo packaging type, the plugin for handling EXML is automatically activated. Otherwise, the plugin can be activated in the @pom.xml@ like this:
+
+```xml
+<build>
+  <plugins>
+    <plugin>
+      <groupId>net.jangaroo</groupId>
+      <artifactId>ext-xml-maven-plugin</artifactId>
+      <version>0.8.4</version>
+      <executions>
+        <execution>
+          <id>default-extxml</id>
+          <phase>generate-sources</phase>
+          <goals>
+            <goal>extxml</goal>
+          </goals>
+        </execution>
+      </executions>
+    </plugin>
+  </plugins>
+</build>
+```
+
+If you also want to generate test sources, you have to add an execution for the goal @test-extxml@, too.
+
+EXML sources are placed in the same directory as ActionScript files. They are first compiled to the @generated-sources@ before they are compiled to JavaScript and follow the path of the other files from then on.
+
+pre. my-joo-lib
+│   pom.xml
+├───src
+│   └───main
+│       └───joo
+│           └───com
+│               └───acme
+│                       HelloWorldComponent.exml
+└───target
+    └───generated-sources
+        └───joo
+            └───com
+                └───acme
+                        HelloWorldComponent.as
+
