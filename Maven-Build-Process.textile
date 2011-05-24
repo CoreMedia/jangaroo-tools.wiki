@@ -686,3 +686,24 @@ pre. my-joo-lib
                         HelloWorldComponent.as
 
 In addition to generating ActionScript classes, one XML Schema is generated into the file @target/generated-resources/<artifactId>.xsd@, here @target/generated-resources/my-joo-lib.xsd@. This XML Schema is used as a dictionary of all components of one Jangaroo EXML module and to validate EXML files.
+
+h3. Temporary Output
+
+h4. ActionScript Generated from EXML Files
+
+|_.Phase|_.Plugin |_.Goal|
+| @generate-sources@ | @ext-xml-maven-plugin@ | @extxml@ |
+
+|_.Standard source file path  | @/src/main/joo/<package>/<class>.exml@                          |
+| &nbsp;&nbsp;Example         | @/src/main/joo/com/acme/HelloWorldComponent.exml@               |
+|_.Temporary output file path | @/target/generated-sources/joo/<package>/<class>.as@            |
+| &nbsp;&nbsp;Example         | @/target/generated-sources/joo/com/acme/HelloWorldComponent.as@ |
+
+|_.Phase|_.Plugin |_.Goal|
+| @generate-test-sources@ | @ext-xml-maven-plugin@ | @test-extxml@ |
+
+|_.Standard source file path  | @/src/test/joo/<package>/<class>.exml@                              |
+| &nbsp;&nbsp;Example         | @/src/test/joo/com/acme/HelloWorldTestView.exml@                    |
+|_.Temporary output file path | @/target/generated-test-sources/joo/<package>/<class>.as@           |
+| &nbsp;&nbsp;Example         | @/target/generated-test-sources/joo/com/acme/HelloWorldTestView.as@ |
+
