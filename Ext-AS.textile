@@ -39,7 +39,7 @@ The key to developing Ext JS applications in ActionScript is a Jangaroo library 
 
 Note that you should check for newer versions from time to time, best by following [[Jangaroo on Twitter|http://twitter.com/Jangaroo]] or watching our [[Jangaroo Libraries Repository on github|https://github.com/CoreMedia/jangaroo-libs]].
 
-This dependency makes the [[Jangaroo Maven Build Process]] use the Ext AS API for reference during compile and copy all needed Ext JS artifacts into the resulting Web application.
+This dependency makes the Jangaroo [[Maven Build Process]] use the Ext AS API for reference during compile and copy all needed Ext JS artifacts into the resulting Web application.
 
 Since the quick start project only contains the sources, you have to build the project before you can see anything running in the browser. An Ext AS application is built like any other Jangaroo application,
 as described in the [[Jangaroo Tutorial|http://www.jangaroo.net/tutorial]], by opening a command shell in the project directory where the @pom.xml@ is (here: @hello-world@) and type @mvn install@. The build process should end with @BUILD SUCCESSFUL@.
