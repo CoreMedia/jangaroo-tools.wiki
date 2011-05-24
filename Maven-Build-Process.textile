@@ -641,9 +641,9 @@ All files under @target/<artifactId>-<version>@ are zipped into the primary arti
 
 h2. EXML
 
-Jangaroo supports the development of Ext JS applications by generating ActionScript sources from an XML dialect called EXML. EXML is Jangaroo's equivalent of Flex's MXML. It provides a source file syntax that is well supported by IDEs and allows to describe graphical user interface in a declarative fashion.
+Jangaroo supports the development of Ext JS applications by generating ActionScript sources from an XML dialect called EXML. EXML is Jangaroo's equivalent of Flex's MXML. It provides a source file syntax that is well supported by IDEs and allows to describe graphical user interface in a declarative fashion. See [Ext AS] and [Developing Ext AS Applications with IntelliJ IDEA] for details on the technology and IDE support, respectively. In the following, you find documentation on how the Jangaroo Maven build process is extended by the EXML Maven plugin.
 
-When using the Jangaroo packaging type, the plugin for handling EXML is automatically activated. Otherwise, the plugin can be activated in the @pom.xml@ like this:
+When using packaging type @jangaroo@, the plugin for handling EXML is automatically activated. Otherwise, e.g. in a Jangaroo application using @war@ packaging, the plugin can be activated in the @pom.xml@ like this:
 
 ```xml
 <build>
@@ -654,8 +654,6 @@ When using the Jangaroo packaging type, the plugin for handling EXML is automati
       <version>0.8.4</version>
       <executions>
         <execution>
-          <id>default-extxml</id>
-          <phase>generate-sources</phase>
           <goals>
             <goal>extxml</goal>
           </goals>
@@ -668,7 +666,7 @@ When using the Jangaroo packaging type, the plugin for handling EXML is automati
 
 If you also want to generate test sources, you have to add an execution for the goal @test-extxml@, too.
 
-EXML sources are placed in the same directory as ActionScript files. They are first compiled to the @generated-sources@ directory before they are further compiled to JavaScript and follow the path of the other files from then on.
+EXML sources are placed in the same directory as ActionScript files. Like properties files (see above), they are first compiled to ActionScript classes placed below directory @target/generated-sources/joo@ before they are further compiled to JavaScript and follow the path of the other files from then on.
 
 pre. my-joo-lib
 │   pom.xml
@@ -679,9 +677,12 @@ pre. my-joo-lib
 │               └───acme
 │                       HelloWorldComponent.exml
 └───target
+    ├───generated-resources
+    │       my-joo-lib.xsd
     └───generated-sources
         └───joo
             └───com
                 └───acme
                         HelloWorldComponent.as
 
+In addition to generating ActionScript classes, one XML Schema is generated into the file @target/generated-resources/<artifactId>.xsd@, here @target/generated-resources/my-joo-lib.xsd@. This XML Schema is used as a dictionary of all components of one Jangaroo EXML module and to validate EXML files.
