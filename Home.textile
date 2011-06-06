@@ -1,0 +1,38 @@
+h1. Jangaroo Wiki
+
+!http://www.jangaroo.net/contentblob/1674/jooley/data(Jooley)!
+
+Welcome to the Jangaroo Wiki. Here, you find explanations, examples and documentation topics that go beyond what's on the [[Jangaroo Web site|http://www.jangaroo.net]]. Especially, the new Ext AS approach and its accompanying tools are only described here. Note that there is a separate Wiki for the [[Jangaroo Standard Libraries|https://github.com/CoreMedia/jangaroo-libs/wiki/Overview]].
+
+h2. Build Process
+
+To integrate the Jangaroo Tools into your custom build process or your IDE, you need a more detailed description of the Jangaroo build process. The following pages provide more insight:
+
+* [[Maven Build Process]] -- the preferred way to invoke the Jangaroo compilers (AS3->JS, properties->AS3, and EXML->AS3) is via Maven 3. Read this page if you
+** are setting up a more complex Jangaroo project
+** want to integrate or simulate the Maven build process in your own tool
+** simply want a better understanding of what the Jangaroo tools do
+
+* [[Stand Alone Compiler]] -- you can invoke the Jangaroo AS3-to-JS-compiler as a plain command line tool. However, since this is not the preferred way to use it, you have to know what you are doing. This page helps you by providing step-by-step instructions.
+
+h2. [[Ext AS]]
+
+Ext AS is an approach to develop Ext JS applications in ActionScript and XML. While for the ActionScript part, you combine the usual AS3-to-JS compiler with an Ext AS API module, for the XML part, there is an additional tool that compiles so-called EXML to AS3.
+
+* [[Ext AS]]
+* [[Developing Ext AS Applications with IntelliJ IDEA]]
+
+
+h2. [[IDE Support]]
+
+Introduction/overview: [[IDE Support]]
+
+IntelliJ-IDEA-specific:
+* [[Developing Jangaroo Applications with IntelliJ IDEA]]
+* [[Developing Ext AS Applications with IntelliJ IDEA]]
+
+h2. [[Release Notes]]
+
+These are the [[release notes for Jangaroo Tools|Release Notes]]. Also see the [[Release Notes of jangaroo-libs|https://github.com/CoreMedia/jangaroo-libs/wiki/Release-Notes]].
+
+h2. [[Jangaroo Tools Backlog]]
