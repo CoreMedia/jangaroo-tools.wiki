@@ -8,11 +8,22 @@ Ext AS is the approach to combine Jangaroo's Enterprise JavaScript approach with
 
 In addition to using ActionScript instead of JavaScript for the application code, Ext AS allows to write _declarative components_ in an XML language called EXML. While Ext JS allows to use JavaScript object literals to specify components instead of assembling them in procedural code, Ext AS, like Flex, JavaFX, JSF, Silverlight and may others, uses XML, because it can be typed through an XML Schema. There are many tools providing development support for XML for which a Schema exists, so that you take advantage of features like code completion, documentation lookup, and verification. The Jangaroo EXML tool translates EXML into ActionScript, and then the Jangaroo AS3-to-JS compiler translates it to JavaScript. You can mix and match components written in ActionScript, EXML or JavaScript.
 
-h1. Getting Started
+h2. Getting Started
 
 As for any Jangaroo development, you have to install Java 1.6 and Maven 3. If you have not done so, you find the according links and instructions in the [[Jangaroo Tutorial|http://www.jangaroo.net/tutorial]].
 
 To give you a quick start, we have set up an [[Ext AS examples project on github|https://github.com/CoreMedia/jangaroo-ext-as-examples]]. If you are not familiar with cloning projects from github, you can simply download all files as zip by pressing the prominent "Download" button and unzip to a directory of your choice.
+
+h3. Building and Starting the Example
+
+Since the examples project only contains the sources, you have to build the project before you can see anything running in the browser. An Ext AS application is built like any other Jangaroo application,
+as described in the [[Jangaroo Tutorial|http://www.jangaroo.net/tutorial]], by opening a command shell in the project directory where the @pom.xml@ is (here: @hello-world-1-webapp@) and typing @mvn install@. The build process should end with @BUILD SUCCESSFUL@.
+
+Now, you can open the resulting HTML file @target/hello-world-0.1-SNAPSHOT/index.html@ in any browser. The example shows a toolbar with a single button. When you click on the button, you see an awesome personalized greeting dialog.
+
+h3. Examining the Example
+
+Let me give you a walk-through of the files in the example, with emphasis on what is specific for Ext AS applications compared to other Jangaroo applications. For general Jangaroo applications, regard the easy-to-follow [[Jangaroo Tutorial |http://www.jangaroo.net/tutorial]].
 
 The example application @hello-world-1-webapp@ contains all basic elements an Ext AS application requires:
 * a Maven POM using the @jangaroo-maven-plugin@ and with a dependency on @ext-as@
@@ -21,7 +32,9 @@ The example application @hello-world-1-webapp@ contains all basic elements an Ex
 
 @hello-world-1-webapp@ is a simple application and does not use EXML. We'll continue with EXML later in another example.
 
-The key to developing Ext JS applications in ActionScript is a Jangaroo library called @ext-as@, which contains AS3 APIs for all Ext JS components and classes. Simply add a dependency to your @pom.xml@, or start with the POM from one of the Ext AS examples that already include this dependency:
+=> @pom.xml@
+
+The key to developing Ext JS applications in ActionScript is a Jangaroo library called @ext-as@, which contains AS3 APIs for all Ext JS components and classes. All you need is add a dependency to that library in your @pom.xml@, like the one contained in every quick start example:
 
 ```xml
 <project ...>
@@ -41,7 +54,17 @@ Note that you should check for newer versions from time to time, best by followi
 
 This dependency makes the Jangaroo [[Maven Build Process]] use the Ext AS API for reference during compile and copy all needed Ext JS artifacts into the resulting Web application.
 
-Since the examples project only contains the sources, you have to build the project before you can see anything running in the browser. An Ext AS application is built like any other Jangaroo application,
-as described in the [[Jangaroo Tutorial|http://www.jangaroo.net/tutorial]], by opening a command shell in the project directory where the @pom.xml@ is (here: @hello-world-1-webapp@) and typing @mvn install@. The build process should end with @BUILD SUCCESSFUL@.
+=> @src/main/webapp/index.html@
 
-Now, you can open the resulting HTML file @target/hello-world-0.1-SNAPSHOT/index.html@ in any browser. The example shows a toolbar with a single button. When you click on the button, you see an awesome personalized greeting dialog.
+When you know Jangaroo HTML wrapper or "bootstrap" files, there is not much special about this one. All you need to do is to include CSS of the desired Ext JS "theme" in the head of your HTML page. The file continues by loading @jangaroo-application.js@ and starting the @main()@ method of class @com.acme.extas.json.HelloWorld@.
+
+=> @src/main/joo/com/acme/extas/json/HelloWorld.as@
+
+The first @HelloWorld@ class is very simple: it provides a static method @main()@ that creates an Ext JS viewport, using a JSON configuration object. This example aims at showing that programming Ext JS in ActionScript need not be much different from using JavaScript directly. You'll see the advantages of using ActionScript advanced language features such as typing and private members later, but for the first example, the important point is that ActionScript is a superset of JavaScript, so you can (almost) copy-paste JavaScript code into a @main()@ method of an ActionScript class and it will work.
+
+The differences are:
+* You need a package and a class declaration.
+* What is simply a @function@ in JavaScript becomes a @public static function@ in ActionScript.
+* We chose to follow ActionScript conventions and use lower case for package names. Thus, @Ext.Viewport@ becomes @ext.Viewport@ (however, both are the same object at runtime).
+* You have to import all referenced classes. If you use several classes from the same package, you can use wildcard import (@import ext.*@). The advantage is that unlike in the example code, you may use imported classes without package prefix (unless there is a name clash).
+* To avoid too many global variables and functions, JavaScript symbols defined as global symbols in the browser, like @document@ or @alert()@, must be accessed through the @window@ object explicitly. Thus, @document.getElementById('foo')@ becomes @window.document.getElementById('foo') and @alert('bar')@ becomes @window.alert('bar')@ (does not occur in the example code).
