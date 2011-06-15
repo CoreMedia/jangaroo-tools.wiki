@@ -26,13 +26,13 @@ h3. Examining the Example
 Let me give you a walk-through of the files in the example, with emphasis on what is specific for Ext AS applications compared to other Jangaroo applications. For general Jangaroo applications, regard the easy-to-follow [[Jangaroo Tutorial |http://www.jangaroo.net/tutorial]].
 
 The example application @hello-world-1-webapp@ contains all basic elements an Ext AS application requires:
-* a Maven POM using the @jangaroo-maven-plugin@ and with a dependency on @ext-as@
-* an HTML wrapper @src/main/webapp/index.html@
-* a class containing a static @main()@ method, using the Ext AS API, here: @src/main/joo/com/acme/extas/json/HelloWorld.as@
+# a Maven POM using the @jangaroo-maven-plugin@ and with a dependency on @ext-as@
+# an HTML wrapper @src/main/webapp/index.html@
+# a class containing a static @main()@ method, using the Ext AS API, here: @src/main/joo/com/acme/extas/json/HelloWorld.as@
 
 @hello-world-1-webapp@ is a simple application and does not use EXML. We'll continue with EXML later in another example.
 
-=> @pom.xml@
+1. @pom.xml@
 
 The key to developing Ext JS applications in ActionScript is a Jangaroo library called @ext-as@, which contains AS3 APIs for all Ext JS components and classes. All you need is add a dependency to that library in your @pom.xml@, like the one contained in every quick start example:
 
@@ -54,11 +54,11 @@ Note that you should check for newer versions from time to time, best by followi
 
 This dependency makes the Jangaroo [[Maven Build Process]] use the Ext AS API for reference during compile and copy all needed Ext JS artifacts into the resulting Web application.
 
-=> @src/main/webapp/index.html@
+2. @src/main/webapp/index.html@
 
 When you know Jangaroo HTML wrapper or "bootstrap" files, there is not much special about this one. All you need to do is to include CSS of the desired Ext JS "theme" in the head of your HTML page. The file continues by loading @jangaroo-application.js@ and starting the @main()@ method of class @com.acme.extas.json.HelloWorld@.
 
-=> @src/main/joo/com/acme/extas/json/HelloWorld.as@
+3. @src/main/joo/com/acme/extas/json/HelloWorld.as@
 
 The first @HelloWorld@ class is very simple: it provides a static method @main()@ that creates an Ext JS viewport, using a JSON configuration object. This example aims at showing that programming Ext JS in ActionScript need not be much different from using JavaScript directly. You'll see the advantages of using ActionScript advanced language features such as typing and private members later, but for the first example, the important point is that ActionScript is a superset of JavaScript, so you can (almost) copy-paste JavaScript code into a @main()@ method of an ActionScript class and it will work.
 
