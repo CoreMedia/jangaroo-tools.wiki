@@ -6,19 +6,19 @@ Instructions are for Windows; if you use Linux or OS X, you have to replace `\` 
 
 1. You need a Java JRE 1.6
 2.  Download the following jar to a directory of your choice (say `C:\jooc`):  
-    [jangaroo-compiler-0.8.1.jar](http://repo1.maven.org/maven2/net/jangaroo/jangaroo-compiler/0.8.1/jangaroo-compiler-0.8.1.jar)  
+    [jangaroo-compiler-0.8.5.jar](http://repo1.maven.org/maven2/net/jangaroo/jangaroo-compiler/0.8.5/jangaroo-compiler-0.8.5.jar)  
 3.  Store this directory in an environment variable (note: if path contains spaces, you'll have to use quotes later, so better use a path without spaces):
 ```bat
 >set JOOC=C:\jooc
 ```
 4. Try starting the compiler, it should output usage instructions:
 ```bat
->java -jar %JOOC%\jangaroo-compiler-0.8.1.jar
+>java -jar %JOOC%\jangaroo-compiler-0.8.5.jar
 usage: jooc [options] <file> ...
 ...
 ```
 5. Now, download all needed Jangaroo Libraries to another directory (say `C:\jooc\libs`). For "HelloWorld", you need:  
-    [jangaroo-runtime-0.8.1.jar](http://repo1.maven.org/maven2/net/jangaroo/jangaroo-runtime/0.8.1/jangaroo-runtime-0.8.1.jar)  
+    [jangaroo-runtime-0.8.5.jar](http://repo1.maven.org/maven2/net/jangaroo/jangaroo-runtime/0.8.5/jangaroo-runtime-0.8.5.jar)  
     [jangaroo-browser-0.8.2.jar](http://repo1.maven.org/maven2/net/jangaroo/jangaroo-browser/0.8.2/jangaroo-browser-0.8.2.jar)  
 6. Store this directory in another environment variable:
 ```bat
