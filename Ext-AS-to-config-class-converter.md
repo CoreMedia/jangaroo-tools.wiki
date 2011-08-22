@@ -6,4 +6,6 @@ The extas-2-cfg commandline tool helps you to convert your Ext components. Of co
 
 h1. Usage of extas-2-cfg
 The tool takes two commandline parameters, the root folder of the Jangaroo Maven module that you want to process and a mapping properties file.
-This file describes the mapping of Maven module name to config class package. The config class package is the ActionScript package where all config classes of this module can be found. The mapping for all ExtJS components would be `ext3=ext.config`
+This file describes the mapping of Maven module name to config class package. The config class package is the ActionScript package where all config classes of this module can be found. The mapping for all ExtJS components would be `ext3=ext.config`, saying that the maven dependency `ext3` has the config package `ext.config`. You should also add the mapping for your Maven module that your are about to convert.
+
+After running the tool, you will find a new ActionScript package in your source folder of the converted Maven module. This new package is the config class package with all the config classes for your Ext As component classes.
