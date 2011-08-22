@@ -4,8 +4,7 @@ h2. Version 0.8
 
 h3. Version 0.8.5
 *EXML*: 
-* To specify a custom Ext JS object that may be used in a EXML component,
-  you no longer specify configuration attributes by means of ASDoc annotations like `@cfg`.
+* To specify a custom Ext JS object that may be used in a EXML component, you no longer specify configuration attributes by means of ASDoc annotations like @@cfg@.
   Instead, you provide a separate configuration class that specifies the configuration interface
   of your component. The following rules for developing config classes apply:
 ** The config class must directly or indirectly inherit from `joo.JavaScriptObject`,
