@@ -3,6 +3,9 @@ h1. Jangaroo Release Notes
 h2. Version 0.8
 
 h3. Version 0.8.5
+*Jangaroo*:
+* "this" in functions is unbound and untyped, even if the function is inside a non-static method. However, Jangaroo issues a warning for exactly that case, because Jangaroo's semantic changes with this fix and the AS3-compatible behavior comes rather unexpected.
+
 *EXML*: 
 * To specify a custom Ext JS object that may be used in a EXML component, you no longer specify configuration attributes by means of ASDoc annotations like @@cfg@. Instead, you provide a separate configuration class that specifies the configuration interface of your component. The following rules for developing config classes apply:
 ** The config class must directly or indirectly inherit from @joo.JavaScriptObject@, so that it does not receive the `constructor` property present in normal Jangaroo classes.
