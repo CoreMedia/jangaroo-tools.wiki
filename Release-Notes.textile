@@ -14,6 +14,15 @@ h3. Version 0.8.5
 ** It must define a constructor with a argument typed as @Object@, which it passes to its superclass constructor.
 ** At your option, you may also specify config classes for actions. Use @[ExtConfig(target="mypackage.MyAction")]@ as the class annotation in this case.
 ** By convention, the config classes of one module should be placed in a single package. Config class names should start with a lower-case character, whereas component or plugin class names should start with an upper-case character. Where possible, the names of the classes should be identical except for capitalization.
+* For each EXML file, both an ActionScript component class and an ActionScript config class are generated.
+** The component class is placed in the same package as the EXML file.
+** The name of the component class is the name of te EXML file without the @.exml@ suffix.
+** The config class is placed in a central package that is configured in the @configClassPackage@ attribute of the EXML Maven plugin.
+** The name of the config class is the name of the EXML file without the @.exml@ suffix with the first character converted to lower case.
+* When writing EXML files, the namespace URI for component references is @exml:@ followed by the package in which the config class of the component is placed. Specifically:
+*** The namespace URI for Ext JS components in EXML files has changed from @http://extjs.com/ext3@ to @exml:ext.config@.
+* The EXML namespace URI has changed from @http://net.jangaroo.com/extxml/0.1@ to @http://www.jangaroo.net/exml/0.8@.
+* For Maven modules including EXML source files, the @configClassPackage@ attribute must be specified for the EXML Maven plugin. Additionally, the @extensions@ attribute must be set to @true@ for the EXML Maven plugin and not for the Jangaroo Maven plugin.
 
 h3. Version 0.8.4
 
