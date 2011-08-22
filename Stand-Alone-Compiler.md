@@ -32,22 +32,22 @@ usage: jooc [options] <file> ...
 ```
 9. Now, compile net.jangaroo.example.HelloWorld (see [here](http://www.jangaroo.net/documentation/compiler/1636/cli.html) for documentation of all compiler parameters):
 ```bat
->java -jar %JOOC%\jangaroo-compiler-0.8.1.jar -v -g source
-      -classpath %JOOLIBS%\jangaroo-runtime-0.8.1.jar;%JOOLIBS%\jangaroo-browser-0.8.2.jar  
+>java -jar %JOOC%\jangaroo-compiler-0.8.5.jar -v -g source
+      -classpath %JOOLIBS%\jangaroo-runtime-0.8.5.jar;%JOOLIBS%\jangaroo-browser-0.8.2.jar  
       -sourcepath joo -d webapp\joo\classes joo\net\jangaroo\example\HelloWorld.as
 -genarateapi: false
 -g option values:
 source=true
 lines=false
 Parsing src\main\joo\net\jangaroo\example\HelloWorld.as
-Parsing jooc\libs\jangaroo-runtime-0.8.1.jar!META-INF/joo-api/String.as
+Parsing jooc\libs\jangaroo-runtime-0.8.5.jar!META-INF/joo-api/String.as
 Parsing jooc\libs\jangaroo-browser-0.8.2.jar!META-INF/joo-api/window.as
 writing file: 'src\main\webapp\joo\classes\net\jangaroo\example\HelloWorld.js'
 ```
 10. Unpack the libraries into the webapp directory:
 ```bat
 >cd webapps
->"%JAVA_HOME%\bin\jar" -xf %JOOLIBS%\jangaroo-runtime-0.8.1.jar
+>"%JAVA_HOME%\bin\jar" -xf %JOOLIBS%\jangaroo-runtime-0.8.5.jar
 >"%JAVA_HOME%\bin\jar" -xf %JOOLIBS%\jangaroo-browser-0.8.2.jar
 ```
 11. By concatenating all libraries `*.module.js` files in the correct order, create `jangaroo-application.js`:
