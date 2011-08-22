@@ -1,6 +1,8 @@
 h1. Jangaroo Release Notes
 
-h2. Version 0.8
+h2. Version 0.8.6
+*EXML*:
+* @extas-2-cfg@ tool added, see [[Ext AS to config class converter]] for details
 
 h3. Version 0.8.5
 
