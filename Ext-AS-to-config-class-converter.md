@@ -1,5 +1,7 @@
 The Ext AS to config class converter allows to generate config classes from Ext JS components written in old style AS (pre Jangaroo 0.8.5 exml projects).
 
+You can download the tool jar  here: [extas-2-cfg.jar](http://repo1.maven.org/maven2/net/jangaroo/extas-2-cfg/0.8.6/extas-2-cfg.jar)
+
 With Jangaroo 0.8.5 EXML component classes now have a typed constructor parameter that documents the config parameters of the component. So instead of documenting the config parameters by means of ASDoc annotations like `@cfg`, you now provide a separate configuration class with getter/setter pairs for every config parameter that specifies the configuration interface of your component. 
 
 The `extas-2-cfg` command line tool helps you to convert your Ext components. Of course, after running this tool you still have to make some manual changes, like removing the old annotations and checking if the type of the config class is correct.
