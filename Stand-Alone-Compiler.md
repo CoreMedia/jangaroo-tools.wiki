@@ -5,11 +5,8 @@ Lines starting with `>` are what you are supposed to type into a command shell, 
 Instructions are for Windows; if you use Linux or OS X, you have to replace `\` by `/`, `%VAR%` by `$VAR`, `;` inside `-classpath` by `:`, and `type` by `cat`. (It would be nice of you to submit a *nix version of this documentation!)
 
 1. You need a Java JRE 1.6
-2.  Download the following jars to a directory of your choice (say `C:\jooc`):  
+2.  Download the following jar to a directory of your choice (say `C:\jooc`):  
     [jangaroo-compiler-0.8.1.jar](http://repo1.maven.org/maven2/net/jangaroo/jangaroo-compiler/0.8.1/jangaroo-compiler-0.8.1.jar)  
-    [jangaroo-utils-0.8.1.jar](http://repo1.maven.org/maven2/net/jangaroo/jangaroo-utils/0.8.1/jangaroo-utils-0.8.1.jar)  
-    [commons-cli-1.1.jar](http://repo1.maven.org/maven2/commons-cli/commons-cli/1.1/commons-cli-1.1.jar)  
-    [java-cup-10k.jar](http://repo1.maven.org/maven2/edu/princeton/cup/java-cup/10k/java-cup-10k.jar)  
 3.  Store this directory in an environment variable (note: if path contains spaces, you'll have to use quotes later, so better use a path without spaces):
 ```bat
 >set JOOC=C:\jooc
