@@ -1,0 +1,1 @@
+The Ext AS to config class converter allows to generate config classes from ExtJS components written in old style AS (pre jangaroo 0.8.5 exml projects).
