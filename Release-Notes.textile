@@ -3,31 +3,31 @@ h1. Jangaroo Release Notes
 h2. Version 0.8
 
 h3. Version 0.8.5
-* *EXML*: 
+*EXML*: 
 * To specify a custom Ext JS object that may be used in a EXML component,
-  you no longer specify configuration attributes by means of ASDoc annotations like {{@cfg}}.
+  you no longer specify configuration attributes by means of ASDoc annotations like `@cfg`.
   Instead, you provide a separate configuration class that specifies the configuration interface
   of your component. The following rules for developing config classes apply:
-** The config class must directly or indirectly inherit from {{joo.JavaScriptObject}},
-  so that it does not receive the {{constructor}} property present in normal Jangaroo classes.
+** The config class must directly or indirectly inherit from `joo.JavaScriptObject`,
+  so that it does not receive the `constructor` property present in normal Jangaroo classes.
 ** It may be used as the type of the constructor of the configured class.
 ** In the case of components, it must contain an ActionScript class annotation of the form
-  {{[ExtConfig(target="mypackage.MyComponent", xtype)]}} to declare the component class
+  `[ExtConfig(target="mypackage.MyComponent", xtype)]` to declare the component class
   instantiated by way of the config class. This makes sure that the component is
   registered with Ext JS as soon as the config class is first accessed.
 ** In the case of plugins, it must contain an ActionScript class annotation of the form
-  {{[ExtConfig(target="mypackage.MyPlugin", ptype)]}} to declare the plugin class
+  `[ExtConfig(target="mypackage.MyPlugin", ptype)]` to declare the plugin class
   instantiated by way of the config class. This makes sure that the plugin is
   registered with Ext JS as soon as the config class is first accessed.
 ** For each configuration attribute, it must define a native getter function
   with the name of the configuration attribute, like
-  {{public native function get myProperty():String}} with an appropriate type.
+  `public native function get myProperty():String` with an appropriate type.
 ** At your option, it may also define a matching native setter function
   for updating the config object in a type-safe way.
-** It must define a constructor with a argument typed as {{Object}}, which it passes
+** It must define a constructor with a argument typed as `Object`, which it passes
   to its superclass constructor.
 ** At your option, you may also specify config classes for actions. Use
-  {{[ExtConfig(target="mypackage.MyAction")]}} as the class annotation in this case.
+  `[ExtConfig(target="mypackage.MyAction")]` as the class annotation in this case.
 ** By convention, the config classes of one module should be placed
   in a single package. Config class names should start with a lower-case character,
   whereas component or plugin class names should start with an upper-case character.
