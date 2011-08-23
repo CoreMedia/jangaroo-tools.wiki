@@ -14,6 +14,7 @@ Follow these steps when upgrading from Jangaroo 0.8.4 or earlier:
 * Make sure all of your source files are properly under version control.
 * Create a file `mapping.properties` to specify the packages for config classes of dependent modules and of your own modules. Your file might look like this:
 
+_Mapping file used for example conversion_
 
     hello-world-2-as3=com.acme.extas.as3.config
     hello-world-3-exml=com.acme.extas.exml.config
