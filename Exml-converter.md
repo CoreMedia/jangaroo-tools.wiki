@@ -15,6 +15,7 @@ Follow these steps when upgrading from Jangaroo 0.8.4 or earlier:
 * Create a file `mapping.properties` to specify the packages for config classes of dependent modules and of your own modules. Your file might look like this:
 
 _Mapping file used for example conversion:_
+
     hello-world-2-as3=com.acme.extas.as3.config
     hello-world-3-exml=com.acme.extas.exml.config
     hello-world-4-as3-exml=com.acme.extas.as3exml.config
@@ -25,6 +26,7 @@ _Mapping file used for example conversion:_
 * For each module declaring Ext JS components run the conversion tool in the following way, substituting paths and module names as appropriate:
 
 _Usage:_
+
     java -jar exml-converter.jar -m path/to/my-module-a -p path/to/mapping.properties
 
 * Replace `xtype` by `ptype` or `type` in the generated config classes as needed for non-component classes.
