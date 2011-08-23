@@ -14,16 +14,20 @@ Follow these steps when upgrading from Jangaroo 0.8.4 or earlier:
 * Make sure all of your source files are properly under version control.
 * Create a file `mapping.properties` to specify the packages for config classes of dependent modules and of your own modules. Your file might look like this:
 
+
     hello-world-2-as3=com.acme.extas.as3.config
     hello-world-3-exml=com.acme.extas.exml.config
     hello-world-4-as3-exml=com.acme.extas.as3exml.config
     hello-world-5-localized=com.acme.extas.localized.config
 
+
 * Run `mvn clean install` to make sure that all temporary files of the old Jangaroo version have been generated. The conversion tool relies on them.
 * Download the latest version of `exml-converter.jar` from [exml-converter.jar](http://repo1.maven.org/maven2/net/jangaroo/exml-converter/0.8.6/exml-converter.jar)
 * For each module declaring Ext JS components run the conversion tool in the following way, substituting paths and module names as appropriate:
 
+
     java -jar exml-converter.jar -m path/to/my-module-a -p path/to/mapping.properties
+
 
 * Replace `xtype` by `ptype` or `type` in the generated config classes as needed for non-component classes.
 * Upgrade to the new Studio release and Jangaroo release.
