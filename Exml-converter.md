@@ -9,6 +9,7 @@ Jangaroo release (Version 0.8.5 or later) is supported by a tool for converting 
 and for generating config classes.
 
 Follow these steps when upgrading from Jangaroo 0.8.4 or earlier:
+
 *  While running the migration tool, the Maven build files must still reference the old Jangaroo release and all old Jangaroo dependencies (Jangaroo libs version 0.8.8 or earlier).
 *  Make sure all of your source files are properly under version control.
 *  Create a file `mapping.properties` to specify the packages for config classes of dependent modules and of your own modules. Your file might look like this:
