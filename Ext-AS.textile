@@ -145,3 +145,11 @@ However, the button event handler is not defined inline, but referenced using th
 ```
 
 All inline code fragments are evaluated in the context of the component constructor. Therefore they do not only have got access to the @config@ parameter, but also to the @this@ reference to the component. Moreover, all members of the class definition are in scope, here the @onClick@ function defined in the parent class.
+
+h2. Actions and Localization
+
+The last example @hello-world-5-localized@ shows how localization is handled in Ext AS applications. A set of property files according to the Java property file syntax is compiled into ActionScript classes, each property giving rise to a identically named getter function in the generated class. In the example, @HelloWorld.properties@ is compiled to the class @HelloWorld_properties@. Language-specific property files override the default values from @HelloWorld.properties@.
+
+The selected language is evaluated at class loading time, so that user code does not have to deal with selecting the correct locale. If the local should be changed, this can be achieved by calling @ResourceBundleAwareClassLoader.INSTANCE.setLocale()@ and reloading the application afterwards, as shown in the action @ChangeLocaleAction@.
+
+See the file @HelloWorld.exml@ to see how actions can be configured using the config class @changeLocaleAction@ associated with the action class. The EXML file also highlights how a method @getBundle()@ of the base class can be used to access property value when localizing UI elements.
