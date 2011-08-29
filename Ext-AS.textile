@@ -74,3 +74,9 @@ The differences are:
 * The argument of the @Ext.Viewport@ constructor is an instance of @ext.config.viewport@, a so-called config class. Config classes provide typed getters and setters for all configuration options supported by an Ext AS component. They have been introduced to Ext AS to provide a clean separation of configuration API and runtime API. The name of a config class for a native Ext AS components always matches the name of the component class, but with a lower-case first character. 
 * You have to import all referenced classes. The advantage is that you may use imported classes without package prefix (unless there is a name clash). The example code only uses fully qualified names to emphasize the similarity with how Ext is used in JavaScript. If you use several classes from the same package, you can use wildcard import (@import ext.*@).
 * To avoid too many global variables and functions, JavaScript symbols defined as global symbols in the browser must be accessed through the @window@ object explicitly. For example, @document.getElementById('foo')@ becomes @window.document.getElementById('foo')@ and @alert('bar')@ becomes @window.alert('bar')@ (does not occur in the example code).
+
+h2. More on Config Classes
+
+The second example, @hello-world-2-as3@, shows how to define a simple custom component, the class @HelloWorld@. This component inherits from @ext.Viewport@ and provides logic for reacting to events.
+
+takes the config class concept a little further. Instead of creating nested untyped configuration objects, instances of the config classes @ext.config.button@, @ext.config.toolbar@ and so on, are created and configured using the defined attributes.
