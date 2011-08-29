@@ -75,8 +75,16 @@ The differences are:
 * You have to import all referenced classes. The advantage is that you may use imported classes without package prefix (unless there is a name clash). The example code only uses fully qualified names to emphasize the similarity with how Ext is used in JavaScript. If you use several classes from the same package, you can use wildcard import (@import ext.*@).
 * To avoid too many global variables and functions, JavaScript symbols defined as global symbols in the browser must be accessed through the @window@ object explicitly. For example, @document.getElementById('foo')@ becomes @window.document.getElementById('foo')@ and @alert('bar')@ becomes @window.alert('bar')@ (does not occur in the example code).
 
-h2. More on Config Classes
+h2. Custom Components in ActionScript
 
-The second example, @hello-world-2-as3@, shows how to define a simple custom component, the class @HelloWorld@. This component inherits from @ext.Viewport@ and provides logic for reacting to events.
+The second example, @hello-world-2-as3@, shows how to define a simple custom component, the class @HelloWorld@. This component inherits from @ext.Viewport@. It takes care of creating the nested components of the viewport and provides logic for reacting to events. 
 
-takes the config class concept a little further. Instead of creating nested untyped configuration objects, instances of the config classes @ext.config.button@, @ext.config.toolbar@ and so on, are created and configured using the defined attributes.
+A config object that is created by the JavaScript fragment in the HTML file is passed to the @main@ method and on the component constructor. During the component construction, Ext JS will apply the configuration object to the component, that is, it copies all attributes to the component object. This way, the @user@ attribute is set, which can be accessed by a getter method.
+
+This example takes the config class concept a little further. Instead of creating nested untyped configuration objects, instances of config classes like @ext.config.button@ or @ext.config.toolbar@ are created and configured using the defined attributes.
+
+h2. Custom Components in EXML
+
+An obvious objection to the previous example would be that the nesting of the component classes is not readily apparent in the source code. This is fixed in example @hello-world-3-exml@. Here, the custom component is defined in EXML in the file @HelloWorld.exml@. Here the nested XML elements correlate to the nested components.
+
+This example also improves on the previous example in listing the @text@ property as a configuration option. During compilation, this property is passed to the generated config class @helloWorld@ in the package @com.acme.extas.as3exml.config@. This package is configured in the @pom.xml@ file
