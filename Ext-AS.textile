@@ -87,4 +87,49 @@ h2. Custom Components in EXML
 
 An obvious objection to the previous example would be that the nesting of the component classes is not readily apparent in the source code. This is fixed in example @hello-world-3-exml@. Here, the custom component is defined in EXML in the file @HelloWorld.exml@. Here the nested XML elements correlate to the nested components.
 
-This example also improves on the previous example in listing the @text@ property as a configuration option. During compilation, this property is passed to the generated config class @helloWorld@ in the package @com.acme.extas.as3exml.config@. This package is configured in the @pom.xml@ file
+The basic structure of the EXML file looks like this:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<exml:component xmlns:exml="http://www.jangaroo.net/exml/0.8"
+                xmlns="exml:ext.config">
+  <exml:import class="ext.MessageBox"/>
+  ...
+  <exml:cfg name="user" type="String">...</exml:cfg>
+  <viewport>
+    ..
+  </viewport>
+</exml:component>
+```
+The element @<exml:component>@ indicates that this EXML file defines an EXT AS component. The nested elements @<exml:import>@ reference ActionScript classes to be imported and used in embedded code. The elements @<exml:cfg>@ defines configuration options supported by this component. All of these skeleton elements are placed in the XML namespace @http://www.jangaroo.net/exml/0.8@. 
+
+The only element in a different namespace below @<exml:component>@ defines the base class from which the new component should inherit. In this case, it is @viewport@ and the namespace URI @exml:ext.config@ indicates that the config class with the name @viewport@ is placed in the ActionScript package @ext.config@, like all components defined by Ext JS itself.
+
+Looking into the @<viewport>@ elements, we see:
+```xml
+<viewport>
+  <items>
+    <panel title="Hello World!">
+      ...
+    </panel>
+  </items>
+</viewport>
+```
+
+The @<items>@ element corresponds to the standard @items@ property available in all Ext JS containers. All elements nested in the @<items>@ element are parsed as component descriptions and added to the list of items, which is used when creating the view port. As you can see, the nesting of component class names and attribute names alternates as one descends the nested XML elements.
+
+Attributes can also be specified as XML attributes of component elements. For example, the @title@ attribute is set for the nested panel. Generally, the attributes are converted to the appropriate type based on the definition of the embedded components. In order to interpret an attribute value as ActionScript code, it has to be enclosed in braces like this:
+
+```xml
+<button
+  text="Click me!"
+  handler="{function(button:Button):void {
+    MessageBox.alert(StringUtil.format('Hello {0}!', config.user),
+                     StringUtil.format('{0} clicked on button \'{1}\'.', config.user, button.getText()));
+  }}"/>
+```
+Here, an inline function for handling button events is defined. The next example will show how to get rid of this massive amount of code amidst a GUI declarations. However, short snippets of inline code can be quite useful at time. They are actually required to reference the @config@ object, which carries all configuration attributes passed to the component at runtime.
+
+During compilation, two ActionScript classes are generated from the EXML file: a component class and a config class. The package for the config class is configured in the file @pom.xml@, whereas the component class is placed in the same package as the EXML file. The compiler makes sure that the config class name starts with a lowercase character and that the component class name start with an uppercase characters. By convention, EXML file names start with an uppercase character.
+
+The generated config class contains getters and setters for all configuration options. The generated component class merges the component configuration specified in the EXML file with the constructor's config parameter.
