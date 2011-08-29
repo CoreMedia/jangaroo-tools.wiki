@@ -125,7 +125,7 @@ Attributes can also be specified as XML attributes of component elements. For ex
   text="Click me!"
   handler="{function(button:Button):void {
     MessageBox.alert(StringUtil.format('Hello {0}!', config.user),
-                     StringUtil.format('{0} clicked on button \'{1}\'.', config.user, button.getText()));
+                     StringUtil.format('{0} clicked on button \\'{1}\\'.', config.user, button.getText()));
   }}"/>
 ```
 Here, an inline function for handling button events is defined. The next example will show how to get rid of this massive amount of code amidst a GUI declarations. However, short snippets of inline code can be quite useful at time. They are actually required to reference the @config@ object, which carries all configuration attributes passed to the component at runtime.
