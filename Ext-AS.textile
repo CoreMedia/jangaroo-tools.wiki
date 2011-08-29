@@ -103,7 +103,7 @@ The basic structure of the EXML file looks like this:
 ```
 The element @<exml:component>@ indicates that this EXML file defines an EXT AS component. The nested elements @<exml:import>@ reference ActionScript classes to be imported and used in embedded code. The elements @<exml:cfg>@ defines configuration options supported by this component. All of these skeleton elements are placed in the XML namespace @http://www.jangaroo.net/exml/0.8@. 
 
-The only element in a different namespace below @<exml:component>@ defines the base class from which the new component should inherit. In this case, it is @viewport@ and the namespace URI @exml:ext.config@ indicates that the config class with the name @viewport@ is placed in the ActionScript package @ext.config@, like all components defined by Ext JS itself.
+The only element in a different namespace below @<exml:component>@ defines the base class from which the new component should inherit. In this case, it is @viewport@ and the namespace URI @exml:ext.config@ indicates that the config class with the name @viewport@ is placed in the ActionScript package @ext.config@, like all components defined by Ext JS itself. Also, the name of the class is identical to the @xtype@ as used by Ext JS.
 
 Looking into the @<viewport>@ elements, we see:
 ```xml
@@ -133,6 +133,8 @@ Here, an inline function for handling button events is defined. The next example
 During compilation, two ActionScript classes are generated from the EXML file: a component class and a config class. The package for the config class is configured in the file @pom.xml@, whereas the component class is placed in the same package as the EXML file. The compiler makes sure that the config class name starts with a lowercase character and that the component class name start with an uppercase characters. By convention, EXML file names start with an uppercase character.
 
 The generated config class contains getters and setters for all configuration options. The generated component class merges the component configuration specified in the EXML file with the constructor's config parameter.
+
+As soon as the config class is accessed from ActionScript code, the component class is registered with the @ext.ComponentMgr@ using the fully qualified of the config class as the @xtype@. Instances of the config class also carry that string in their field @xtype@, so that a config class instance can be passed to @ext.ComponentMgr.create()@ for instantiation of the component.
 
 h2. Splitting Business Logic and UI
 
