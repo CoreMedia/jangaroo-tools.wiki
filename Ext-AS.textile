@@ -133,3 +133,15 @@ Here, an inline function for handling button events is defined. The next example
 During compilation, two ActionScript classes are generated from the EXML file: a component class and a config class. The package for the config class is configured in the file @pom.xml@, whereas the component class is placed in the same package as the EXML file. The compiler makes sure that the config class name starts with a lowercase character and that the component class name start with an uppercase characters. By convention, EXML file names start with an uppercase character.
 
 The generated config class contains getters and setters for all configuration options. The generated component class merges the component configuration specified in the EXML file with the constructor's config parameter.
+
+h2. Splitting Business Logic and UI
+
+The module @hello-world-4-as3-exml@ improves on the previous example by splitting procedural code and UI configuration. To this end, _two_ ActionScript classes and one EXML file are provided. The class @HelloWorldBase@ defines the method @onClick@, but does not take any interest in the UI setup, simply delegating to the constructor of @Viewport@. The config class @helloWorldBase@ defines that the attribute @user@ should be provided when instantiating the component. Finally, the EXML file @HelloWorld.exml@ provides the UI definition, which is very similar to the previous example. 
+
+However, the button event handler is not defined inline, but referenced using the following definition:
+
+```xml
+<button text="Click me!" handler="{onClick}"/>
+```
+
+All inline code fragments are evaluated in the context of the component constructor. Therefore they do not only have got access to the @config@ parameter, but also to the @this@ reference to the component. Moreover, all members of the class definition are in scope, here the @onClick@ function defined in the parent class.
