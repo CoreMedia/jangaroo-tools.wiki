@@ -2,7 +2,7 @@ h1. Ext AS: Creating Ext JS Applications with ActionScript and EXML
 
 [[Ext JS 3|http://www.sencha.com/products/extjs3/]] is a JavaScript framework for building Rich Internet Applications (RIA). It is capable of building enterprise UI applications that run in the browser. However, using such a rich API from untyped JavaScript can be quite a pain.
 
-Ext AS is the approach to combine Jangaroo's Enterprise JavaScript approach with the proven and rich Ext JS 3 framework. You write your application code in ActionScript, using an AS3 version of the Ext JS API, and translate it to JavaScript using Jangaroo tools. At runtime, the standard Ext JS code is invoked from your compiled code.
+Ext AS is the approach to combine Jangaroo's enterprise JavaScript approach with the proven and rich Ext JS 3 framework. You write your application code in ActionScript, using an AS3 version of the Ext JS API, and translate it to JavaScript using Jangaroo tools. At runtime, the standard Ext JS code is invoked from your compiled code.
 
 *EXML*
 
@@ -71,5 +71,6 @@ The differences are:
 * You need a package and a class declaration.
 * What is simply a @function@ in JavaScript becomes a @public static function@ in ActionScript.
 * We chose to follow ActionScript conventions and use lower case for package names. Thus, @Ext.Viewport@ becomes @ext.Viewport@ (however, both are the same object at runtime).
+* The argument of the @Ext.Viewport@ constructor is an instance of @ext.config.viewport@, a so-called config class. Config classes provide typed getters and setters for all configuration options supported by an Ext AS component. They have been introduced to Ext AS to provide a clean separation of configuration API and runtime API. The name of a config class for a native Ext AS components always matches the name of the component class, but with a lower-case first character. 
 * You have to import all referenced classes. The advantage is that you may use imported classes without package prefix (unless there is a name clash). The example code only uses fully qualified names to emphasize the similarity with how Ext is used in JavaScript. If you use several classes from the same package, you can use wildcard import (@import ext.*@).
 * To avoid too many global variables and functions, JavaScript symbols defined as global symbols in the browser must be accessed through the @window@ object explicitly. For example, @document.getElementById('foo')@ becomes @window.document.getElementById('foo')@ and @alert('bar')@ becomes @window.alert('bar')@ (does not occur in the example code).
