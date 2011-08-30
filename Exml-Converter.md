@@ -22,7 +22,7 @@ _Mapping file used to convert [Jangaroo examples](https://github.com/CoreMedia/j
     hello-world-5-localized=com.acme.extas.localized.config
 
 * Run `mvn clean install` to make sure that all temporary files of the old Jangaroo version have been generated. The conversion tool relies on them.
-* Download the latest version of `exml-converter.jar` from [exml-converter.jar](http://repo1.maven.org/maven2/net/jangaroo/exml-converter/0.8.6/exml-converter.jar)
+* Download the latest version of `exml-converter.jar` from [exml-converter.jar](http://repo1.maven.org/maven2/net/jangaroo/exml-converter/0.8.6/exml-converter-0.8.6.jar)
 * For each module declaring Ext JS components run the conversion tool in the following way, substituting paths and module names as appropriate:
 
 _Usage:_
