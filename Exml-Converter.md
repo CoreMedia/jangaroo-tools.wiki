@@ -1,6 +1,6 @@
 The Ext AS to config class converter allows to generate config classes from Ext JS components written in old style AS (Jangaroo 0.8.4 exml projects) and convert all EXML files to the new naming schema.
 
-You can download the tool jar  here: [exml-converter.jar](http://repo1.maven.org/maven2/net/jangaroo/exml-converter/0.8.6/exml-converter.jar)
+You can download the tool jar  here: [exml-converter.jar](http://repo1.maven.org/maven2/net/jangaroo/exml-converter/0.8.6/exml-converter-0.8.6.jar)
 
 ## EXML Migration Procedure
 
