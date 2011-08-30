@@ -24,9 +24,10 @@ h3. Version 0.8.5
 ** By convention, the config classes of one module should be placed in a single package. Config class names should start with a lower-case character, whereas component or plugin class names should start with an upper-case character. Where possible, the names of the classes should be identical except for capitalization.
 * For each EXML file, both an ActionScript component class and an ActionScript config class are generated.
 ** The component class is placed in the same package as the EXML file.
-** The name of the component class is the name of te EXML file without the @.exml@ suffix.
+** The name of the component class is the name of the EXML file without the @.exml@ suffix.
 ** The config class is placed in a central package that is configured in the @configClassPackage@ attribute of the EXML Maven plugin.
 ** The name of the config class is the name of the EXML file without the @.exml@ suffix with the first character converted to lower case.
+** The component class is registered with the Ext JS @ComponentMgr@ when the config class is initialized, not when the component class is initialized. The reason is that in many cases only the config class is accessed from other ActionScript classes. However, this means that legacy code might not automatically register the component as a side effect of using the component class.
 * When writing EXML files, the namespace URI for component references is @exml:@ followed by the package in which the config class of the component is placed. Specifically:
 *** The namespace URI for Ext JS components in EXML files has changed from @http://extjs.com/ext3@ to @exml:ext.config@.
 * The EXML namespace URI has changed from @http://net.jangaroo.com/extxml/0.1@ to @http://www.jangaroo.net/exml/0.8@.
