@@ -12,12 +12,12 @@ h2. Getting Started
 
 As for any Jangaroo development, you have to install Java 1.6 and Maven 3. If you have not done so, you find the according links and instructions in the [[Jangaroo Tutorial|http://www.jangaroo.net/tutorial]].
 
-To give you a quick start, we have set up an [[Ext AS examples project on github|https://github.com/CoreMedia/jangaroo-ext-as-examples]]. Please check out the latest release branch (currently @with-jangaroo-0.8.4@), since the master branch tends to use unreleased SNAPSHOT versions:
+To give you a quick start, we have set up an [[Ext AS examples project on github|https://github.com/CoreMedia/jangaroo-ext-as-examples]]. Please check out the latest release branch (currently @with-jangaroo-0.8.6@), since the master branch tends to use unreleased SNAPSHOT versions:
 ```
-git clone git://github.com/CoreMedia/jangaroo-ext-as-examples.git -b with-jangaroo-0.8.4
+git clone git://github.com/CoreMedia/jangaroo-ext-as-examples.git -b with-jangaroo-0.8.6
 ```
 
-If you are not familiar with cloning projects from github, you can simply download all files as zip by pressing the prominent "Downloads" button, select the latest link under "Download Packages" (currently @jangaroo-0.8.4@) and unzip the downloaded archive to a directory of your choice.
+If you are not familiar with cloning projects from github, you can simply download all files as zip by pressing the prominent "Downloads" button, select the latest link under "Download Packages" (currently @jangaroo-0.8.6@) and unzip the downloaded archive to a directory of your choice.
 
 h3. Building and Starting the Example
 
@@ -49,7 +49,7 @@ The key to developing Ext JS applications in ActionScript is a Jangaroo library 
       <groupId>net.jangaroo</groupId>
       <artifactId>ext-as</artifactId>
       <type>jangaroo</type>
-      <version>0.8.9</version>
+      <version>0.8.10</version>
     </dependency>
   </dependencies>
 </project>
