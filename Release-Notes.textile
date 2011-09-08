@@ -1,8 +1,18 @@
 h1. Jangaroo Release Notes
 
-h2. Version 0.8.6
+h3. Version 0.8.6
+
+08/29/2011
+
+*Jangaroo*:
+* *Compiler*: fixed corner case: a variable declaration with a type that exactly equals the variable name (yes: lower case classes are despised, but not forbidden!) led to an endless recursion (stack overflow) instead of a compiler error message.
+
 *EXML*:
 * @exml-converter@ tool added, see [[Exml converter]] for details
+* fix: prevent infinite loop in exmlc for cyclic inheritance
+* extracted Jangaroo IDEA Plugin to [[https://github.com/CoreMedia/jangaroo-idea]]
+* If you prefer, you now may write your EXML files in lower case. The name of the generated component class is the name of the EXML file without the @.exml@ suffix, *with upper-case first letter*.
+* The logic to create a lower-case config class from the EXML file name is smarter now. Consecutive upper-case letters are converted to lower-case unless the last one. E.g. @HTMLEditor.exml@ becomes @config/htmlEditor.as@.
 
 h3. Version 0.8.5
 
@@ -20,7 +30,7 @@ h3. Version 0.8.5
 ** For each configuration attribute, it must define a native getter function with the name of the configuration attribute, like @public native function get myProperty():String@ with an appropriate type.
 ** At your option, it may also define a matching native setter function for updating the config object in a type-safe way.
 ** It must define a constructor with a argument typed as @Object@, which it passes to its superclass constructor.
-** At your option, you may also specify config classes for actions. Use @[ExtConfig(target="mypackage.MyAction")]@ as the class annotation in this case.
+** At your option, you may also specify config classes for actions or arbitrary other classes that use a config object in their constructor. Use @[ExtConfig(target="mypackage.MyAction")]@ as the class annotation in this case.
 ** By convention, the config classes of one module should be placed in a single package. Config class names should start with a lower-case character, whereas component or plugin class names should start with an upper-case character. Where possible, the names of the classes should be identical except for capitalization.
 * For each EXML file, both an ActionScript component class and an ActionScript config class are generated.
 ** The component class is placed in the same package as the EXML file.
