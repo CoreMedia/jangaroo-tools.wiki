@@ -1,5 +1,18 @@
 h1. Jangaroo Release Notes
 
+h3. Version 0.8.7
+
+09/30/2011
+
+*Jangaroo*:
+* *Compiler*: fix: incorrect cyclic dependency warnings. Compiler added init code when a class uses its own constants. This resulted in unnecessary runtime overhead and incorrect "cyclic static dependency" warnings.
+* *Compiler*: fix: in API stubs, certain initializers (negative numbers, @NaN@) were suppressed, resulting in errors like "parameters following optional parameter must be optional, too" when building ASDoc. This was because the compiler did not recognize compile time constants correctly.
+* *Runtime*: fix: JooClassDeclaration's @afterInitMembers@ event not sent to listeners that attach when members are already initialized. That broke Ext AS component registration in some corner cases.
+
+*EXML*:
+* Better support for Ext's grid columns. Although they use @xtype@, they are not components, but registered differently. Introduced a new @ExtConfig@ annotation parameter @gctype@ (grid column type). As JSON, it renders as @xtype@, and at runtime, such classes are registered appropriately with @ext.grid.Column@ by Ext AS.
+* fix: In @exml.xsd@, the @cfg@ element only allowed some built-in AS3 types for attribute @type@. It now allows arbitrary strings to let you specify any AS3 type/class.
+
 h3. Version 0.8.6
 
 08/29/2011
