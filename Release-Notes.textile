@@ -6,6 +6,7 @@ h3. Version 0.9.2
 
 * Several compiler fixes
 * Experimental support for "PhantomJS":http://code.google.com/p/phantomjs/. Instead of selenium you can use PhantomJS to run JooUnit tests.
+* *IDEA Plugin*: Update your IDEA plugin to the new version 
 
 h3. Version 0.8.7
 
