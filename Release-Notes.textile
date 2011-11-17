@@ -1,5 +1,12 @@
 h1. Jangaroo Release Notes
 
+h3. Version 0.9.4
+
+11/17/2011
+
+*EXML*:
+* The type attribute of @exml:cfg@ can be a fully qualified class name of the type and not only primitive types.  
+
 h3. Version 0.9.3
 
 11/16/2011
