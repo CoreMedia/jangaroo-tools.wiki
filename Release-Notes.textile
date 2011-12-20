@@ -5,7 +5,7 @@ h3. Version 0.9.6
 11/21/2011
 
 *EXML*:
-* Fix: Some config classes generated from EXML contained a superfluous </p>, which ASDoc does not like.
+* Fix: Some config classes generated from EXML contained a superfluous &lt;/p>, which ASDoc does not like.
 
 h3. Version 0.9.5
 
