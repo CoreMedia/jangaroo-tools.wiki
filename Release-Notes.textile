@@ -6,7 +6,7 @@ h3. Version 0.9.7
 
 *Jangaroo*:
 * *Compiler*: Closure compatibility (at least for SIMPLE_OPTIMIZATIONS)
-** don't add init code for primitive / built-in classes (this is also a small optimization)
+** don't add init code for primitive / built-in classes (this is also a small optimization): Closure does not like reserved words like @int@ to appear in JavaScript code
 ** neutralize extra comma in the array of class members by adding an @undefined@ item
 * *Compiler*: The constructor function is no longer renamed (the function name used to be class name + @$@), as in the meantime, it is longer wrapped and thus may be called directly.
 * *Maven*: Feature: In addition to @jangaroo-application.js@, the @package@ goal now creates a file @jangaroo-application-all.js@, which contains the complete JavaScript code for the whole application.
