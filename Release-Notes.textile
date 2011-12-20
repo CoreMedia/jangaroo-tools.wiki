@@ -1,11 +1,28 @@
 h1. Jangaroo Release Notes
 
+h3. Version 0.9.7
+
+12/20/2011
+
+*Jangaroo*:
+* *Compiler*: Closure compatibility (at least for SIMPLE_OPTIMIZATIONS)
+** don't add init code for primitive / built-in classes (this is also a small optimization)
+** neutralize extra comma in the array of class members by adding an @undefined@ item
+* *Compiler*: The constructor function is no longer renamed (the function name used to be class name + @$@), as in the meantime, it is longer wrapped and thus may be called directly.
+* *Maven*: Feature: In addition to @jangaroo-application.js@, the @package@ goal now creates a file @jangaroo-application-all.js@, which contains the complete JavaScript code for the whole application.
+* *Maven*: Fix: Since there were problems with running unit tests with "normal" phantom.js runner, made "page runner" the default.
+
+*EXML*:
+* Feature: EXML constants can now be of any type and be initialized with arbitrary expressions
+* Feature: You can now define local variables in EXML, using @<exml:var name="..." type="..." value="{...}"/>@. These are convenient for re-occurring expressions in AS3 fragments embedded in EXML.
+* Fix: @</p>@ was missing for non-component EXML classes (ASDoc still does not like unmatched tags).
+
 h3. Version 0.9.6
 
 11/21/2011
 
 *EXML*:
-* Fix: Some config classes generated from EXML contained a superfluous &lt;/p>, which ASDoc does not like.
+* Fix: Some config classes generated from EXML contained a superfluous @</p>@, which ASDoc does not like.
 
 h3. Version 0.9.5
 
