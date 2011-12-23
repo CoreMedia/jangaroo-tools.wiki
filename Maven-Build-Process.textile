@@ -270,7 +270,6 @@ The AS3 source stubs are also helpful for IDEs and for ASDoc, since they are mor
 | &nbsp;&nbsp;Examples         | @/META-INF/joo-api/com/acme/HelloWorld.as@
                                  @/META-INF/joo-api/com/acme/HelloWorld_properties.as@                    |
 
-
 h4. Aggregated JavaScript from Compiled ActionScript
 
 |_.Phase|_.Plugin |_.Goal|
@@ -707,3 +706,52 @@ h4. ActionScript Generated from EXML Files
 |_.Temporary output file path | @/target/generated-test-sources/joo/<package>/<class>.as@           |
 | &nbsp;&nbsp;Example         | @/target/generated-test-sources/joo/com/acme/HelloWorldTestView.as@ |
 
+h2. Unit Testing
+
+The @jangaroo-maven-plugin@ integrates with [phantomjs](http://www.phantomjs.org/) (version 0.9.0) or [selenium](http://seleniumhq.org/) (since 0.3.6) to execute unit tests. The plugin gives phantomjs priority over selenium, so if both phantomjs and selenium are available, it uses phantomjs to execute the tests. If phantomjs is not not available, selenium  is used. Jetty is used to serve a tests.html file if selenium is used. The test configuration supports the following parameters:
+
+|_.Param name|_.Description|_.Applies to|
+| testOutputDirectory | where to store the files to test | both |
+| testSourceDirectory | where to find the test sources | both |
+| testResultOutputDirectory | test results go here | both |
+| testFailureIgnore | whether or not to tear down maven if tests fail | both |
+| testsHtml | name of html file to load | selenium |
+| jooUnitSeleniumRCHost | the selenium RC host | selenium |
+| jooUnitSeleniumRCPort | the selenium RC port | selenium |
+| jooUnitSeleniumBrowserStartCommand | the browser to run with selenium | selenium |
+| jooUnitJettyPortUpperBound | | selenium |
+| jooUnitJettyPortLowerBound | | selenium |
+| jooUnitTestExecutionTimeout | test timeout | both ^1^ |
+| phantomBin | path to phantomjs executable (defaults to @/usr/local/bin/phantomjs@) | phantomjs |
+| phantomTestRunner | javascript file to pass to phatomjs (see @joounit@ documentation) | phantomjs |
+| phantomTestSuite | name of the test suite to run | phantomjs ^2^ |
+| phantomArgs | arguments to be passed to phantomTestRunner (see @joounit@ documentation) | phantomjs ^3^ |
+
+^1^ Since 0.9.8. In earlier versions, @jooUnitTestExecutionTimeout@ applies to selenium only.
+
+^2^ The phantomjs configuration requires the parameter @phantomTestSuite@ because phantomjs supports loading javascript without loading an html file.
+
+^3^ Since 0.9.8 @phantomArgs@ is a JSON string configuring the @phantomTestRunner@. In earlier versions, the only valid value is @timeout=<Timeout>@
+
+|_.Phase|_.Plugin |_.Goal|
+| @test@ | @jangaroo-maven-plugin@ | @test@ |
+
+Example configuration:
+
+```xml
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>net.jangaroo</groupId>
+        <artifactId>jangaroo-maven-plugin</artifactId>
+        <configuration>
+          <jooUnitTestExecutionTimeout>120000</jooUnitTestExecutionTimeout>
+          <phantomTestSuite>net.jangaroo.net.TestSuite</phantomTestSuite>
+          <phantomTestRunner>joo/phantomjs-joounit-runner.js</phantomTestRunner>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+```
+
+Note that test output files are not generated if @maven.test.skip@ is set to true.
