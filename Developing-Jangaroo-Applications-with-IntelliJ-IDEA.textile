@@ -1,48 +1,63 @@
 h1. Developing Jangaroo Applications with IntelliJ IDEA 
 
-[[IntelliJ IDEA|http://www.jetbrains.com/idea/]] is an IDE by JetBrains that started as a Java IDE, but in the meantime [[supports many other languages|http://www.jetbrains.com/idea/webhelp/supported-languages.html]], among them AS3. [[IDEA 10.5 Ultimate Edition|http://www.jetbrains.com/idea/index.html#ultimate]] offers many convenient features you need for Jangaroo development:
+[[IntelliJ IDEA|http://www.jetbrains.com/idea/]] is an IDE by JetBrains that started as a Java IDE, but in the meantime [[supports many other languages|http://www.jetbrains.com/idea/webhelp/supported-languages.html]], among them AS3. [[IDEA Ultimate Edition|http://www.jetbrains.com/idea/index.html#ultimate]] offers many convenient features you need for Jangaroo development:
 * AS3 language support
 * Maven integration
 * JavaScript debugging (Firefox and Chrome)
 
-We have created a dedicated Jangaroo IDEA plugin called "Jangaroo Language" to complement Jangaroo support in IDEA. Because of the plugin, IDEA is currently the recommended choice for professional Jangaroo development.
+We have created dedicated Jangaroo IDEA plugins to complement Jangaroo support in IDEA. Because of these plugins, IDEA is currently the recommended choice for professional Jangaroo development.
 
 Note that AS3 and extended Maven support are only available in IDEA's commercial Ultimate Edition, _not_ in the free Community Edition. However, you can download a 30 days trial version of Ultimate Edition, purchase it, or contribute to Jangaroo and, upon request, share the free license JetBrains has kindly donated to the Jangaroo project for Open Source development.
 
-h2. Additional Plugin Features
+h2. Plugins Overview
 
-The Jangaroo Language IDEA plugin adds the following features:
-* *Adapted Maven import:* IDEA can import Maven projects, but does not know about Jangaroo's Maven extensions. The Jangaroo Language plugin adds support for dependencies between Jangaroo modules and automatically configures the Jangaroo compiler.
-* *Incremental compile:* while you could just invoke Maven to compile your Jangaroo classes, IDEA offers much more elegant and faster compiler support. The plugin integrates the Jangaroo compiler into IDEA's incremental build process, so that only changed files are recompiled and redeployed. This results in a much faster turn-around.
-* *Deployment:* A Jangaroo application aggregates scripts and other resources from all its modules. When building a multi-module project in IDEA, the Jangaroo Language IDEA plugin takes care of all changed Jangaroo files being deployed into the Web application. Thus, the fast turn-around even works for multi-module projects.
-* *Jangaroo configuration UI:* IDEA can be extended by so-called _facets_ to let you edit module settings for new languages or tools. The Jangaroo Language plugin adds such a facet for the ActionScript-to-JavaScript compiler. IDEA 10 and up supports _artifacts_ that describe how a Web application is assembled. The plugin adds a new packaging type that takes care of deploying Jangaroo resources.
+Since we have been working on the Jangaroo IDEA plugins for quite some time, in the meantime there are a number of plugins, which can be a bit confusing at first sight. Essentially, there now is one consolidated plugin called _Jangaroo 0.9_ that can be used to invoke any 0.9.x Jangaroo compiler. For people who are stuck with older versions, here is an overview of all Jangaroo IDEA plugins that are still available.
+
+* *Jangaroo 0.9*: a single plugin for both AS3-to-JS compilation and EXML support that can handle all 0.9.x Jangaroo Tools versions
+** _IDEA versions_: 10 and 11
+** _Jangaroo versions_: 0.9.x
+* *Jangaroo*: a single plugin for both AS3-to-JS compilation and EXML support
+** _IDEA versions_: 10 and 11 (not thoroughly tested)
+** _Jangaroo versions_: 0.8.6
+* *Jangaroo Language* and *Jangaroo EXML*: two separate plugins for Jangaroo AS3-to-JS compilation and EXML support
+** _IDEA versions_: 9 and 10
+** _Jangaroo versions_: up to 0.8.3. You have to install the IDEA plugin version matching the desired Jangaroo version. The IDEA plugin version starts with the IDEA version (9 or 10), the next three numbers are the bundled Jangaroo version (e.g. 0.8.1), then follows the IDEA plugin build number (e.g. 1), resulting in a five-part version number (e.g. 10.0.8.1.1).
+
+Again, the recommended plugin is *Jangaroo 0.9*. Note that this plugin is _not_ compatible with older Jangaroo Tools versions (e.g. 0.8.6). If you need to use an older Jangaroo Tools version, you have to use the old plugins (and probably also an old IDEA version).
+
+Important: you can _install_ all of the above plugins at the same time, but always take care that _only one_ of them is _enabled_ (and the others are disabled). (In this formula, _Jangaroo Language_ plus _Jangaroo EXML_ count as one, as they complement each other to provide the functionality of any of the two new plugins.) Note that changing the enabled status of a plugin (just as installing a plugin) requires an IDEA restart.
+
+h2. Plugin Features
+
+All Jangaroo IDEA plugins add the following features:
+* *Adapted Maven import:* IDEA can import Maven projects, but does not know about Jangaroo's Maven extensions. The Jangaroo plugins add support for dependencies between Jangaroo modules and automatically configure the Jangaroo compilers.
+* *Incremental compile:* while you could just invoke Maven to compile your Jangaroo classes, IDEA offers much more elegant and faster compiler support. The plugins integrate the Jangaroo compiler into IDEA's incremental build process, so that only changed files are recompiled and redeployed. This results in a much faster turn-around.
+* *Deployment:* A Jangaroo application aggregates scripts and other resources from all its modules. When building a multi-module project in IDEA, the Jangaroo IDEA plugins take care of all changed Jangaroo files being deployed into the Web application. Thus, the fast turn-around even works for multi-module projects.
+* *Jangaroo configuration UI:* IDEA can be extended by so-called _facets_ to let you edit module settings for new languages or tools. The Jangaroo plugins add such a facet for the ActionScript-to-JavaScript compiler. IDEA 10 and up supports _artifacts_ that describe how a Web application is assembled. The plugins add a new packaging type that takes care of deploying Jangaroo resources.
+* *Jangaroo SDK:* The latest plugin _Jangaroo 0.9_ supports the configuration of different versions of Jangaroo Tools, extending IDEA by a custom SDK type.
+
+For EXML features added by the plugins, see "Developing Ext AS Applications with IntelliJ IDEA":https://github.com/CoreMedia/jangaroo-tools/wiki/Developing-Ext-AS-Applications-with-IntelliJ-IDEA.
 
 h2. Installation
 
-The Jangaroo Language plugin can be installed as usual using the IDEA plugin manager. Note that you need IDEA 9+ Ultimate Edition, because the Community Edition does not include AS3 support. Also, the bundled plugins "Maven Integration" and "Java EE Integration" must be activated for the Jangaroo Language plugin to be enabled.
+Any Jangaroo plugin can be installed as usual using the IDEA plugin manager. Note that you need IDEA Ultimate Edition, because the Community Edition does not include AS3 support. Also, the bundled plugins "Maven Integration" and "Java EE Integration" must be activated for the Jangaroo plugin to be enabled. To chose the right plugin(s) to install, see section _Plugins Overview_. In the following, the usual case of installing _Jangaroo 0.9_ is described.
 
-h3. Installing the Latest Plugin Version
+Invoke IDEA's plugin manager, either through the button on the top right of the welcome screen, or through "File | Settings | Plugins".
 
-Invoke IDEA's plugin manager, either through the button on the top right of the welcome screen, or through "File | Settings | Plugins". In the plugin manager, click on the "Available" tab and search for "Jangaroo". Select "Jangaroo Language" and hit the "Download and Install" button. You will have to restart IDEA for the plugin to install (alas, it's not Eclipse).
+* *IDEA 10*: In the plugin manager, click on the "Available" tab and search for "Jangaroo".
+* *IDEA 11*: In the plugin manager, click on "Browse repositories..." and search for "Jangaroo".
 
-!IDEA-Plugin-Jangaroo-Language-install.png(Installing the Jangaroo Language plugin in IntelliJ IDEA)!
+Select "Jangaroo 0.9" and hit the "Download and Install" button. You will have to restart IDEA for the plugin to install (alas, it's not Eclipse).
+
+!IDEA-Plugin-Jangaroo-0.9-install.png(Installing the Jangaroo 0.9 plugin in IntelliJ IDEA 11)!
 
 Only after having installed the plugin, importing a Jangaroo Maven project ends with the expected result. (Without the plugin, IDEA does not import libraries correctly.)
 
-This process always installs the latest version of the Jangaroo Language IDEA plugin. While there are different versions of the plugin for IDEA 9 and 10+, the right version is selected automatically. IDEA 9 does not support artifacts, thus you cannot build projects with more than one Jangaroo application in IDEA 9.
+This process always installs the latest version of the Jangaroo 0.9 IDEA plugin. Please check for updates regularly. When updating, do not forget to actually click the "Update Plugin" button or context menu, just selecting the plugin and clicking "OK" does not suffice.
 
-h3. Installing a Specific Plugin Version
+h2. Setting up the Demo Jangaroo Maven Project
 
-Usually, you should install the latest Jangaroo Language plugin version as described above. However, the plugin comes bundled with the latest Jangaroo compiler version, and there are situations where you have to use a prior compiler version for the sake of compatibility. Using a different compiler version when building with IDEA compared to when building via Maven can lead to unexpected results and weird errors. To avoid this pitfall, we plan to enable the IDEA plugin to call different Jangaroo compiler versions, depending on its settings (as usually imported from your Maven POM). Until then, you have to make sure your IDEA plugin version and the compiler version defined in your Maven POM match. Unfortunately, installing an older version of an IDEA plugin is a non-standard use case in IDEA. If you cannot change the compiler version in the Maven POM, in the following, you find instructions how to install a specific version of the IDEA plugin.
-
-The JetBrains IntelliJ IDEA Plugin Repository contains [[all versions of the Jangaroo Language IDEA plugin|http://plugins.intellij.net/plugin/?idea&id=4281]]. You can download the plugin as a ZIP and unpack in your @.IntelliJIdea10/config/plugins@ directory (the IDEA knowledge base lists the exacts [[IDEA files locations on different operating systems|http://devnet.jetbrains.net/docs/DOC-181]]).
-
-If you have to set up a dedicated Jangaroo Language plugin version for a team, it is much more convenient and quite simple to set up an [[IDEA Enterprise Plugin Repository|http://www.jetbrains.com/idea/webhelp/plugins-3.html#repos]]. Essentially, you provide an XML file under some URL every developer has to configure _once_. This XML file contains information on all IDEA plugins to install, with their exact version and URL. As mentioned above, the [[URLs of all Jangaroo Language plugin versions|http://plugins.intellij.net/plugin/?idea&id=4281]] can be found in the JetBrains IntelliJ IDEA Plugin Repository.
-
-
-h2. Setting up the demo Jangaroo Maven Project
-
-To have a project to start with, we use a Jangaroo demo project available on github. For the following steps, you need to have a git client installed and git enabled in IDEA. If you have neither, you can also download the project files to a local directory.
+To have a project to start with, we use a Jangaroo demo project available on github. For the following steps, you need to have a git client installed and git enabled in IDEA. If you have neither, you can also download the project files as a @zip@ and unpack to a local directory.
 
 h3. Cloning from github
 
