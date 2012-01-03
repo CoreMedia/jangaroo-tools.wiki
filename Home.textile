@@ -20,7 +20,7 @@ h2. [[Ext AS]]
 Ext AS is an approach to develop Ext JS applications in ActionScript and XML. While for the ActionScript part, you combine the usual AS3-to-JS compiler with an Ext AS API module, for the XML part, there is an additional tool that compiles so-called EXML to AS3.
 
 * [[Ext AS]]
-* [[Developing Ext AS Applications with IntelliJ IDEA]]
+* "Developing Ext AS Applications with IntelliJ IDEA":/CoreMedia/jangaroo-idea/wiki/Developing-Ext-AS-Applications-with-IntelliJ-IDEA
 
 
 h2. [[IDE Support]]
@@ -28,8 +28,8 @@ h2. [[IDE Support]]
 Introduction/overview: [[IDE Support]]
 
 IntelliJ-IDEA-specific:
-* [[Developing Jangaroo Applications with IntelliJ IDEA]]
-* [[Developing Ext AS Applications with IntelliJ IDEA]]
+* "Developing Jangaroo Applications with IntelliJ IDEA":/CoreMedia/jangaroo-idea/wiki/Developing-Jangaroo-Applications-with-IntelliJ-IDEA
+* "Developing Ext AS Applications with IntelliJ IDEA":/CoreMedia/jangaroo-idea/wiki/Developing-Ext-AS-Applications-with-IntelliJ-IDEA
 
 h2. [[Release Notes]]
 
