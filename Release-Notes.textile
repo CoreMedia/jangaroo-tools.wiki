@@ -1,5 +1,27 @@
 h1. Jangaroo Release Notes
 
+h3. Version 0.9.9
+
+01/10/2012
+
+*Jangaroo*
+* *Build process*: Fix: bad combination of dependencies lead to broken Selenium test runner
+
+h3. Version 0.9.8
+
+01/09/2012
+
+*Jangaroo*:
+* *Compiler*: Fix: "JOO-1 Field initializers are broken in Firefox 9":http://jangaroo.myjetbrains.com/youtrack/issue/JOO-1
+* *Compiler*: Fix: "JOO-7 for ... in loop does not support arbitrary lvalue, only variable":http://jangaroo.myjetbrains.com/youtrack/issue/JOO-7
+* *Build process*: Fix: the new "jangaroo-application-all.js" build process refactoring broke that test classes are used as a single *-test.classes.js file. This does no real harm besides a minor performance impact during unit testing (the test classes are loaded separately).
+* *Build process*: Fix: running phantomjs under Unix
+
+*EXML*:
+* Fix: "JOO-5 Type guessing is applied to typed EXML attributes":http://jangaroo.myjetbrains.com/youtrack/issue/JOO-5
+* Fix: "JOO-6 EXML int / uint config properties produce non-validating XSD":http://jangaroo.myjetbrains.com/youtrack/issue/JOO-6
+
+
 h3. Version 0.9.7
 
 12/20/2011
