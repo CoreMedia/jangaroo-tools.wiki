@@ -708,7 +708,7 @@ h4. ActionScript Generated from EXML Files
 
 h2. Unit Testing
 
-The @jangaroo-maven-plugin@ integrates with "phantomjs":http://www.phantomjs.org (version 0.9.0) or "selenium":http://seleniumhq.org/ (since 0.3.6) to execute unit tests. The plugin gives phantomjs priority over selenium, so if both phantomjs and selenium are available, it uses phantomjs to execute the tests. If phantomjs is not not available, selenium  is used. Jetty is used to serve a tests.html file if selenium is used. The test configuration supports the following parameters:
+The @jangaroo-maven-plugin@ integrates with "phantomjs":http://www.phantomjs.org (version 0.9.0) or "selenium":http://seleniumhq.org/ (since 0.3.6) to execute unit tests. The plugin gives phantomjs priority over selenium, so if both phantomjs and selenium are available, it uses phantomjs to execute the tests. If phantomjs is not available, selenium  is used. Jetty is used to serve a tests.html file if selenium is used. The test configuration supports the following parameters:
 
 |_.Param name|_.Description|_.Applies to|
 | testOutputDirectory | where to store the files to test | both |
