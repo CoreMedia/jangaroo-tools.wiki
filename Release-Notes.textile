@@ -5,8 +5,9 @@ h3. Version 0.9.10
 02/15/2012
 
 *Jangaroo*
-* *Maven*: Fix: "JOO-9 jangaroo-maven-plugin Should Use PATH To Load phantomjs":http://jangaroo.myjetbrains.com/youtrack/issue/JOO-9, improved phantomjs detection
+* *Maven*: Fix: "JOO-9 jangaroo-maven-plugin Should Use PATH To Load phantomjs":http://jangaroo.myjetbrains.com/youtrack/issue/JOO-9, also fixed phantomjs detection and test error handling
 * *Runtime*: Removed obsolete property @caller@ and improved documentation of @Arguments@, the type of the @arguments@ variable
+* *Runtime*: Fix: "JOO-8 Enable external script loading via joo.loadScript()":http://jangaroo.myjetbrains.com/youtrack/issue/JOO-8
 * *Runtime*: Fix: "JOO-14 Jangaroo runtime: joo.debug is actually not a boolean but some crazy object":http://jangaroo.myjetbrains.com/youtrack/issue/JOO-14
 * *Compiler*: Do not use auxiliary variables for packages ($1, $2, ...) inside comments, where the original AS3 code should be kept 
 * *Compiler*: Fix: "JOO-15 Parameter default value white space is used twice in generated debuggable code":http://jangaroo.myjetbrains.com/youtrack/issue/JOO-15
