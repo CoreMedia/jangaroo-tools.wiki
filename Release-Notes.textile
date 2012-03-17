@@ -1,5 +1,16 @@
 h1. Jangaroo Release Notes
 
+h3. Version 0.9.11
+
+02/24/2012
+
+*Jangaroo*
+* *Compiler*: New Feature "public API definition and checking". You can now annotate classes with @[PublicApi]@, and set the compiler flag @--publicApiViolations@ to configure how the compiler reacts on usage of classes from other modules that are _not_ annotated as @[PublicApi]@. @error@ means to stop the build with an error, @warn@ to only report a warning, and @allow@ to ignore usage of non-public-API classes.
+* *Compiler*: some fixes for API stub generation, especially concerning constants.
+
+*EXML*
+* *Compiler*: Supports the public API definition by the new attribute @publicApi@, which can be @false@ (both generated classes are not public API), @config@ (only the generated config class is public API), or @true@ (both generated classes are public API).
+
 h3. Version 0.9.10
 
 02/15/2012
