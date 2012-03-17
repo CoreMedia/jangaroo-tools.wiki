@@ -1,5 +1,17 @@
 h1. Jangaroo Release Notes
 
+h3. Version 0.9.10
+
+02/15/2012
+
+*Jangaroo*
+* *Maven*: Fix: "JOO-9 jangaroo-maven-plugin Should Use PATH To Load phantomjs":http://jangaroo.myjetbrains.com/youtrack/issue/JOO-9, improved phantomjs detection
+* *Runtime*: Removed obsolete property @caller@ and improved documentation of @Arguments@, the type of the @arguments@ variable
+* *Runtime*: Fix: "JOO-14 Jangaroo runtime: joo.debug is actually not a boolean but some crazy object":http://jangaroo.myjetbrains.com/youtrack/issue/JOO-14
+* *Compiler*: Do not use auxiliary variables for packages ($1, $2, ...) inside comments, where the original AS3 code should be kept 
+* *Compiler*: Fix: "JOO-15 Parameter default value white space is used twice in generated debuggable code":http://jangaroo.myjetbrains.com/youtrack/issue/JOO-15
+* *Compiler*: Optimized code layout for parameter initializers, as "described in the Jangaroo blog":http://blog.jangaroo.net/2012/01/simulating-actionscript-parameter.html
+
 h3. Version 0.9.9
 
 01/10/2012
