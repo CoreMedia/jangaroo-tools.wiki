@@ -1,5 +1,22 @@
 h1. Jangaroo Release Notes
 
+h3. Version 0.9.12
+
+03/16/2012
+
+*Jangaroo*
+* *Runtime*: Feature: new @joo.localization@ configuration option: @preferredLocales@
+  This allows Jangaroo applications to select the best fit between the user's browser settings and the locales supported by the Jangaroo application. All you need is a simple service that "mirrors" the "Accept-Language" request header as a JSONP response (see ASDoc of @joo.localization.preferredLocales@).
+  Also corrected when Jangaroo stores the locale Cookie: no longer when it is retrieved, but only when set explicitly via @ResourceBundleAwareClassLoader.INSTANCE.setLocale()@.
+* *Compiler*: Feature: you can now suppress the warning "'this' may be unbound and is untyped in functions, even inside methods" if you explicitly cast @this@ to the expected type. You may use an "old-style" type cast (@Type(this)@) or @this as Type@. Note that type casts currently do not introduce any runtime overhead (they are just kept as comment), while @as@ expressions actually check the type at runtime (and evaluate to @null@ if the runtime type is incompatible).
+* *Compiler*: internal refactorings to separate AST classes and code generation more cleanly
+
+*EXML*
+* *Compiler*: Fix: import for type of @<exml:var>@ was not generated automatically
+* *Compiler*: Feature: Allow providing a custom EXML target class implementation, so that only a config class is generated from the EXML source file. Simply provide a target class of the same name, starting with an upper-case letter. This is especially useful for plugins, for which there is no class to extend (only an interface), and there is usually not much declarative about a plugin save the config attributes it defines.
+* *Compiler*: Feature: The EXML target element that specifies which EXML config/target class to extend is now optional, because if the config class is not supposed to extend any other class (inherits from @joo.JavaScriptObject@ directly), you can still use the @baseClass@ attribute to specify the super class of the generated target class.
+* *Compiler*: Change: AS3 code generated from EXML no longer has compile-time dependencies on target classes, only on config classes. While for components and plugins, it has always been like this, Actions and all other classes were created using the target class constructor. Now, there is a generic EXML factory @net.jangaroo.ext.create()@ that takes the config class and an untyped config object and creates an instance of the target class. Because the target class is read from the @[ExtConfig(target="...")]@ annotation at runtime, there is no compile-time dependency anymore. This allows to define more concise public APIs.
+
 h3. Version 0.9.11
 
 02/24/2012
