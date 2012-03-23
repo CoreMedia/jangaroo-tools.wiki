@@ -4,6 +4,8 @@ h3. Version 0.9.12
 
 03/16/2012
 
+"Fixed issues":http://jangaroo.myjetbrains.com/youtrack/issues?q=Fixed+in+build%3A+0.9.12
+
 *Jangaroo*
 * *Runtime*: Feature: new @joo.localization@ configuration option: @preferredLocales@
   This allows Jangaroo applications to select the best fit between the user's browser settings and the locales supported by the Jangaroo application. All you need is a simple service that "mirrors" the "Accept-Language" request header as a JSONP response (see ASDoc of @joo.localization.preferredLocales@).
@@ -21,6 +23,8 @@ h3. Version 0.9.11
 
 02/24/2012
 
+"Fixed issues":http://jangaroo.myjetbrains.com/youtrack/issues?q=Fixed+in+build%3A+0.9.11
+
 *Jangaroo*
 * *Compiler*: New Feature "public API definition and checking". You can now annotate classes with @[PublicApi]@, and set the compiler flag @--publicApiViolations@ to configure how the compiler reacts on usage of classes from other modules that are _not_ annotated as @[PublicApi]@. @error@ means to stop the build with an error, @warn@ to only report a warning, and @allow@ to ignore usage of non-public-API classes.
 * *Compiler*: some fixes for API stub generation, especially concerning constants.
@@ -31,6 +35,8 @@ h3. Version 0.9.11
 h3. Version 0.9.10
 
 02/15/2012
+
+"Fixed issues":http://jangaroo.myjetbrains.com/youtrack/issues?q=Fixed+in+build%3A+0.9.10
 
 *Jangaroo*
 * *Maven*: Fix: "JOO-9 jangaroo-maven-plugin Should Use PATH To Load phantomjs":http://jangaroo.myjetbrains.com/youtrack/issue/JOO-9, also fixed phantomjs detection and test error handling
@@ -45,12 +51,16 @@ h3. Version 0.9.9
 
 01/10/2012
 
+"Fixed issues":http://jangaroo.myjetbrains.com/youtrack/issues?q=Fixed+in+build%3A+0.9.9
+
 *Jangaroo*
 * *Build process*: Fix: bad combination of dependencies lead to broken Selenium test runner
 
 h3. Version 0.9.8
 
 01/09/2012
+
+"Fixed issues":http://jangaroo.myjetbrains.com/youtrack/issues?q=Fixed+in+build%3A+0.9.8
 
 *Jangaroo*:
 * *Compiler*: Fix: "JOO-1 Field initializers are broken in Firefox 9":http://jangaroo.myjetbrains.com/youtrack/issue/JOO-1
@@ -66,6 +76,8 @@ h3. Version 0.9.8
 h3. Version 0.9.7
 
 12/20/2011
+
+"Fixed issues":http://jangaroo.myjetbrains.com/youtrack/issues?q=Fixed+in+build%3A+0.9.7
 
 *Jangaroo*:
 * *Compiler*: Closure compatibility (at least for SIMPLE_OPTIMIZATIONS)
