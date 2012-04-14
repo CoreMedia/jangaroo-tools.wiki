@@ -1,5 +1,12 @@
 h1. Jangaroo Release Notes
 
+h3. Version 0.9.13
+
+03/23/2012
+
+"Fixed issues":http://jangaroo.myjetbrains.com/youtrack/issues?q=Fixed+in+build%3A+0.9.13
+
+
 h3. Version 0.9.12
 
 03/16/2012
