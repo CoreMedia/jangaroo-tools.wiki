@@ -1,5 +1,14 @@
 h1. Jangaroo Release Notes
 
+h3. Version 0.9.14
+
+04/06/2012
+
+"Fixed issues":http://jangaroo.myjetbrains.com/youtrack/issues?q=Fixed+in+build%3A+0.9.14
+
+*Jangaroo*
+* *Compiler*: The compiler now re-checks class file names for upper-/lower-case spelling, because under Windows, getting a file @Foo.as@ also returns a file called @foo.as@. This makes the behavior of @jooc@ more predictable when used under *nix and Windows.
+
 h3. Version 0.9.13
 
 03/23/2012
