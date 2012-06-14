@@ -1,5 +1,12 @@
 h1. Jangaroo Release Notes
 
+h3. Version 2.0-preview-1
+
+06/14/2012
+
+First preview release of next major Jangaroo version, featuring a simplified Maven build process.
+There will still be maintenance releases for 0.9.x, resulting in a 1.0 release.
+
 h3. Version 0.9.15
 
 04/26/2012
