@@ -2,7 +2,7 @@ h1. Jangaroo IDE Support
 
 You can develop Jangaroo applications with any ActionScript-capable IDE like FlashDevelop, Adobe Flash Builder, Eclipse/axdt, Powerflasher FDT, or IntelliJ IDEA Ultimate Edition and use the command line for building the application with Maven. However, you still have to set up the project by hand (source path, libraries, external commands, ...) and in the worst case, when compiling, navigate to compiler errors manually.
 
-To provide an optimal developer experience, we offer two better solutions. We provide a project template and set up tips for FlashDevelop, and a full-featured plugin for IntelliJ IDEA Ultimate 9 to 10.5.
+To provide an optimal developer experience, we offer two better solutions. We provide a project template and set up tips for FlashDevelop, and a full-featured plugin for IntelliJ IDEA Ultimate.
 
 h2. FlashDevelop
 
@@ -34,7 +34,7 @@ Because of the plugin, IDEA is currently the recommended choice for professional
 * UI for compiler settings
 * perfect Maven integration for building and starting Jangaroo Web apps directly from the IDE
 
-You can find all details on the dedicated page [[Developing Jangaroo Applications with IntelliJ IDEA]].
+You can find all details in the dedicated [[Jangaroo IDEA Plugin wiki|https://github.com/CoreMedia/jangaroo-idea/wiki]].
 
 h2. Eclipse
 
