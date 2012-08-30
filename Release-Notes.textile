@@ -1,5 +1,28 @@
 h1. Jangaroo Release Notes
 
+h3. Version 2.0-preview-5
+
+08/30/2012
+
+* Integrated 0.9.16 changes for a new way of generating AS3 API stubs from a common API model
+* There are now EXML XSDs with upper-case elements referencing component classes directly. For backwards-compatibility, you can still use the module-global XSD with lower-case elements referencing the config classes.
+
+"Fixed issues":http://jangaroo.myjetbrains.com/youtrack/issues/JOO?q=Fix+versions%3A+2.0-preview-5
+
+h3. Version 2.0-preview-4
+
+07/05/2012
+
+"Fixed issues":http://jangaroo.myjetbrains.com/youtrack/issues/JOO?q=Fix+versions%3A+2.0-preview-4
+
+h3. Version 2.0-preview-3
+
+06/29/2012
+
+"Fixed issues":http://jangaroo.myjetbrains.com/youtrack/issues/JOO?q=Fix+versions%3A+2.0-preview-3
+
+h1. Jangaroo Release Notes
+
 h3. Version 2.0-preview-2
 
 06/29/2012
@@ -9,6 +32,8 @@ h3. Version 2.0-preview-2
 h3. Version 0.9.16
 
 06/28/2012
+
+* New way of generating AS3 API stubs from a common API model
 
 "Fixed issues":http://jangaroo.myjetbrains.com/youtrack/issues?q=Fixed+in+build%3A+0.9.16
 
