@@ -1,5 +1,13 @@
 h1. Jangaroo Release Notes
 
+h3. Version 2.0.0
+
+09/26/2012
+
+* Got rid of the "-preview" suffix. Jangaroo 2 is approved for use in production systems from now on! Jangaroo 1.0.0 release (still supporting the pre-Servlet-3 Maven build process) is to follow soon.
+
+"Fixed issues":http://jangaroo.myjetbrains.com/youtrack/issues/JOO?q=Fix+versions%3A+2.0.0
+
 h3. Version 2.0-preview-6
 
 09/02/2012
