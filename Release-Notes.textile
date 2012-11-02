@@ -1,5 +1,19 @@
 h1. Jangaroo Release Notes
 
+h3. Version 2.0.2
+
+11/02/2012
+
+"Fixed issues":http://jangaroo.myjetbrains.com/youtrack/issues/JOO?q=Fix+versions%3A+2.0.2
+
+* The new EXML config "mode" feature had to be fixed and re-released. This does not affect generated code of any Jangaroo Libs, only compilation of EXML code. Thus we did not re-release Jangaroo Libs, but be sure to use @jangaroo-runtime@ to 2.0.2, when using @jangaroo-tools@ 2.0.2 (use Maven dependency management!).
+
+h3. Version 2.0.1
+
+11/02/2012
+
+"Fixed issues":http://jangaroo.myjetbrains.com/youtrack/issues/JOO?q=Fix+versions%3A+2.0.1
+
 h3. Version 2.0.0
 
 09/26/2012
