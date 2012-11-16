@@ -1,4 +1,14 @@
-h1. Jangaroo Release Notes
+h3. Version 1.0.0
+
+11/16/2012
+
+Although we already have a next major Jangaroo version, namely 2.0, the 1.0 release was still pending.
+Here it is! It accumulates all compiler and library bug fixes and features from preceding 2.0 releases, excluding everything that deals with the new packaging / build process.
+Everybody should update their projects to Jangaroo 1.0.x (or 2.0.x, if you run Jangaroo in a Java Servlet 3 container).
+We will continue to provide bug fixes for both Jangaroo 1 and 2.
+
+"Fixed issues":http://jangaroo.myjetbrains.com/youtrack/issues/JOO?q=Fix+versions%3A+1.0.0
+
 
 h3. Version 2.0.2
 
@@ -50,8 +60,6 @@ h3. Version 2.0-preview-3
 06/29/2012
 
 "Fixed issues":http://jangaroo.myjetbrains.com/youtrack/issues/JOO?q=Fix+versions%3A+2.0-preview-3
-
-h1. Jangaroo Release Notes
 
 h3. Version 2.0-preview-2
 
