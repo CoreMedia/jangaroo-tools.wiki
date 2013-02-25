@@ -6,6 +6,15 @@ h3. Version 2.0.4
 
 As the 2.0.4 release only contains fixes in the Maven plugin, not in the compiler itself, jangaroo-libs has not been updated and stays at 2.0.3. Please do take care though to use version 2.0.4 of jangaroo-runtime, because jangaroo-runtime 2.0.3 will refuse to load classes built with jangaroo-tools 2.0.4 (runtime version check fails).
 
+h3. Version 1.0.1
+
+02/25/2013
+
+"Fixed issues":http://jangaroo.myjetbrains.com/youtrack/issues/JOO?q=Fix+versions%3A+1.0.1
+
+As the 1.0.1 release only contains fixes in the Maven plugin, not in the compiler itself, jangaroo-libs has not been updated and stays at 1.0.0. Please do take care though to use version 1.0.1 of jangaroo-runtime, because jangaroo-runtime 1.0.0 will refuse to load classes built with jangaroo-tools 1.0.1 (runtime version check fails).
+
+
 h3. Version 2.0.3
 
 11/21/2012
