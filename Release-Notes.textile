@@ -1,3 +1,11 @@
+h3. Version 2.0.5
+
+03/08/2013
+
+"Fixed issues":http://jangaroo.myjetbrains.com/youtrack/issues/JOO?q=Fix+versions%3A+2.0.5
+
+As the 2.0.5 release only contains fixes in the Runtime and the EXML compiler, not in the Jangaroo compiler itself, jangaroo-libs has not been updated and stays at 2.0.3. Please do take care though to use version 2.0.5 of jangaroo-runtime, because jangaroo-runtime 2.0.3 will refuse to load classes built with jangaroo-tools 2.0.5 (runtime version check fails).
+
 h3. Version 2.0.4
 
 02/25/2013
