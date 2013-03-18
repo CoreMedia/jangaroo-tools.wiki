@@ -1,12 +1,10 @@
 [Old documentation](http://www.jangaroo.net/documentation/language/1430/nativejs.html "Permalink to Jangaroo for Native Speakers of JavaScript")
 
-# Jangaroo for Native Speakers of JavaScript
-
 Just like ActionScript, Jangaroo extends plain JavaScript 1.x. Thus, if you have not been using ActionScript before, you can start with any "[ActionScript for JavaScript programmers][1]" guide.
 
 In Jangaroo, almost all JavaScript 1.x syntax constructs (except the with statement) are permitted. They are in fact passed directly to the JavaScript interpreter when executing Jangaroo. Differences originate from the new language features, the most important being packages, classes, interfaces, and type annotations. In the [syntax description][2], these extensions over JavaScript 1.x are highlighted in boldface.
 
-## Classes
+# Classes
 
 JavaScript is object-oriented in the sense that objects are used to group data and functions. Prototypes may be used to capture the similarities between objects created by the same constructor function. Unlike prototypes, the fields and functions defined by a class are not supposed to change at runtime and individual objects are not supposed to define additional members.
 
@@ -65,7 +63,7 @@ Note the usage of a this qualifier to denote the field y which is shadowed by th
 
 If the superclass constructor takes arguments, the arguments must be passed to the super() call. If the super() call is missing, a super() call without arguments is inserted by the compiler as the very first statement of the constructor body.
 
-## Packages
+# Packages
 
 The previous examples were still incomplete in that every class must be put into a package declaration before they can be compiled.
 
@@ -83,7 +81,7 @@ The previous examples were still incomplete in that every class must be put into
 
 Here we chose the package mypkg. This class definition should be put into a file mypkg/A.as. Package names may contain dots. When placing the class file, each dot denotes a new directory level. For example, a class A in package my.pkg should be put into the file my/pkg/A.as.
 
-## Imports
+# Imports
 
 In order for the compiler to resolve a reference to another class, that class has to be made available using the import keyword. Class B shown above might be completed as follows.
 
@@ -97,7 +95,7 @@ In order for the compiler to resolve a reference to another class, that class ha
     }  
     
 
-## Visiblility
+# Visiblility
 
 Any declaration of a member of a class, be it a function or a variable, can be prefixed by the keyword private, making it invisible outside the class which defines the private member. Subclasses and all other classes cannot access the private member.
 
@@ -115,7 +113,7 @@ In the previous example, only the function g(), but neither the function f() nor
 
 Besides private, there is also the modifier public, which represents global visibility. The modifier protected is somewhere in-between: members with this modifier are visible in the current class and in subclasses only.
 
-## Static Members
+# Static Members
 
 When prefixing a member with the keyword static, it is no longer settable for each individual instance of the class. Rather it becomes affixed to the class itself. Static variables and static methods are useful for defining global values and constants and for providing auxiliary functions that are not naturally associated with any object.
 
@@ -136,7 +134,7 @@ Static variables and methods are automatically in scope in all methods of the cl
 
 Static functions may not access non-static members and may not use the his keyword.
 
-## Type Annotations
+# Type Annotations
 
 The least intrusive language feature are type annotations. Each variable definition, argument declaration and function definition may be suffixed by a colon and a type name, indicating that the variable may only hold values of the given type or that the function may only return values with the given type. A type is either one of the well-known JavaScript constructor functions like String, Number, or Array, or it is a Jangaroo class.
 
@@ -160,17 +158,17 @@ There is a special type called '*' (asterisk) in ActionScript 3 which denotes 'a
 
 The asterisk type is most commonly used when working with untyped structured objects such as JSON representations.
 
-## Strict Syntax
+# Strict Syntax
 
 Jangaroo's syntax is more strict than JavaScript in that, depending on [compiler mode][3], it requires the correct termination of statements with a semicolon.
 
-## Limitations
+# Limitations
 
 The with statement is not available in Jangaroo. This may come as a surprise, but the dynamic scoping provided by the with statement does not mix well with the statically scoped class-based approach of ActionScript 3.
 
 Further notes on the current state of the implementation can be found in the section on Jangaroo's [limitations][4].
 
-## Mixing Jangaroo and JavaScript
+# Mixing Jangaroo and JavaScript
 
 Jangaroo and "pure" JavaScript code go together like a horse and carriage. You can call native JavaScript from Jangaroo in a straight forward way, and you can also [invoke Jangaroo code from JavaScript][5], e.g. for starting your application with ad-hoc parameters or to create event handlers inside HTML. You can even extend JavaScript classes created with other JavaScript-frameworks by Jangaroo and vice versa, because all are based on using a constructor function and the JavaScript prototype inheritance mechanism. At CoreMedia, we currently use [Ext JS][6] and Jangaroo together, successfully extending Ext classes by Jangaroo classes!
 
