@@ -33,14 +33,14 @@ Note that when you want to remove this event listener, you have to keep a refere
 # Type Casts
 
 ActionScript features two different syntax constructs for type casts:
-*   _type_`(`_expr_`)` -- the older syntax looks exactly like a function call and throws a `TypeError` if the expression cannot be converted to the required type.
+*   _type_ `(` _expr_ `)` -- the older syntax looks exactly like a function call and throws a `TypeError` if the expression cannot be converted to the required type.
 *   _expr_ `as` _type_ -- the new syntax can easily be told apart from a function call and returns `null` if the expression is not of the required type. No conversion whatsoever is performed.
 
 Since old-style type casts look like function calls, Jangaroo and Adobe strongly recommend using the new syntax.
 
 To resemble AS3 semantics, the Jangaroo compiler converts an as-expression into a type check, returning `null` if the expression is not of the given type (`expr is type ? expr : null`).
 
-Since there are certain usages of old-style type casts in ActionScript 3 which actually transform the expression value, the compiler keeps these as function calls for certain built-in top-level identifiers (Number, String, Boolean, int, uint, Date, Array, RegExp), but drops them (generates comments) for all other types. Thus, the generated code deviates from AS3 semantics, as it never throws a `TypeError`. However, you should not rely on Jangaroo code not throwing `TypeError`s!
+Since there are certain usages of old-style type casts in ActionScript 3 which actually transform the expression value, the compiler keeps these as function calls for certain built-in top-level identifiers (`Number`, `String`, `Boolean`, `int`, `uint`, `Date`, `Array`, `RegExp`), but drops them (generates comments) for all other types. Thus, the generated code deviates from AS3 semantics, as it never throws a `TypeError`. However, you should not rely on Jangaroo code not throwing `TypeError`s!
 
 Note that there are also implicit type coercions in AS3 (e.g. `var i:int = 42.5`), which we are planning to implement in a future Jangaroo release.
 
