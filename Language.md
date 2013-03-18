@@ -6,7 +6,7 @@ The Jangaroo language is a subset of [ActionScript 3][2]. ActionScript and JavaS
 
 Here, you find all the details about the Jangaroo language:
 
-1. Why ActionScript 3? -- Find out why we chose ActionScript 3 as the programming language for JavaScript "programming in the large"!
+1. [Why ActionScript 3?](Language:-Why-ActionScript-3%3F) -- Find out why we chose ActionScript 3 as the programming language for JavaScript "programming in the large"!
 2. [Jangaroo for Native Speakers of ActionScript](Language:-Jangaroo-for-Native-Speakers-of-ActionScript) -- Jangaroo is a subset of the ActionScript 3 language.
 3. [Jangaroo for Native Speakers of JavaScript](Language:-Jangaroo-for-Native-Speakers-of-JavaScript) -- Assuming that you already know JavaScript, there is nothing you need to forget and only a few things to learn before using Jangaroo.
 4. [Limitations on ActionScript 3](Language:-Limitations-on-ActionScript-3) -- There are a few remaining limitations of the implemented ActionScript 3 features. more...
