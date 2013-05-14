@@ -47,7 +47,7 @@ All Jangaroo modules must activate Jangaroo's Maven lifecycle extension and depe
       <groupId>net.jangaroo</groupId>
       <artifactId>jangaroo-maven-plugin</artifactId>
       <extensions>true</extensions>
-      <version>0.8.4</version>
+      <version>1.0.1</version>
     </plugin>
   </plugins>
 </build>
@@ -83,7 +83,7 @@ A Jangaroo Maven module has the packaging type @jangaroo@, defined as a Maven ex
         <groupId>net.jangaroo</groupId>
         <artifactId>jangaroo-maven-plugin</artifactId>
         <extensions>true</extensions>
-        <version>0.8.4</version>
+        <version>1.0.1</version>
       </plugin>
     </plugins>
   </build>
@@ -91,7 +91,7 @@ A Jangaroo Maven module has the packaging type @jangaroo@, defined as a Maven ex
     <dependency>
       <groupId>net.jangaroo</groupId>
       <artifactId>jangaroo-runtime</artifactId>
-      <version>0.8.4</version>
+      <version>1.0.1</version>
       <type>jangaroo</type>
     </dependency>
   </dependencies>
@@ -371,7 +371,7 @@ The main difference between a library module and an application module is in the
         <groupId>net.jangaroo</groupId>
         <artifactId>jangaroo-maven-plugin</artifactId>
         <extensions>true</extensions>
-        <version>0.8.4</version>
+        <version>1.0.1</version>
         <executions>
           <execution>
             <goals>
@@ -384,7 +384,7 @@ The main difference between a library module and an application module is in the
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-war-plugin</artifactId>
-        <version>2.1</version>
+        <version>2.2</version>
         <configuration>
           <failOnMissingWebXml>false</failOnMissingWebXml>
         </configuration>
@@ -395,7 +395,7 @@ The main difference between a library module and an application module is in the
     <dependency>
       <groupId>net.jangaroo</groupId>
       <artifactId>jangaroo-browser</artifactId>
-      <version>0.8.6</version>
+      <version>1.0.2</version>
       <type>jangaroo</type>
     </dependency>
     <dependency>
@@ -642,28 +642,33 @@ h2. EXML
 
 Jangaroo supports the development of Ext JS applications by generating ActionScript sources from an XML dialect called EXML. EXML is Jangaroo's equivalent of Flex's MXML. It provides a source file syntax that is well supported by IDEs and allows to describe graphical user interface in a declarative fashion. See [Ext AS] and [Developing Ext AS Applications with IntelliJ IDEA] for details on the technology and IDE support, respectively. In the following, you find documentation on how the Jangaroo Maven build process is extended by the EXML Maven plugin.
 
-When using packaging type @jangaroo@, the plugin for handling EXML is automatically activated. Otherwise, e.g. in a Jangaroo application using @war@ packaging, the plugin can be activated in the @pom.xml@ like this:
+The @exml-maven-plugin@ also defines the packaging type @jangaroo@, extending it to automatically handle EXML compilation and XSD generation. To activate the extended @jangaroo@ lifecycle, specify the @exml-maven-plugin@ with @<extensions>true</extensions>@, and _remove the extensions flag from the_ @jangaroo-maven-plugin@.
+With any other packaging type, e.g. in a Jangaroo application using @war@ packaging, the plugin can be activated explicitly in the @pom.xml@ like this:
 
 ```xml
 <build>
   <plugins>
     <plugin>
       <groupId>net.jangaroo</groupId>
-      <artifactId>ext-xml-maven-plugin</artifactId>
-      <version>0.8.4</version>
+      <artifactId>exml-maven-plugin</artifactId>
+      <version>1.0.1</version>
       <executions>
         <execution>
           <goals>
-            <goal>extxml</goal>
+            <goal>exml</goal>
+            <goal>exml-xsd</goal>
           </goals>
         </execution>
       </executions>
+      <configuration>
+        <configClassPackage>com.acme.config</configClassPackage>
+      </configuration>
     </plugin>
   </plugins>
 </build>
 ```
 
-If you also want to generate test sources, you have to add an execution for the goal @test-extxml@, too.
+If you also want to generate test sources, you have to add an execution for the goal @test-exml@, too.
 
 EXML sources are placed in the same directory as ActionScript files. Like properties files (see above), they are first compiled to ActionScript classes placed below directory @target/generated-sources/joo@ before they are further compiled to JavaScript and follow the path of the other files from then on.
 
@@ -708,7 +713,7 @@ h4. ActionScript Generated from EXML Files
 
 h2. Unit Testing
 
-The @jangaroo-maven-plugin@ integrates with "phantomjs":http://www.phantomjs.org (version 0.9.0) or "selenium":http://seleniumhq.org/ (since 0.3.6) to execute unit tests. The plugin gives phantomjs priority over selenium, so if both phantomjs and selenium are available, it uses phantomjs to execute the tests. If phantomjs is not available, selenium  is used. Jetty is used to serve a tests.html file if selenium is used. The test configuration supports the following parameters:
+The @jangaroo-maven-plugin@ integrates with "phantomjs":http://www.phantomjs.org (at least version 1.7.0) or "selenium":http://seleniumhq.org/ (at least version 1.0.1) to execute unit tests. The plugin gives phantomjs priority over selenium, so if both phantomjs and selenium are available, it uses phantomjs to execute the tests. If phantomjs is not available, selenium  is used. Jetty is used to serve a tests.html file. The test configuration supports the following parameters:
 
 |_.Param name|_.Description|_.Applies to|
 | testOutputDirectory | where to store the files to test | both |
@@ -724,15 +729,8 @@ The @jangaroo-maven-plugin@ integrates with "phantomjs":http://www.phantomjs.org
 | jooUnitJettyPortLowerBound | | selenium |
 | jooUnitTestExecutionTimeout | test timeout | both ^1^ |
 | phantomBin | path to phantomjs executable (defaults to @/usr/local/bin/phantomjs@) | phantomjs |
-| phantomTestRunner | javascript file to pass to phatomjs (see @joounit@ documentation) | phantomjs |
-| phantomTestSuite | name of the test suite to run | phantomjs ^2^ |
-| phantomArgs | arguments to be passed to phantomTestRunner (see @joounit@ documentation) | phantomjs ^3^ |
 
 ^1^ Since 0.9.8. In earlier versions, @jooUnitTestExecutionTimeout@ applies to selenium only.
-
-^2^ The phantomjs configuration requires the parameter @phantomTestSuite@ because phantomjs supports loading javascript without loading an html file.
-
-^3^ Since 0.9.8 @phantomArgs@ is a JSON string configuring the @phantomTestRunner@. In earlier versions, the only valid value is @timeout=<Timeout>@
 
 |_.Phase|_.Plugin |_.Goal|
 | @test@ | @jangaroo-maven-plugin@ | @test@ |
@@ -747,8 +745,6 @@ Example configuration:
         <artifactId>jangaroo-maven-plugin</artifactId>
         <configuration>
           <jooUnitTestExecutionTimeout>120000</jooUnitTestExecutionTimeout>
-          <phantomTestSuite>net.jangaroo.net.TestSuite</phantomTestSuite>
-          <phantomTestRunner>joo/phantomjs-joounit-runner.js</phantomTestRunner>
         </configuration>
       </plugin>
     </plugins>
