@@ -1,5 +1,8 @@
 h1. Jangaroo Maven Build Process
 
+bq. This page describes the Maven build process for Jangaroo 1. In Jangaroo 2, some source paths
+and paths inside the JAR have changed, and the dependency type @jangaroo@ must no longer be used.
+
 A Jangaroo application is a Web application comprised of several library modules, aggregated by one application module. Library modules contain reusable code and resources that are added to the application. Library modules cannot be run on their own, but only as part of a Jangaroo application. If you come from Flash, think of a library as an SWC, and the application as an SWF. If you come from Java, think of a library as a JAR, and the (Web) application as a WAR.
 
 The setup of a simple Jangaroo application via Maven using only predefined library modules is described in the [[Jangaroo Tutorial|http://www.jangaroo.net/tutorial/using_the_compiler/]] and on the [[Jangaroo Maven introduction page|http://www.jangaroo.net/documentation/compiler/maven.html]] and suffices for getting started. The following description goes much deeper and you should consider reading it to gain a deeper understanding, especially when building multi-module applications or when integrating Jangaroo into another tool.
