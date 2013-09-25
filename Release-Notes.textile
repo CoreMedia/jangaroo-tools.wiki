@@ -1,3 +1,9 @@
+h3. Version 2.0.8
+
+09/25/2013
+
+"Fixed issues":http://jangaroo.myjetbrains.com/youtrack/issues/JOO?q=Fix+versions%3A+2.0.8
+
 h3. Version 2.0.7
 
 08/19/2013
