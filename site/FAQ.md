@@ -4,30 +4,36 @@
 
 On this page, we give answers to frequently asked questions.
 
-  * What is Jangaroo?
-  * Where does the name 'Jangaroo' come from?
-  * Under which license is Jangaroo provided?
-  * How can I start working with Jangaroo?
-  * Which JavaScript engines are supported by Jangaroo?
-  * How can I report bugs or feature requests?
-  * How can I participate in the development of Jangaroo?
-  * Isn’t the Mascara project doing the same thing?
+  * [What is Jangaroo?](#what-is-jangaroo)
+  * [Where does the name 'Jangaroo' come from?](#where-does-the-name-jangaroo-come-from)
+  * [Under which license is Jangaroo provided?](#under-which-license-is-jangaroo-provided)
+  * [How can I start working with Jangaroo?](#how-can-i-start-working-with-jangaroo)
+  * [Which JavaScript engines are supported by Jangaroo?](#which-javascript-engines-are-supported-by-jangaroo)
+  * [How can I report bugs or feature requests?](#how-can-i-report-bugs-or-feature-requests)
+  * [How can I participate in the development of Jangaroo?](#how-can-i-participate-in-the-development-of-jangaroo)
+  * [Isn’t the Mascara project doing the same thing?](#isnt-the-mascara-project-doing-the-same-thing)
 
 ### What is Jangaroo?
 
 Jangaroo is a set of tools to run ActionScript 3 code in JavaScript 1.x
 environments, especially in current web browsers.
 
+[top](#faq)
+
 ### Where does the name 'Jangaroo' come from?
 
 The 'J' hints at JavaScript whereas the 'oo' stands for object-orientation.
-The allusion to 'kangaroo' is not conincidential, either: you should be able
+The allusion to 'kangaroo' is not coincidental, either: you should be able
 to make much bigger jumps with Jangaroo than with JavaScript 1.x alone.
+
+[top](#faq)
 
 ### Under which license is Jangaroo provided?
 
 Jangaroo is provided under the
 [Apache License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.html).
+
+[top](#faq)
 
 ### How can I start working with Jangaroo?
 
@@ -35,6 +41,8 @@ Please follow the Jangaroo [tutorial](Tutorial), creating a simple Maven
 project that takes care of downloading and building everything you need. The
 resulting example application is a good starting point to experiment with
 Jangaroo's [language features](Language).
+
+[top](#faq)
 
 ### Which JavaScript engines are supported by Jangaroo?
 
@@ -54,11 +62,15 @@ before 9 beta (see
 
 Please [report any problems](http://jangaroo.myjetbrains.com/youtrack) to the Jangaroo team.
 
+[top](#faq)
+
 ### How can I report bugs or feature requests?
 
 Please use Jangaroo's [issue tracker](http://jangaroo.myjetbrains.com/youtrack) or
 discuss missing features or problems on the
 [Jangaroo User's group](http://groups.google.com/group/jangaroo-users/).
+
+[top](#faq)
 
 ### How can I participate in the development of Jangaroo?
 
@@ -123,3 +135,5 @@ depends rather on your personal preferences and project environment.
 That said, two competing offerings for an ECMAScript-based language being
 transformed to JavaScript 1.x will provide reassurance to users of both
 Mascara and Jangaroo that this is indeed a future proof approach.
+
+[top](#faq)
