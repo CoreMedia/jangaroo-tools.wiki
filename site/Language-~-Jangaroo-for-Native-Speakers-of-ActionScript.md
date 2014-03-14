@@ -23,11 +23,11 @@ The following concepts are not (yet) or only partially supported:
 
 The definition of package-scoped functions is supported syntactically for the definition of ActionScript 3 APIs, but the compiler cannot generate runtime code for these yet. As a workaround (until we implement this feature), you may write your package-scoped functions in JavaScript and provide an ActionScript 3 API for it. We apply this appoarch in the Jangaroo runtime and libraries.
 
-With-Statement
+## With-Statement
 
 The missing `with` statement may come unexpected, because that is already available in JavaScript. However, the dynamic scoping provided by the `with` statement does not mix well with the statically scoped class-based approach of ActionScript 3. Maybe we will allow using `with` in a future release, but its use will always be discouraged.
 
-Getter and Setter Functions
+## Getter and Setter Functions
 
 Jangaroo understands ActionScript getter and setter function syntax, which, for example, may look like this:
 
@@ -51,7 +51,7 @@ Jangaroo understands ActionScript getter and setter function syntax, which, for 
     
     }
 
-At runtime, Jangaroo tries to define these methods using the predefined Object methods `\_\_defineGetter\_\_` and `\_\_defineSetter\_\_`, or `Object.defineProperty()`. For a description of the feature (using the same example) and its current implementation state in browsers and Rhino, see [John Reisig's excellent summary][2]. To conclude, the feature is supported in all modern browsers (Firefox, Safari, Chrome, Opera, IE9) and Rhino, but not (yet) in Internet Explorer &lt; 9. IE8 supports [something similar][3], but only for DOM objects.
+At runtime, Jangaroo tries to define these methods using the predefined Object methods `__defineGetter__` and `__defineSetter__`, or `Object.defineProperty()`. For a description of the feature (using the same example) and its current implementation state in browsers and Rhino, see [John Reisig's excellent summary][2]. To conclude, the feature is supported in all modern browsers (Firefox, Safari, Chrome, Opera, IE9) and Rhino, but not (yet) in Internet Explorer &lt; 9. IE8 supports [something similar][3], but only for DOM objects.
 
 To keep your code browser-independent, we currently discourage using getter and setter functions, but use `getValue()` and `setValue()` methods instead. However, if you can require the clients to not use IE &lt; 9 and/or you want to port existing AS3 code with as few changes as possible, using the feature is an option.
 
@@ -59,7 +59,7 @@ Another trick we use in the [jangaroo-net library][4] is to use getter and sette
 
 We are currently investigating ways to let the compiler generate special getter/setter emulation code for IE 7 and 8.
 
-# Further Limitations
+## Further Limitations
 
 Further notes on the current state of implementation can be found in the section on Jangaroo's [limitations][5].
 
