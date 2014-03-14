@@ -32,6 +32,6 @@
 
 [Download](Download)
 
-[Blog](http://www.jangaroo.net/blog/)
+[Blog](http://blog.jangaroo.net)
 
 [FAQ](FAQ)

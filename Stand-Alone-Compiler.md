@@ -30,7 +30,7 @@ usage: jooc [options] <file> ...
 ```bat
 >cd src\main
 ```
-9. Now, compile net.jangaroo.example.HelloWorld (see [here](http://www.jangaroo.net/documentation/compiler/1636/cli.html) for documentation of all compiler parameters):
+9. Now, compile net.jangaroo.example.HelloWorld (see [here](site/Compiler-~-Command-Line) for documentation of all compiler parameters):
 ```bat
 >java -jar %JOOC%\jangaroo-compiler-0.8.5.jar -v -g source
       -classpath %JOOLIBS%\jangaroo-runtime-0.8.5.jar;%JOOLIBS%\jangaroo-browser-0.8.2.jar  
