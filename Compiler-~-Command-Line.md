@@ -18,30 +18,14 @@ Alone Compiler](Stand-Alone-Compiler)".
 The `java -jar ...` command is followed by command line options and then by a
 list of files to be compiled. Possible options are:
 
-|-----------------------|-----------------------------------------------------------
-| `-d` DIR              | output directory where to put generated JavaScript code
-| `-g` MODE             | generate debuggable output; possible modes are `source`,
-                          `lines`, `none`
-| `-api` DIR            | destination directory where to generate ActionScript API
-                          stubs
-| `-sourcepath` PATH    | a list of directories which are root directories of
-                          Jangaroo sources, separated by the platform specific path
-                          separator character (e.g. ';' on Windows, ':' on MacOS
-                          and Linux)
-| `-classpath` PATH     | a list of directories or module artifacts (jars) which
-                          contain API stubs or the full sources of Jangaroo modules
-                          on which the given sources depend on, separated by the
-                          platform specific path separator character (e.g. ';' on
-                          Windows, ':' on MacOS and Linux)
-| `-autosemicolon` MODE | Configures automatic semicolon insertion according to
-                          ECMA-262. Possible modes are:
-                          `warn` (default) - issue a compiler warning if a line
-                            terminator is the cause for semicolon insertion. This
-                            might change the meaning of the program in unexpected ways.
-                          `error` - treat this as an error (some kind of strict mode,
-                            recommended setting).
-                          `quirks` - silently insert semicolons as JavaScript
-                            interpreters and Flex `mxmlc` do.
+| Option                  | Description
+|-------------------------|-----------------------------------------------------------
+| `-d <dir>`              | output directory where to put generated JavaScript code
+| `-g <mode>`             | generate debuggable output; possible modes are `source`, `lines`, `none`
+| `-api <dir>`            | destination directory where to generate ActionScript API stubs
+| `-sourcepath <path>`    | a list of directories which are root directories of Jangaroo sources, separated by the platform specific path separator character (e.g. ';' on Windows, ':' on MacOS and Linux)
+| `-classpath <path>`     | a list of directories or module artifacts (jars) which contain API stubs or the full sources of Jangaroo modules on which the given sources depend on, separated by the platform specific path separator character (e.g. ';' on Windows, ':' on MacOS and Linux)
+| `-autosemicolon <mode>` | Configures automatic semicolon insertion according to ECMA-262. Possible modes are: `warn` (default) - issue a compiler warning if a line terminator is the cause for semicolon insertion. This might change the meaning of the program in unexpected ways. `error` - treat this as an error (some kind of strict mode, recommended setting). `quirks` - silently insert semicolons as JavaScript interpreters and Flex `mxmlc` do.
 | `-ea`                 | enable assertions: generate runtime checks for assert statements
 | `-help`               | print a help message
 | `-v`                  | print verbose log messages about the compilation
