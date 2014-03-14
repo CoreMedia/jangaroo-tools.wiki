@@ -51,8 +51,7 @@ actually play.
     **Note:** The source code has only been slightly adapted from Adam Atomic's original implementation for a few workarounds.
 
 ## Box2D
-
-[![](site/img/box2d.png)](http://www.jangaroo.net/files/examples/flash/box2d/)
+[![](site/screenshots/box2d.png)](http://www.jangaroo.net/files/examples/flash/box2d/)
 The original [Box2DFlash](http://www.box2dflash.org/) framework and example code recompiled
 with the Jangaroo AS3 to JS compiler, using a
 [Jangaroo Flash API re-implementation](http://repo2.maven.org/maven2/net/jangaroo/jooflash) which
@@ -69,7 +68,7 @@ viewed.
 
 ## BunnyMark
 
-[![](site/img/bunnymark.png)](http://blog.iainlobb.com/2011/02/bunnymark-compiled-from-actionscript-
+[![](site/screenshots/bunnymark.png)](http://blog.iainlobb.com/2011/02/bunnymark-compiled-from-actionscript-
 to.html)The Flash game benchmarks
 [BunnyMark](http://blog.iainlobb.com/2010/11/display-list-vs-blitting-results.html) and
 [BunnyLandMark](http://blog.iainlobb.com/2010/11/bunnylandmark-new-flash-game-benchmark.html)
@@ -81,7 +80,7 @@ You find all links to running demos and the source code there.
 
 ## Jangaron - Jangaroo Tron Lightcycle Game
 
-[![](site/img/jangaron.png)](http://www.jangaron.net/)
+[![](site/screenshots/jangaron.png)](http://www.jangaron.net/)
 Definitely the largest Jangaroo
 application outside CoreMedia is the free Web game Jangaron, a 3D remake of
 the Tron Lightcycle Game. The game is completely written in Jangaroo, besides
