@@ -20,29 +20,33 @@ Jangaroo Tools Wiki page "[Stand Alone Compiler](Stand-Alone-Compiler)".
 You can then add a `<jooc>` task to the Ant build system by means of the
 following Ant declaration:
 
-    <taskdef name="jooc"
-             classname="net.jangaroo.jooc.ant.JoocTask">
-      <classpath>
-        <fileset dir="${jangaroo.tools.lib}">
-          <include name="jangaroo-compiler-*.jar"/>
-        </fileset>
-      </classpath>
-    </taskdef>
+```xml
+<taskdef name="jooc"
+         classname="net.jangaroo.jooc.ant.JoocTask">
+  <classpath>
+    <fileset dir="${jangaroo.tools.lib}">
+      <include name="jangaroo-compiler-*.jar"/>
+    </fileset>
+  </classpath>
+</taskdef>
+```
 
 Set the build variable `jangaroo.tools.lib` to the directory that contains the
 Jangaroo compiler jars. Afterwards, the compiler may be invoked as follows:
 
-    <jooc destdir="${jooc.output}"
-          failonerror="true"
-          debug="${jooc.debug}"
-          verbose="true"
-          enableassertions="true"
-          sourcepath="${jooc.source}" 
-          classpath="${jangaroo-runtime.jar}"
-          apidestdir="${jooc.output}/META-INF/joo-api">
-      <include name="**/*.as"/>
-      <src path="${jooc.source}"/>
-    </jooc>
+```xml
+<jooc destdir="${jooc.output}"
+      failonerror="true"
+      debug="${jooc.debug}"
+      verbose="true"
+      enableassertions="true"
+      sourcepath="${jooc.source}" 
+      classpath="${jangaroo-runtime.jar}"
+      apidestdir="${jooc.output}/META-INF/joo-api">
+  <include name="**/*.as"/>
+  <src path="${jooc.source}"/>
+</jooc>
+```
 
 Here the build variable `jooc.output` refers to the target directory, the
 variable `jooc.debug` must be to `true` or `false`, and the variable `jooc.source`
@@ -51,6 +55,7 @@ denotes the full path to the Jangaroo runtime JAR file.
 
 Possible attributes of the `<jooc/>` task are:
 
+| Attribute          | Description
 |--------------------|--------------------------------------------------------------------------------------------------
 | `destdir`          | destination directory
 | `srcdir`           | source directory
@@ -58,21 +63,11 @@ Possible attributes of the `<jooc/>` task are:
 | `debugLevel`       | debug output modes; possible modes are `source`, `lines`, `none`
 | `failonerror`      | if a failing compilation should stop the build process
 | `verbose`          | `true`, if the compiler should print verbose log messages about the compilation; `false` otherwise
-| `sourcepath`       | a list of directories which are root directories of Jangaroo sources,
-                       separated by the platform specific path separator (available in the Ant
-                       variable `${path.separator}`)
-| `classpath`        | a list of directories or module artifacts (jars) which contain API stubs or
-                       the full sources of Jangaroo modules on which the given sources depend on,
-                       separated by the platform specific path separator character  (available in the
-                       Ant variable ${path.separator})
+| `sourcepath`       | a list of directories which are root directories of Jangaroo sources, separated by the platform specific path separator (available in the Ant variable `${path.separator}`)
+| `classpath`        | a list of directories or module artifacts (jars) which contain API stubs or the full sources of Jangaroo modules on which the given sources depend on, separated by the platform specific path separator character  (available in the Ant variable ${path.separator})
 | `apidestdir`       | destination directory where to generate ActionScript API stubs
 | `enableassertions` | generate runtime checks for assert statements
-| `autoSemicolon`    | Configures automatic semicolon insertion according to ECMA-262. Possible values are:
-                       `warn` (default) - issue a compiler warning if a line terminator is the cause for
-                       semicolon insertion. This might change the meaning of the program in
-                       unexpected ways.
-                       `error`  - treat this as an error (some kind of strict mode, recommended setting).
-                       `quirks`  - silently insert semicolons as JavaScript interpretes and Flex `mxmlc` do.
+| `autoSemicolon`    | Configures automatic semicolon insertion according to ECMA-262. Possible values are: `warn` (default) - issue a compiler warning if a line terminator is the cause for semicolon insertion. This might change the meaning of the program in unexpected ways. `error`  - treat this as an error (some kind of strict mode, recommended setting). `quirks`  - silently insert semicolons as JavaScript interpretes and Flex `mxmlc` do.
 
 The `<jooc>` task forms an implicit `<FileSet>` element, so that nested `<include>`
 or `<exclude>` elements may be used to limit the set of files to be processed,
