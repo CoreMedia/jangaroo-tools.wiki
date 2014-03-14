@@ -6,21 +6,23 @@ example in `_PROJECT_HOME_/src/main/joo/HelloWorld.as`.
 
 This is the Jangaroo source code of `HelloWorld`:
 
-    package {
-   
+```actionscript
+package {
+
+  /**
+   * The most simple Jangaroo class on earth.
+   */
+  public class HelloWorld {
+  
     /**
-     * The most simple Jangaroo class on earth.
+     * Let the browser display a welcome message.
      */
-    public class HelloWorld {
-   
-      /**
-       * Let the browser display a welcome message.
-       */
-      public static function main():void {
-        window.document.body.innerHTML = "<strong>Hello World from Jangaroo!</strong>";
-      }
+    public static function main():void {
+      window.document.body.innerHTML = "<strong>Hello World from Jangaroo!</strong>";
     }
-    }
+  }
+}
+```
 
 Note that each Jangaroo class must be contained in a package, here the top-level
 package is used. The package name defines the location of the file below
