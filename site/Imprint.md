@@ -18,8 +18,8 @@ DE 179 733 607
 **Provider pursuant to the German Teleservices Act (TDG):**  
 CoreMedia AG, Ludwig-Erhard-Straße 18, 20459 Hamburg
 
-**Layout:  
-**The layout of this web site is based on [YAML](http://www.yaml.de/), which is published under a [Creative Commons Attribution 2.0 Licence (CC-A 2.0)](http://creativecommons.org/licenses/by/2.0/de/).
+**Layout:**
+The layout of this web site is based on [YAML](http://www.yaml.de/), which is published under a [Creative Commons Attribution 2.0 Licence (CC-A 2.0)](http://creativecommons.org/licenses/by/2.0/de/).
 
-**Icons:  
-**The icons on this web site are from [Everaldo: Crystal](http://www.everaldo.com/crystal), which is [released under LGPL](http://www.everaldo.com/crystal/?action=license).
+**Icons:**
+The icons on this web site are from [Everaldo: Crystal](http://www.everaldo.com/crystal), which is [released under LGPL](http://www.everaldo.com/crystal/?action=license).
