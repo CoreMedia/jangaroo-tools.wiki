@@ -8,6 +8,6 @@ any Jangaroo module code, concatenated into the file joo/net.jangaroo
 (unzipped!). This approach is possible because the runtime ActionScript
 classes use only the most basic runtime features.
 
-When using [debug mode](/tutorial/debugging/), the ActionScript classes of the
+When using [debug mode](Tutorial-~-Debugging), the ActionScript classes of the
 Jangaroo Runtime are, as any Jangaroo code, loaded as separate JavaScript
 files, so you can even do source-level debugging of the Jangaroo Runtime!

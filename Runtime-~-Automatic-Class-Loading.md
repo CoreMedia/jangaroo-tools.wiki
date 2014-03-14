@@ -18,12 +18,12 @@ parameters.
 
 This leads to all classes that comprise your Jangaroo application being loaded
 by single requests. While this is a great advantage during
-[debugging](/tutorial/debugging/) and not as slow as you might think (after
+[debugging](Tutorial-~-Debugging) and not as slow as you might think (after
 all, JavaScript files are cached by the browser), for deployment of your Web
 site, you will want less requests. Thus, Jangaroo pre-loads all generated code
 of each module as one request loading one JavaScript file (i.e. one request
 per used module), unless you request the page in debug mode (#joo.debug, see
-[debugging tutorial](/tutorial/debugging/)).
+[debugging tutorial](Tutorial-~-Debugging)).
 
 If you want to prevent the deployed version from being switched into debug
 mode, simply add the following script to your page to hard-wire the debug mode
