@@ -42,7 +42,7 @@ To conclude, Jangaroo can leverage the talents of advanced JavaScript
 programmers who have to do "programming in the large" as well as ActionScript
 developers who have to produce code running directly in the browser.
 
-![](http://www.jangaroo.net/contentblob/1496/compiler-img/data.png)
+![](site/img/compiler.png)
 
 ## [Compiler](Compiler)
 
@@ -51,7 +51,7 @@ compiler](/home/1188/jooc.html) called jooc. It takes source code written in a
 subset of ActionScript 3** **and translates it into JavaScript 1.x that is
 understood by current browsers (with the aid of a light-weight runtime).
 
-![](/contentblob/1494/language-img/data.png)
+![](site/img/language.png)
 
 ## [Language](Language)
 

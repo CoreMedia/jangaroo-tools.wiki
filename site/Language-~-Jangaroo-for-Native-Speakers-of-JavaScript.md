@@ -1,4 +1,4 @@
-[Old documentation](http://www.jangaroo.net/documentation/language/1430/nativejs.html "Permalink to Jangaroo for Native Speakers of JavaScript")
+# Jangaroo for Native Speakers of JavaScript
 
 Just like ActionScript, Jangaroo extends plain JavaScript 1.x. Thus, if you have not been using ActionScript before, you can start with any "[ActionScript for JavaScript programmers][1]" guide.
 
@@ -172,9 +172,9 @@ Further notes on the current state of the implementation can be found in the sec
 
 Jangaroo and "pure" JavaScript code go together like a horse and carriage. You can call native JavaScript from Jangaroo in a straight forward way, and you can also [invoke Jangaroo code from JavaScript][5], e.g. for starting your application with ad-hoc parameters or to create event handlers inside HTML. You can even extend JavaScript classes created with other JavaScript-frameworks by Jangaroo and vice versa, because all are based on using a constructor function and the JavaScript prototype inheritance mechanism. At CoreMedia, we currently use [Ext JS][6] and Jangaroo together, successfully extending Ext classes by Jangaroo classes!
 
- [1]: http://www.google.de/search?q=actionscript%2Bfor%2Bjavascript%2Bprogrammers
- [2]: http://www.jangaroo.net/documentation/language/1246/syntax.html
- [3]: http://www.jangaroo.net/documentation/compiler/1636/cli.html
- [4]: http://www.jangaroo.net/documentation/language/1428/limitations.html
- [5]: http://www.jangaroo.net/documentation/runtime/1624/callfromjs.html
+ [1]: <http://www.google.de/search?q=actionscript%2Bfor%2Bjavascript%2Bprogrammers>
+ [2]: <Language-~-Syntax>
+ [3]: <Compiler-~-Command-Line>
+ [4]: <Language-~-Limitations-on-ActionScript-3>
+ [5]: <Runtime-~-Calling-Jangaroo-from-JavaScript>
  [6]: http://extjs.com  

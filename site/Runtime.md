@@ -1,5 +1,3 @@
-[Old documentation](http://www.jangaroo.net/documentation/runtime/)
-
 # The Jangaroo Runtime
 
 The result of compiling Jangaroo code is JavaScript code that is interpreted in

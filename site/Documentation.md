@@ -1,6 +1,6 @@
 # Documentation
 
-![Documentation](http://www.jangaroo.net/linkableblob/1472/thumbnail/index-thumbnail)
+![Documentation](site/img/documentation.png)
 
 To use Jangaroo in your project, we offer reference documentation for the
 language, the compiler and the runtime.

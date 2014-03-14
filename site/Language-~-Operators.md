@@ -1,4 +1,4 @@
-[Old documentation](http://www.jangaroo.net/documentation/language/operators.html)
+# Jangaroo Language: Operators
 
 The operator precedence of Jangaroo follows the rules of ActionScript. The following list orders the operators with increasing precedence:
 

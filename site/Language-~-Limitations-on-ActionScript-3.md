@@ -1,4 +1,4 @@
-[Old documentation](http://www.jangaroo.net/documentation/language/1428/limitations.html)
+# Limitations on ActionScript 3
 
 Most, but not yet all language features of ActionScript 3 have been implemented. The implemented features behave almost exactly as in ActionScript 3, but there are a few remaining gotchas or limitations. It is planned to remove limitations with every new Jangaroo release.
 

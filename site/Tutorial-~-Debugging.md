@@ -8,7 +8,7 @@ grab the [Firebug Firefox add-on](http://getfirebug.com/).
 When loading the hello-world example with Firebug enabled (press F12 and
 enable Script debugging), you can see the list of all loaded JavaScript files:
 
-![](http://www.jangaroo.net/linkableblob/2822/data/firebug-standard-data)
+![](site/screenshots/firebug-standard-data.png)
 
 Jangaroo takes care of automatically loading the scripts of all dependent
 classes, even from other modules. By default, the *.classes.js files of all
@@ -22,7 +22,7 @@ debug version of the generated code we saw earlier? **Simple:** just add
 #joo.debug to the URL and reload the page (F5). After that, the list of
 scripts looks like so:
 
-![](http://www.jangaroo.net//linkableblob/2824/data/firebug-debug-data)
+![](site/screenshots/firebug-debug-data.png)
 
 Each of the JavaScript files (save jangaroo-application.js, which contains the
 runtime core that bootstraps class loading) contains the generated JavaScript
@@ -33,7 +33,7 @@ will drill down on the JavaScript file names) and set the breakpoint in line
 14! Reload and Firebug will stop in the JavaScript code, where you can inspect
 variables, study the stack, etc.:
 
-![](http://www.jangaroo.net//linkableblob/2826/data/firebug-breakpoint-data)
+![](site/screenshots/firebug-breakpoint-data.png)
 
 Obviously, this example is very basic (after all, it is "hello world"!) and
 contains a lot of overhead considering its limited functionality. However,

@@ -1,4 +1,4 @@
-[Old documentation](http://www.jangaroo.net/documentation/language/1484/nativeas.html "Permalink to Jangaroo for Native Speakers of ActionScript")
+# Jangaroo for Native Speakers of ActionScript
 
 Jangaroo is a subset of the [ActionScript 3 language][1]. It supports the following concepts of ActionScript that go beyond ordinary JavaScript:
 
@@ -67,4 +67,4 @@ Further notes on the current state of implementation can be found in the section
  [2]: http://ejohn.org/blog/javascript-getters-and-setters/
  [3]: http://blogs.msdn.com/ie/archive/2009/01/13/responding-to-change-updated-getter-setter-syntax-in-ie8-rc-1.aspx
  [4]: https://github.com/CoreMedia/jangaroo-libs/blob/master/jangaroo-net/src/main/joo/net/jangaroo/net/URIImpl.as
- [5]: http://www.jangaroo.net/documentation/language/limitations.html
+ [5]: <Language-~-Limitations-on-ActionScript-3>

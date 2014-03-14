@@ -1,6 +1,6 @@
 # The Jangaroo Compiler
 
-![](site/img/compiler-img.png) Jangaroo's central tool is the
+![](site/img/compiler.png) Jangaroo's central tool is the
 ActionScript-3-to-JavaScript compiler jooc. It takes source code written in a
 subset of **ActionScript 3** and translates it into JavaScript 1.x that is
 **understood by current browsers** and other JavaScript engines like

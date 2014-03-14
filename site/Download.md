@@ -1,6 +1,6 @@
 # Jangaroo Downloads
 
-![](http://www.jangaroo.net/contentblob/1502/download-img/data.png)
+![](site/img/download.png)
 
 The easiest way to start developing Jangaroo applications is to use Maven.
 Check out our [tutorial](Tutorial) to get your first Jangaroo application

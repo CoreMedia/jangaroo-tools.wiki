@@ -1,4 +1,4 @@
-[Old documentation](http://www.jangaroo.net/documentation/language/syntax.html)
+# Jangaroo Language: Syntax
 
 The Jangaroo syntax is defined by a context-free grammar.
 
@@ -231,4 +231,4 @@ At any point in the source code,
 
 instructs the compiler to include the indicated file into the parsed file at the point of the include.
 
- [1]: http://www.jangaroo.net/documentation/language/1248/operators.html
+ [1]: <Language-~-Operators>

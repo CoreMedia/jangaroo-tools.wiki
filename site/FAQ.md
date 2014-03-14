@@ -1,6 +1,6 @@
 # FAQ
 
-![FAQ](http://www.jangaroo.net/linkableblob/1656/thumbnail/index-thumbnail)
+![FAQ](site/img/faq.png)
 
 On this page, we give answers to frequently asked questions.
 

@@ -1,4 +1,4 @@
-[Old documentation](http://www.jangaroo.net/documentation/language/)
+# Jangaroo Language
 
 ![][1]
 
@@ -13,5 +13,5 @@ Here, you find all the details about the Jangaroo language:
 5. [Syntax](Language-~-Syntax) -- The Jangaroo syntax extends JavaScript 1.x and is a subset of ActionScript 3. It is defined by a context-free grammar.
 6. [Operators](Language-~-Operators) -- The operator precedence of Jangaroo follows the rules of JavaScript.
 
- [1]: <http://www.jangaroo.net/contentblob/1494/language-img/data.png>
+ [1]: <site/img/language.png>
  [2]: <http://livedocs.adobe.com/specs/actionscript/3/as3_specification.html>

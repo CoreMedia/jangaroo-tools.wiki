@@ -1,7 +1,5 @@
 # Why ActionScript 3 for JavaScript Programming in the Large?
 
-[Old documentation](http://www.jangaroo.net/documentation/language/rationale.html)
-
 ActionScript and JavaScript are quite similar and were about to be consolidated and standardized as [ECMAScript 4][1]. The designated successor of JavaScript 1.x, implementing ECMAScript 4, is called [JavaScript 2][2]. Our first, more straight-forward approach was to implement an JavaScript 2-to-JavaScript compiler. But several trends made us rethink this approach:
 
 1.  Because of [Flex][3] becoming really popular, tool support for AS3 is far better than for ES4 / JS2. This helps Jangaroo a lot, as we cannot and do not want to build all needed development tools on our own.

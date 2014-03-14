@@ -1,6 +1,6 @@
 # Tutorial
 
-![](http://www.jangaroo.net/contentblob/1498/tutorial-img/data.png)
+![](site/img/tutorial.png)
 
 Using Jangaroo for your own website or project is easy. To describe the
 necessary steps to use the compiler and translate Jangaroo source code to
