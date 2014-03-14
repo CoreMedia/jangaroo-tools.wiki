@@ -1,4 +1,4 @@
-h1. Why ActionScript 3 for JavaScript Programming in the Large?
+# Why ActionScript 3 for JavaScript Programming in the Large?
 
 [Old documentation](http://www.jangaroo.net/documentation/language/rationale.html)
 
