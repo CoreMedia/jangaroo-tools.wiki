@@ -19,7 +19,7 @@ modules: the Jangaroo Runtime, and the Jangaroo browser API library.
 If you select one of the four JavaScript files, you see the complete generated
 code of one module, without white-space or comments. So how do you get the
 debug version of the generated code we saw earlier? **Simple:** just add
-#joo.debug to the URL and reload the page (F5). After that, the list of
+`#joo.debug` to the URL and reload the page (`F5`). After that, the list of
 scripts looks like so:
 
 ![](site/screenshots/firebug-debug-data.png)
