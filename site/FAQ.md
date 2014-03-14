@@ -4,9 +4,6 @@
 
 On this page, we give answers to frequently asked questions.
 
-[[_TOC_]]
-
-
   * What is Jangaroo?
   * Where does the name 'Jangaroo' come from?
   * Under which license is Jangaroo provided?
