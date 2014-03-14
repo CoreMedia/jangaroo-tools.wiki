@@ -1,5 +1,3 @@
-# Imprint
-
 **CoreMedia AG**  
 a german company having its registered office at
 
