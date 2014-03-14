@@ -29,11 +29,12 @@ If you want to prevent the deployed version from being switched into debug
 mode, simply add the following script to your page to hard-wire the debug mode
 to "off":
 
-    <script type="text/javascript">
-      joo = { debug: false };
-    </script>
-    <script type="text/javascript"
-            src="joo/jangaroo-application.js"></script>
+```html
+<script type="text/javascript">
+  joo = { debug: false };
+</script>
+<script type="text/javascript" src="joo/jangaroo-application.js"></script>
+```
 
 **Note:** You have to set the joo object _before_ including the Jangaroo application script!
 
