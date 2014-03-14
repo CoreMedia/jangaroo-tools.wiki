@@ -10,14 +10,11 @@ projects.
 
 In `_PROJECT_HOME_`, create the following directories and (so far empty) files:
 
+|  File Name                     | Description
 |--------------------------------|------------------------------------------------
-| `src/main/joo/HelloWorld.as`   | for your first ActionScript 3 source file that
-                                   will be compiled to JavaScript and run in any
-                                   browser
-| `src/main/webapp/index.html`   | for an HTML wrapper that starts your
-                                   application
-| `pom.xml`                      | for the Maven build instructions for your
-                                   project
+| `src/main/joo/HelloWorld.as`   | for your first ActionScript 3 source file that will be compiled to JavaScript and run in any browser
+| `src/main/webapp/index.html`   | for an HTML wrapper that starts your application
+| `pom.xml`                      | for the Maven build instructions for your project
 
 If you do not want to create files and copy text into these files manually,
 but just want to study a working example, you can download and unzip a
