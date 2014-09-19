@@ -1,6 +1,6 @@
 h1. Jangaroo Wiki
 
-!>http://www.jangaroo.net/contentblob/1674/jooley/data(Jooley)!
+!>https://raw.githubusercontent.com/wiki/CoreMedia/jangaroo-tools/site/img/jooley.png(Jooley)!
 
 Welcome to the Jangaroo Wiki. Here, you find an [[overview of Jangaroo|Overview]] and detailed explanations, examples and documentation topics. Especially, the new Ext AS approach and its accompanying tools are described here. Note that there is a separate Wiki for the [[Jangaroo Standard Libraries|https://github.com/CoreMedia/jangaroo-libs/wiki/Overview]].
 
