@@ -7,15 +7,13 @@ advantage is that all needed Jangaroo tools _and_ libraries are automatically
 downloaded and used via Maven. Updating tools and libraries is just a matter
 of changing the corresponding version numbers in the POM.
 
-For those who don't like Maven, we used to support a command line version of
-the compiler, but during extending the Maven build process, the convenient
-one-file download got lost on the way. We'll revive that, promised!
-
-However, we have set up instructions on what to download and how to invoke the
+For those who don't like Maven, we offer a command line version of
+the compiler as part of the Jangaroo SDK.
+We have set up instructions on what to download and how to invoke the
 compiler from the command line in the Jangaroo Tools Wiki on the page "[Stand
 Alone Compiler](Stand-Alone-Compiler)".
 
-The `java -jar ...` command is followed by command line options and then by a
+The `jooc` command is followed by command line options and then by a
 list of files to be compiled. Possible options are:
 
 | Option                  | Description
@@ -41,5 +39,5 @@ space, and generates readable names for anonymous inner functions. Mode `lines`
 only preserves line breaks and white space. Mode `none` shortens the generated
 output as far as possible without renaming variables and functions.
 
-You find an example invocation of the compiler on the Jangaroo Tools Wiki page
+You find an example invocation of the compiler on the page
 "[Stand Alone Compiler](Stand-Alone-Compiler)".
