@@ -2,9 +2,7 @@
 a german company having its registered office at
 
 Ludwig-Erhard-Str. 18
-
 20459 Hamburg
-
 Germany
 
 **registered with the trade registry of Hamburg under the number**  
