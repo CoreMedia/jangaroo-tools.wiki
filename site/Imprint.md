@@ -8,7 +8,7 @@ Germany
 **registered with the trade registry of Hamburg under the number**  
 HR B 76277
 
-**Representatives:** Gerrit Kolb (CEO), Dr. Klemens Kleiminger (CFO)
+**Representatives:** Sören Stamer (CEO), Dr. Klemens Kleiminger (CFO)
 
 **Value Added Tax Identification Number:**  
 DE 179 733 607
