@@ -27,9 +27,7 @@ h2. [[IDE Support]]
 
 Introduction/overview: [[IDE Support]]
 
-IntelliJ-IDEA-specific:
-* "Developing Jangaroo Applications with IntelliJ IDEA":/CoreMedia/jangaroo-idea/wiki/Developing-Jangaroo-Applications-with-IntelliJ-IDEA
-* "Developing Ext AS Applications with IntelliJ IDEA":/CoreMedia/jangaroo-idea/wiki/Developing-Ext-AS-Applications-with-IntelliJ-IDEA
+We provide dedicated "Jangaroo IntelliJ IDEA Plugins":/CoreMedia/jangaroo-idea/wiki.
 
 h2. [[Release Notes]]
 
