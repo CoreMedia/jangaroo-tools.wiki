@@ -4,7 +4,43 @@ h1. Jangaroo Wiki
 
 Welcome to the Jangaroo Wiki. Here, you find an [[overview of Jangaroo|Overview]] and detailed explanations, examples and documentation topics. Especially, the new Ext AS approach and its accompanying tools are described here. Note that there is a separate Wiki for the [[Jangaroo Standard Libraries|https://github.com/CoreMedia/jangaroo-libs/wiki/Overview]].
 
-h2. Build Process
+h2. Jangaroo Versions: From 2 to 4
+
+There are two different active versions of Jangaroo out there: Jangaroo 2 and 4. (Jangaroo 1 is outdated and Jangaroo 3
+was an alternative approach that has been abandoned.) While Jangaroo versions are similar in their basic approach,
+there are some essential differences.
+
+The common things are
+* Compile ActionScript 3 code to JavaScript.
+* Compile a declarative XML-based UI language to ActionScript (and then to JavaScript).
+* Support for localization through resource bundles (properties files).
+* Invoke compiler(s) through Maven (also CLI and Ant).
+* Provide ActionScript type definitions for Ext JS, called Ext AS.
+* Provide a unit test framework (a FlexUnit port) and run unit tests through a 3rd-party tool (PhantomJS or Selenium).
+
+Things get different here:
+* Jangaroo 2 targets Ext JS 3.4, while Jangaroo 4 only works with Ext JS 6+.
+* Jangaroo 2 comes with its own class system (define, inherit, load classes), while Jangaroo 4 reuses Ext's class system
+  and only implements ActionScript specialties.
+* Jangaroo 2 uses a proprietary declarative language called EXML, while Jangaroo 4 reuses MXML from Apache Flex.
+* Only Jangaroo 4 supports typed Flex-like event listeners.
+* While Jangaroo 2 generates ActionScript APIs from properties files, Jangaroo 4 uses Flex-style property access APIs
+  (ResourceManager).
+* To reuse Ext's class system, Jangaroo 4 invokes Sencha's command-line tool Cmd as part of its build process.
+
+Because Jangaroo 4 replaces many proprietary Jangaroo 2 concepts by Flex (MXML, properties, events) and implements
+them directly using Ext JS, the Jangaroo 4 ecosystem is sometimes also called "FlExt AS".
+
+h2. Jangaroo 4
+
+h3. [[Introduction to Jangaroo FlExt AS]]
+
+h3. "Developing Jangaroo 4 FlExt AS Applications with IntelliJ IDEA":/CoreMedia/jangaroo-idea/wiki/Developing-Jangaroo-4-Ext-AS-6-Applications-with-IntelliJ-IDEA
+
+
+h2. Jangaroo 2
+
+h3. Build Process
 
 To integrate the Jangaroo Tools into your custom build process or your IDE, you need a more detailed description of the Jangaroo build process. The following pages provide more insight:
 
@@ -15,12 +51,12 @@ To integrate the Jangaroo Tools into your custom build process or your IDE, you 
 
 * [[Stand Alone Compiler]] -- you can invoke the Jangaroo AS3-to-JS-compiler as a plain command line tool. However, since this is not the preferred way to use it, you have to know what you are doing. This page helps you by providing step-by-step instructions.
 
-h2. [[Ext AS]]
+h3. [[Ext AS]] 3.4
 
-Ext AS is an approach to develop Ext JS applications in ActionScript and XML. While for the ActionScript part, you combine the usual AS3-to-JS compiler with an Ext AS API module, for the XML part, there is an additional tool that compiles so-called EXML to AS3.
+Ext AS 3.4 is an approach to develop Ext JS 3.4 applications in ActionScript and XML. While for the ActionScript part, you combine the usual AS3-to-JS compiler with an Ext AS API module, for the XML part, there is an additional tool that compiles so-called EXML to AS3.
 
-* [[Ext AS]]
-* "Developing Ext AS Applications with IntelliJ IDEA":/CoreMedia/jangaroo-idea/wiki/Developing-Ext-AS-Applications-with-IntelliJ-IDEA
+* [[Ext AS]] 3.4
+* "Developing Ext AS 3.4 Applications with IntelliJ IDEA":/CoreMedia/jangaroo-idea/wiki/Developing-Ext-AS-Applications-with-IntelliJ-IDEA
 
 
 h2. [[IDE Support]]
