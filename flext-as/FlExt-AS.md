@@ -14,7 +14,10 @@ in detail. Here, it is shown how Ext JS Config objects map to MXML (and vice ver
 Recap: Ext JS Config Objects
 ----------------------------
 
-TODO: xref to Sencha documentation
+To get a basic understanding of Ext JS Config objects, please consult the corresponding
+[Sencha documentation page](http://docs.sencha.com/extjs/6.2.1/guides/core_concepts/components.html#core_concepts-_-components_-_xtypes_and_lazy_instantiation).
+In the following, a short summary is given that illustrates the concept, which may suffice to get the idea how
+Jangaroo MXML works.
 
 A Config object describes which class to instantiate and which config options (properties) to set on the
 instance. In particular, certain config options can contain one config object or an array of config objects.

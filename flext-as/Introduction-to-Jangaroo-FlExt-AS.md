@@ -71,10 +71,12 @@ Getting Started
 
 The most enjoyable way to develop FlExt AS applications is by using IntelliJ IDEA.
 Unfortunately, the free Community Edition does not suffice, but you have to use
-IDEA Ultimate Edition, because only that one supports Flex and Maven. As of now,
+IDEA Ultimate Edition, because only that one supports Flex and Maven. However,
+JetBrains offer free licenses for Open Source development. As of now,
 you can use any IDEA version starting from 2016.3.
 
-To get started with a "hello world" project, please consult this Wiki page [TODO].
+To get started with a "hello world" project, please consult
+[this Jangaroo IDEA Wiki page](https://github.com/CoreMedia/jangaroo-idea/wiki/Developing-Jangaroo-4-Ext-AS-6-Applications-with-IntelliJ-IDEA).
 Here, let's look at the code and the concepts behind it.
 
 
@@ -87,10 +89,9 @@ often the better choice, especially (but not exclusively) for UI components.
 
 To get an overview of how MXML looks like and works, please have a look at the
 [Adobe Flex documentation pages](http://help.adobe.com/en_US/flex/using/index.html).
-TODO: Apache Flex?
 Note that most code samples won't work, because they rely on Flex components and
 classes, not on their Ext AS counterparts. It still helps to gain a deeper
-understanding of how MXML works. To get started, you find the core concepts and
+understanding of how MXML works. To get started, you find core concepts and
 working code examples in the following.
 
 MXML is a domain specific language that compiles to ActionScript. That said, you
@@ -100,7 +101,7 @@ MXML is much more declarative and allows to inject ActionScript where scripting
 is required. Creating custom UI components by composing, customizing and wiring
 existing components is much more intuitive in MXML than in ActionScript.
 
-ActionScript 3 was created by Adobe and is an ECMAScript 3 extension featuring
+ActionScript 3 was created by Adobe and is an ECMAScript 3 ("classic" JavaScript) extension featuring
 classes, interfaces, packages, and static typing. It was meant to be standardized
 as the next ECMAScript version 4, but that step never happened, and that version
 number has actually been skipped.
