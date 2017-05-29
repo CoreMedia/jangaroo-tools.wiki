@@ -6,11 +6,9 @@ Welcome to the Jangaroo Wiki. Here, you find an [[overview of Jangaroo|Overview]
 
 h2. Jangaroo Versions: From 2 to 4
 
-There are two different active versions of Jangaroo out there: Jangaroo 2 and 4. (Jangaroo 1 is outdated and Jangaroo 3
-was an alternative approach that has been abandoned.) While Jangaroo versions are similar in their basic approach,
-there are some essential differences.
+There are two different active versions of Jangaroo out there: Jangaroo 2 and 4. (Jangaroo 1 is outdated and Jangaroo 3 was an alternative approach that has been abandoned.) While Jangaroo versions are similar in their basic approach, there are some essential differences.
 
-The common things are
+The common things are:
 * Compile ActionScript 3 code to JavaScript.
 * Compile a declarative XML-based UI language to ActionScript (and then to JavaScript).
 * Support for localization through resource bundles (properties files).
@@ -20,16 +18,13 @@ The common things are
 
 Things get different here:
 * Jangaroo 2 targets Ext JS 3.4, while Jangaroo 4 only works with Ext JS 6+.
-* Jangaroo 2 comes with its own class system (define, inherit, load classes), while Jangaroo 4 reuses Ext's class system
-  and only implements ActionScript specialties.
+* Jangaroo 2 comes with its own class system (define, inherit, load classes), while Jangaroo 4 reuses Ext's class system and only implements ActionScript specialties.
 * Jangaroo 2 uses a proprietary declarative language called EXML, while Jangaroo 4 reuses MXML from Apache Flex.
 * Only Jangaroo 4 supports typed Flex-like event listeners.
-* While Jangaroo 2 generates ActionScript APIs from properties files, Jangaroo 4 uses Flex-style property access APIs
-  (ResourceManager).
+* While Jangaroo 2 generates ActionScript APIs from properties files, Jangaroo 4 uses Flex-style property access APIs (ResourceManager).
 * To reuse Ext's class system, Jangaroo 4 invokes Sencha's command-line tool Cmd as part of its build process.
 
-Because Jangaroo 4 replaces many proprietary Jangaroo 2 concepts by Flex (MXML, properties, events) and implements
-them directly using Ext JS, the Jangaroo 4 ecosystem is sometimes also called "FlExt AS".
+Because Jangaroo 4 replaces many proprietary Jangaroo 2 concepts by Flex (MXML, properties, events) and implements them directly using Ext JS, the Jangaroo 4 ecosystem is sometimes also called "FlExt AS".
 
 h2. Jangaroo 4
 
