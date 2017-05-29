@@ -4,8 +4,8 @@ What is Jangaroo FlExt AS?
 Jangaroo FlExt AS is a set of tools and libraries to create modern Web Apps.
 It uses
 * ActionScript and MXML from Apache Flex as source code languages,
-* Ext JS as UI component library,
-* Ext AS, an ActionScript type definition of the Ext JS API, and
+* Ext JS 6.2 as UI component library,
+* Ext AS 6.2, an ActionScript type definition of the Ext JS 6.2 API, and
 * the Jangaroo tools to compile and build packages and Apps, which in turn rely on
 * Apache Maven and Java.
 
@@ -13,7 +13,8 @@ So "FlExt AS" is obviously a mixture of Flex, Ext JS, and AS (ActionScript), i.e
 "use Flex (ActionScript and MXML) to implement Ext JS UIs".
 
 This means that to use Jangaroo FlExt AS, you need to understand how Jangaroo maps
-Flex concepts and languages to Ext JS.
+Flex concepts and languages to Ext JS, or vice versa, how you can transfer existing
+Ext JS know how to the FlExt AS world.
 
 
 About Apache Flex
