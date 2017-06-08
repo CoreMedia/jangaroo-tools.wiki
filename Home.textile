@@ -26,6 +26,9 @@ Things get different here:
 
 Because Jangaroo 4 replaces many proprietary Jangaroo 2 concepts by Flex (MXML, properties, events) and implements them directly using Ext JS, the Jangaroo 4 ecosystem is sometimes also called "FlExt AS".
 
+If you have an existing Jangaroo 2 Ext AS 3.4 application and want to migrate it to Jangaroo 4 / FlExt AS 6, please refer to the
+page [[Migrate Jangaroo 2 to 4]].
+
 h2. Jangaroo 4
 
 h3. [[Introduction to Jangaroo FlExt AS]]
