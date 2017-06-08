@@ -111,4 +111,4 @@ If you don't know ActionScript, think of it as a mixture of JavaScript and Java,
 or as a predecessor to TypeScript. If you know your OOP and your C-like syntax,
 you will have no problem learning ActionScript.
 
-Please read on about [MXML].
+Please read on about [[MXML]].
