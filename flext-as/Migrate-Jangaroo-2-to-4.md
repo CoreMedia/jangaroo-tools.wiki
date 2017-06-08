@@ -23,7 +23,7 @@ The third step is a manual effort. All we can do is provide some hints at things
 
 ## Preparation
 
-0. Use IntelliJ IDEA Ultimate version 2016.3 and up.
+1. Use IntelliJ IDEA Ultimate version 2016.3 and up.
 0. It's recommended to fix errors found by IntelliJ IDEA in your module before migration. To this end, with still having the old Jangaroo 0.9 plugin installed, select "Analyze | Inspect Code" in IDEA and fix reported errors in *.as and *.exml files as possible. Code that is red in Idea cannot be migrated correctly.
 
 0. It's also recommended to replace untyped API usages if possible. One easy-to-replace pattern are config object constructor calls that use untyped JSON objects. In IDEA, you can use "Find In Path" with case-sensitive regular expression `new [a-z][a-zA-Z0-9]*\(\{` to find such patterns. For example, you could replace
@@ -43,7 +43,7 @@ The third step is a manual effort. All we can do is provide some hints at things
 
 ## Migration
 
-0. Make config constructor parameter optional for MXML
+1. Make config constructor parameter optional for MXML
    * In IDEA, use "Replace In Path" and replace the case-sensitive regular expression
    
      `(public\s+function\s+[A-Z][A-Za-z0-9_]*\s*\(\s*[A-Za-z]+\s*:\s*[a-z][a-zA-Z0-9_.]*)(\s*\))`
