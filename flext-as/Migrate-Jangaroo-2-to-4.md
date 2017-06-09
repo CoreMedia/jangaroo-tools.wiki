@@ -41,7 +41,7 @@ The third step is a manual effort. All we can do is provide some hints at things
 0. Install IDEA plugin [Jangaroo Migration to Ext AS 6](https://github.com/CoreMedia/jangaroo-idea-migration)
 0. We assume you use Git for version management. Other VCSs work analogously.
 
-## Migration
+## Migration Steps
 
 1. Make config constructor parameter optional for MXML
    * In IDEA, use "Replace In Path" and replace the case-sensitive regular expression
@@ -116,3 +116,6 @@ The third step is a manual effort. All we can do is provide some hints at things
    * Choose "Code|Optimize Imports for Scope/File Mask...", choose File Mask "\*.as,\*.mxml"
 
 0. Commit the changes and start to fix remaining problems manually
+
+For the manual effort to actually make your Jangaroo application work with Ext JS 6.2 again, please continue
+reading on page [[Migrate Ext JS 3.4 to 6.2]].
