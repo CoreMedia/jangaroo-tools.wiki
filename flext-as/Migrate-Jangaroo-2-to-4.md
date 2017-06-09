@@ -117,5 +117,168 @@ The third step is a manual effort. All we can do is provide some hints at things
 
 0. Commit the changes and start to fix remaining problems manually
 
-For the manual effort to actually make your Jangaroo application work with Ext JS 6.2 again, please continue
-reading on page [[Migrate Ext JS 3.4 to 6.2]].
+## Migration Aftermath
+
+This section documents migration-relevant changes caused by the change from EXML to MXML,
+changes in the Jangaroo runtime and in the Ext AS API that are not covered by the automatic
+migration tools.
+
+For the manual effort to actually make your Jangaroo application work with Ext JS 6.2 again, also
+check [[Migrate Ext JS 3.4 to 6.2]].
+
+
+### Pull Conflicting or Redundant Config Properties to the Base Class
+
+With the introduction of MXML, config options are now properties of the target class, and config
+classes (the lower-case classes in the module's config package) no longer exist (see [[MXML]]).
+
+While the Jangaroo migration tool takes care of adding config options to MXML classes, there is an outdated
+"best practice" that the base class (superclass) of that former EXML class already defines a private member
+of the same name and in the constructor code, copies config properties from the config object (which now has
+the target class as its type) into its private member, like so:
+
+*com/acme/FooBase.as:*
+```ecma script level 4
+package com.acme {
+import ext.Component;
+
+public class FooBase extends Component {
+  private var someConfig:String;
+
+  public function FooBase(config:Foo = null) {
+    this.someConfig = config.someConfig;
+    super(config);
+  }
+
+  // use private field this.someConfig
+}
+}
+```
+
+*com/acme/Foo.mxml:*
+```mxml
+<?xml version="1.0" encoding="UTF-8"?>
+<local:FooBase xmlns:fx="http://ns.adobe.com/mxml/2009"
+               xmlns:local="com.acme.*">
+  <fx:Declarations>
+    <fx:String id="someConfig"/>
+  </fx:Declarations>
+  ...
+</local:FooBase>
+```
+
+This code pattern is a misunderstanding in the sense that the `Component` constructor already takes care of copying
+all config properties to the instance (`this`), so using this pattern, we end up with two properties `someConfig`, one
+private and one public one. Also, accessing the subclass and its properties in the superclass (base class) is not a
+good idea, as it leads to a cyclic dependency between the two classes.
+
+So a slightly better pattern replaces the private field by a `native` accessor, which used to model Ext's semantics
+that config options are automatically copied to the component instance:
+
+*com/acme/FooBase.as:*
+```ecma script level 4
+package com.acme {
+import ext.Component;
+
+public class FooBase extends Component {
+  public native function get someConfig():String;
+
+  public function FooBase(config:Foo = null) {
+    super(config);
+  }
+
+  // use public field this.someConfig
+}
+}
+```
+
+After migration to MXML, where the config class is merged into the component class, this leads to a duplicate
+declaration of `someConfig` and keeps the forward reference to the subclass.
+
+Thus, if you used any of the above patterns, you should clean up your migrated code as follows.
+
+If the config property is used by the base class at all, pull the config property declaration(s) from the MXML
+class up to the base class, replacing the private member or public native get method for that config property
+by the code taken from the MXML class.
+If there was a private member with a (slightly) different name than the config property, you should rename it to
+exactly match the config property name.
+
+If the config property is actually not needed by the base class, simply remove the private member / accessor
+and the assignment code in the constructor.
+
+Note that any property declared in an MXML `<fx:Declarations>` block is implicitly `[Bindable]`, so when you
+convert this declaration into ActionScript, don't forget to add this annotation (see example below). If you are
+sure that the property is never changed from its initial configuration, you can alternatively use the annotation
+`[ExtConfig]`, which keeps Ext from generating `getSomeConfig()` and `setSomeConfig()` methods, but still tags
+the field as an Ext config option.
+
+Since now, all config options the base class needs to know about are declared right there, you can change the
+type of the constructor `config` variable to the base class, getting rid of the forward reference to the subclass.
+
+The above example would be fixed like so:
+
+*com/acme/FooBase.as:*
+```ecma script level 4
+package com.acme {
+import ext.Component;
+
+public class FooBase extends Component {
+
+  [Bindable]
+  public var someConfig:String;
+
+  public function FooBase(config:FooBase = null) {
+    super(config);
+  }
+
+  // use public field this.someConfig
+}
+}
+```
+
+*com/acme/Foo.mxml:*
+```mxml
+<?xml version="1.0" encoding="UTF-8"?>
+<local:FooBase xmlns:fx="http://ns.adobe.com/mxml/2009"
+               xmlns:local="com.acme.*">
+  ...
+</local:FooBase>
+```
+
+### Resolve name clashes
+
+Declaring a property as `[Bindable]` lets the Jangaroo compiler generate JavaScript code that in turn leads to
+Ext JS generating a `getFoo()` and `setFoo()` method (see [[MXML]]). The Jangaroo compiler also takes care of
+these methods being called when you access such properties through the normal dot syntax (`this.foo`, `component.foo`).
+However, the generated methods exist at run-time and may clash with methods that already existed before migration.
+
+For example, if you had an EXML component with a config option `style` and `getStyle()` and `setStyle()` custom
+methods, after migration to MXML, these methods would now clash with the `getStyle()` / `setStyle()` methods
+generated by Ext JS.
+
+Usually, your custom methods are no longer needed. If `getStyle()` just returns `this.style` and `setStyle()` just
+sets `this.style`, you implemented what is now done automatically and can now be accessed using simple property
+access syntax in ActionScript.
+
+### Type Casts
+
+Type casts using the syntax `SomeClassOrInterface(someValue)` (as opposed to `someValue as SomeClassOrInterface`)
+used to be ignored at runtime. Now, such casts generate code to actually perform a type check at runtime and
+throw an error if the value does not match the type. This may cause (or rather: reveal!) problems in your code
+that seemed to work before, maybe because of "duck typing".
+
+Note that due to the way Jangaroo 4 treats Ext JS config objects (see [[MXML]]), simple objects can be type-cast
+into any type. The type cast merely adds an `xclass` attribute to the object, so that Ext JS can instantiate the
+"real" object from that config object later.
+
+### New Action#tooltip Config in Ext AS 6
+
+The Ext AS API `ext.Action` now defines a `tooltip` attribute and a `setTooltip()` function.
+Setting the tooltip already worked with Ext JS 3.4, but Jangaroo 2's Ext AS did not declare this config because
+it was not documented.
+
+### NodeInterface
+
+While `ext.data.NodeInterface` is a class in Ext JS (and used to be one in Ext AS, too), it is now represented as
+an interface in the new ActionScript Ext AS API. Reason: It is not a real class, but only a duck-typed decorator
+for models. The runtime has been adapted so that tree nodes are recognized as implementing `NodeInterface`.
