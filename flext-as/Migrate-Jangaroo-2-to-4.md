@@ -44,7 +44,7 @@ The third step is a manual effort. All we can do is provide some hints at things
 ## Migration Steps
 
 1. Make config constructor parameter optional for MXML
-   * In IDEA, use "Replace In Path" and replace the case-sensitive regular expression
+   * In IDEA, use "Replace In Path", check "Regex" and "Match case" and replace
    
      `(public\s+function\s+[A-Z][A-Za-z0-9_]*\s*\(\s*[A-Za-z]+\s*:\s*[a-z][a-zA-Z0-9_.]*)(\s*\))`
      
