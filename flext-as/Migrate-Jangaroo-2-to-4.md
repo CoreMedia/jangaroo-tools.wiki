@@ -52,6 +52,7 @@ The third step is a manual effort. All we can do is provide some hints at things
      
      `$1 = null$2`
      
+   * Make sure only constructors have been modified.
    * Commit these changes, e.g with `git commit -a`
 
 0. Build your Maven module, still using the old Jangaroo version, so that the target directory contains all generated classes afterwards. Generated config and properties classes are required by the following steps.
