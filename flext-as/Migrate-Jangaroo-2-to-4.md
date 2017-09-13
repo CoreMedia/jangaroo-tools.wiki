@@ -5,7 +5,7 @@ This page describes how to migrate your existing Jangaroo 2 Ext AS 3.4 applicati
 
 As the overview of the differences between Jangaroo 2 and 4 on page [[Home]] explains, while for Jangaroo 2, there
 is a standard library to use Ext JS 3.4, Jangaroo 4 is based upon Ext JS 6.2. Furthermore, while Jangaroo 2 uses
-EXML as a proprietary declarative language to specify Ext JS UIs, the new version 4 relies reuses MXML, the
+EXML as a proprietary declarative language to specify Ext JS UIs, the new version 4 reuses MXML, the
 declarative language of Apache Flex.
 
 When migrating a Jangaroo 2 Ext-JS-based application to Jangaroo 4, there are three major tasks:
