@@ -1,8 +1,16 @@
+h3. Version 4.0.52
+
+09/20/2017
+
+"Fixed issues":http://jangaroo.myjetbrains.com/youtrack/issues/JOO?q=Fix+versions%3A+4.0.52
+
 h3. Version 4.0.51
 
 09/13/2017
 
 "Fixed issues":http://jangaroo.myjetbrains.com/youtrack/issues/JOO?q=Fix+versions%3A+4.0.51
+
+MXML compiler contains an unintended semantic change, please use 4.0.52 instead.
 
 h3. Version 4.0.50
 
