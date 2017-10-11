@@ -23,7 +23,7 @@ The third step is a manual effort. All we can do is provide some hints at things
 
 ## Preparation
 
-1. Use IntelliJ IDEA Ultimate version 2016.3 and up.
+1. Use IntelliJ IDEA Ultimate version 2016.3. **Currently, the plugin "Jangaroo Migration to Ext AS 6" only works in IDEA 2016.3.x.** The plugin "Jangaroo 4" used for development also works in IDEA 2017.x.y, so after migration, feel free to update IDEA.
 0. It's recommended to fix errors found by IntelliJ IDEA in your module before migration. To this end, with still having the old Jangaroo 0.9 plugin installed, select "Analyze | Inspect Code" in IDEA and fix reported errors in *.as and *.exml files as possible. Code that is red in Idea cannot be migrated correctly.
 
 0. It's also recommended to replace untyped API usages if possible. One easy-to-replace pattern are config object constructor calls that use untyped JSON objects. In IDEA, you can use "Find In Path" with case-sensitive regular expression `new [a-z][a-zA-Z0-9]*\(\{` to find such patterns. For example, you could replace
