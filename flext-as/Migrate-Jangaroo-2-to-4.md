@@ -85,14 +85,16 @@ The third step is a manual effort. All we can do is provide some hints at things
    mvn net.jangaroo:exml-maven-plugin:2.0.18:convert-to-mxml -DalreadyRenamed -DextAsJar=/home/user/.m2/repository/net/jangaroo/ext-as/6.2.0-6/ext-as-6.2.0-6.jar
    ```
 
-0. Use jangaroo-idea-migration IDEA Plugin to migrate API
+0. Use IDEA Plugin "Jangaroo Migration to Ext AS 6" to migrate API usages
 
    This step requires old generated config classes to be present in target/generated-sources. If you've followed all previous steps, these classes should be present, if the migrated modules contains config classes.
    
    * Open module in IDEA having "Jangaroo 4" and this plugin installed.
+   * **Make sure IDEA can access the Internet.** This could be prevented by being offline or by incorrect IDEA Web proxy settings: Settings > Appearance & Behavior > System Settings > HTTP Proxy
    * Maven Reimport
    * Select "Refactor | Migrate to Ext AS 6..."
    * Enter the version of ext-as (as in the previous step), e.g. 6.2.0-6
+   * A bubble tells you that the ext-as artifact and some transitive dependencies have been downloaded
    * Usages of changed API elements will be displayed
    * Click "Do refactor"
    * Afterwards, check if messages "REPEAT the refactoring" show up in IDEA's event log. If so, repeat with "Refactor | Migrate to Ext AS 6..." until no such messages show up anymore.
