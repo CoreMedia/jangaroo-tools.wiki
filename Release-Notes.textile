@@ -1,5 +1,11 @@
 h3. Version 4.0.53
 
+10/24/2017
+
+"Fixed issues":http://jangaroo.myjetbrains.com/youtrack/issues/JOO?q=Fix+versions%3A+4.0.54
+
+h3. Version 4.0.53
+
 09/27/2017
 
 "Fixed issues":http://jangaroo.myjetbrains.com/youtrack/issues/JOO?q=Fix+versions%3A+4.0.53
