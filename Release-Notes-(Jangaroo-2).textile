@@ -1,3 +1,11 @@
+h3. Version 2.0.19
+
+11/8/2017
+
+"Fixed issues":http://jangaroo.myjetbrains.com/youtrack/issues/JOO?q=Fix+versions%3A+2.0.19
+
+This release only improves the migration tool, so unless you automated migration, there is no reason to update your Jangaroo POMs to this version.
+
 h3. Version 2.0.18
 
 12/22/2016
