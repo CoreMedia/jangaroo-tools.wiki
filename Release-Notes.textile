@@ -17,23 +17,11 @@ h3. Version 4.0.53
 
 09/27/2017
 
-"Fixed issues":http://jangaroo.myjetbrains.com/youtrack/issues/JOO?q=Fix+versions%3A+4.0.53
+Versions 4.0.51 and 4.0.52 contain MXML compiler bugs, so please do not use these.
 
-h3. Version 4.0.52
+Here are all aggregated bug fixes for 4.0.51, 52, and 53:
 
-09/20/2017
-
-"Fixed issues":http://jangaroo.myjetbrains.com/youtrack/issues/JOO?q=Fix+versions%3A+4.0.52
-
-MXML compiler contains an unintended minor semantic change, better use 4.0.53 instead.
-
-h3. Version 4.0.51
-
-09/13/2017
-
-"Fixed issues":http://jangaroo.myjetbrains.com/youtrack/issues/JOO?q=Fix+versions%3A+4.0.51
-
-MXML compiler contains an unintended semantic change, please use 4.0.53 instead.
+"Fixed issues":https://jangaroo.myjetbrains.com/youtrack/issues/JOO?q=Fix%20versions:%204.0.53,%204.0.52,%204.0.51
 
 h3. Version 4.0.50
 
