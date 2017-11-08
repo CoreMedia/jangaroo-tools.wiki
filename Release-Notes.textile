@@ -35,6 +35,10 @@ h3. Version 4.0.49
 
 "Fixed issues":http://jangaroo.myjetbrains.com/youtrack/issues/JOO?q=Fix+versions%3A+4.0.49
 
+Starting with this version, the artifacts change from JAR/PKG to SWC.
+This is a breaking change concerning the build process (maybe this release should have been called 4.1.0...).
+For details, see "JOO-103":https://jangaroo.myjetbrains.com/youtrack/issue/JOO-103.
+
 *Versions 4.0.46, 4.0.47, and 4.0.48 contain serious bugs. Do not use.*
 
 h3. Version 4.0.45
