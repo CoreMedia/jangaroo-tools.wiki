@@ -23,7 +23,7 @@ The third step is a manual effort. All we can do is provide some hints at things
 
 ## Preparation
 
-1. Use IntelliJ IDEA Ultimate version 2016.3. **Currently, the plugin "Jangaroo Migration to Ext AS 6" only works in IDEA 2016.3.x.** The plugin "Jangaroo 4" used for development also works in IDEA 2017.x.y, so after migration, feel free to update IDEA.
+1. Use IntelliJ IDEA Ultimate version 2016.3 and up (tested with 2016.3.3, 2016.3.7 and 2017.2.5).
 0. It's recommended to fix errors found by IntelliJ IDEA in your module before migration. To this end, with still having the old Jangaroo 0.9 plugin installed, select "Analyze | Inspect Code" in IDEA and fix reported errors in *.as and *.exml files as possible. Code that is red in Idea cannot be migrated correctly.
 
 0. It's also recommended to replace untyped API usages if possible. One easy-to-replace pattern are config object constructor calls that use untyped JSON objects. In IDEA, you can use "Find In Path" with case-sensitive regular expression `new [a-z][a-zA-Z0-9]*\(\{` to find such patterns. For example, you could replace
@@ -37,7 +37,7 @@ The third step is a manual effort. All we can do is provide some hints at things
     var foo:Foo = new Foo(fooConfig);
     ```
 
-0. Install IDEA plugin [Jangaroo 4](https://github.com/CoreMedia/jangaroo-idea) (and, if IDEA complains about missing dependent plugin, install these, too)
+0. Install IDEA plugin [Jangaroo 4](https://github.com/CoreMedia/jangaroo-idea) (and, if IDEA complains about missing dependent plugins, install these, too)
 0. Install IDEA plugin [Jangaroo Migration to Ext AS 6](https://github.com/CoreMedia/jangaroo-idea-migration)
 0. We assume you use Git for version management. Other VCSs work analogously.
 
@@ -59,12 +59,12 @@ The third step is a manual effort. All we can do is provide some hints at things
 0. Make EXML target classes that have the same name as the EXML file a baseClass of the EXML class
     
     ```
-    mvn net.jangaroo:exml-maven-plugin:2.0.18:exml-target-to-base
+    mvn net.jangaroo:exml-maven-plugin:2.0.19:exml-target-to-base
     ```
 0. Rename EXML files to MXML files
 
    ```
-   mvn net.jangaroo:exml-maven-plugin:2.0.18:convert-to-mxml -DrenameOnly
+   mvn net.jangaroo:exml-maven-plugin:2.0.19:convert-to-mxml -DrenameOnly
    ```
 0. Create a separate Git commit
 
@@ -77,12 +77,27 @@ The third step is a manual effort. All we can do is provide some hints at things
    
 0. Convert EXML to MXML
 
-   You probably want to use the latest version of ext-as in the command below.
-   Make sure to adapt the path for -DextAsJar to the correct absolute path.
+   First, find out the target Ext AS version to use.
+   If you migrate a CoreMedia Studio project, determine the correct version using this table:
+
+   <table>
+     <thead>
+       <tr><th>CoreMedia Studio Version (CMS9 or LC3)</th><th>Ext AS Version</th></tr>
+     </thead>
+     <tbody>
+       <tr><td>1701.x</td><td>6.2.0-6</td></tr>
+       <tr><td>1704.x</td><td>6.2.0-6</td></tr>
+       <tr><td>1707.x</td><td>6.2.0-13</td></tr>
+       <tr><td>1710.x</td><td>6.2.0-14</td></tr>
+     </tbody>
+   </table>
+
+   Alternatively, browse all available Ext AS versions here: http://repo1.maven.org/maven2/net/jangaroo/ext-as/
    
+   Then, run the following Maven command, inserting your desired Ext AS version for `x`:
+
    ```
-   mvn dependency:get -Dartifact=net.jangaroo:ext-as:6.2.0-6
-   mvn net.jangaroo:exml-maven-plugin:2.0.18:convert-to-mxml -DalreadyRenamed -DextAsJar=/home/user/.m2/repository/net/jangaroo/ext-as/6.2.0-6/ext-as-6.2.0-6.jar
+   mvn net.jangaroo:exml-maven-plugin:2.0.19:convert-to-mxml -DalreadyRenamed -DextAsVersion=6.2.0-x
    ```
 
 0. Use IDEA Plugin "Jangaroo Migration to Ext AS 6" to migrate API usages
@@ -93,7 +108,15 @@ The third step is a manual effort. All we can do is provide some hints at things
    * **Make sure IDEA can access the Internet.** This could be prevented by being offline or by incorrect IDEA Web proxy settings: Settings > Appearance & Behavior > System Settings > HTTP Proxy
    * Maven Reimport
    * Select "Refactor | Migrate to Ext AS 6..."
-   * Enter the version of ext-as (as in the previous step), e.g. 6.2.0-6
+   * Enter the version of ext-as (as in the previous step), e.g. 6.2.0-6.
+
+     **Unfortunately, the IDEA-based migration tool is currently limited to Ext AS versions up to 6.2.0-12.**
+
+     Newer Ext AS versions have been release in SWC artifact format and currently cannot be used with the IDEA-based
+     migration tool.
+     However, there have been near zero API changes since 6.2.0-12, so using this version even if your migration
+     target is a newer version should not cause problems. After migration, using new versions with SWC artifacts
+     works as expected.
    * A bubble tells you that the ext-as artifact and some transitive dependencies have been downloaded
    * Usages of changed API elements will be displayed
    * Click "Do refactor"
