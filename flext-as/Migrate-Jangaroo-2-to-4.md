@@ -112,7 +112,7 @@ The third step is a manual effort. All we can do is provide some hints at things
 
      **Unfortunately, the IDEA-based migration tool is currently limited to Ext AS versions up to 6.2.0-12.**
 
-     Newer Ext AS versions have been release in SWC artifact format and currently cannot be used with the IDEA-based
+     Newer Ext AS versions have been released in SWC artifact format and currently cannot be used with the IDEA-based
      migration tool.
      However, there have been near zero API changes since 6.2.0-12, so using this version even if your migration
      target is a newer version should not cause problems. After migration, using new versions with SWC artifacts
