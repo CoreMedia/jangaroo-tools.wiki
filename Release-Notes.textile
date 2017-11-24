@@ -7,6 +7,12 @@ This page contains all Jangaroo 4 release notes.
 (Jangaroo 3 has been abandoned. Sorry.)
 
 
+h3. Version 4.0.55
+
+11/24/2017
+
+"Fixed issues":http://jangaroo.myjetbrains.com/youtrack/issues/JOO?q=Fix+versions%3A+4.0.55
+
 h3. Version 4.0.54
 
 10/24/2017
