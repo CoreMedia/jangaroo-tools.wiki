@@ -6,6 +6,12 @@ For Jangaroo 2 release notes, look [[here|Release Notes (Jangaroo 2)]].
 
 For Jangaroo 1 (1.0.x, 0.9.x, 0.8.x) release notes, look [[here|Release Notes (Jangaroo 1)]].
 
+h3. Version 4.0.57
+
+17/04/2018
+
+"Fixed issues":http://jangaroo.myjetbrains.com/youtrack/issues/JOO?q=Fix+versions%3A+4.0.57
+
 h3. Version 4.0.56
 
 01/12/2017
