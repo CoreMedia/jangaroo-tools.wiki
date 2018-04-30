@@ -6,9 +6,17 @@ For Jangaroo 2 release notes, look [[here|Release Notes (Jangaroo 2)]].
 
 For Jangaroo 1 (1.0.x, 0.9.x, 0.8.x) release notes, look [[here|Release Notes (Jangaroo 1)]].
 
+h3. Version 4.0.58
+
+04/30/2018
+
+This version contains two compiler updates that change the generated code of private member names and (transitive) dependencies. Although in our code base, we did not experience any problems, code that makes certain illegal assumptions on private member names or class load order has to be adapted. For details, see the JooTrack issues (link below).
+
+"Fixed issues":http://jangaroo.myjetbrains.com/youtrack/issues/JOO?q=Fix+versions%3A+4.0.58
+
 h3. Version 4.0.57
 
-17/04/2018
+04/17/2018
 
 "Fixed issues":http://jangaroo.myjetbrains.com/youtrack/issues/JOO?q=Fix+versions%3A+4.0.57
 
