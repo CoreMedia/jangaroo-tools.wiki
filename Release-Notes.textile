@@ -6,6 +6,13 @@ For Jangaroo 2 release notes, look [[here|Release Notes (Jangaroo 2)]].
 
 For Jangaroo 1 (1.0.x, 0.9.x, 0.8.x) release notes, look [[here|Release Notes (Jangaroo 1)]].
 
+h3. Version 4.0.59
+
+07/26/2018
+
+Besides changes to simplify and speed up the build process, this version contains changes to the compiler and packaging in order to allow adding Sencha modules at runtime. Note that you cannot rely on <pre><code>Ext.manifest.packageDependencyOrder</code></pre> any longer to determine all packages. Instead, use <pre><code>PackageLoader.loadPackageList()</code></pre>. 
+"Fixed issues":http://jangaroo.myjetbrains.com/youtrack/issues/JOO?q=Fix+versions%3A+4.0.59
+
 h3. Version 4.0.58
 
 04/30/2018
