@@ -6,6 +6,15 @@ For Jangaroo 2 release notes, look [[here|Release Notes (Jangaroo 2)]].
 
 For Jangaroo 1 (1.0.x, 0.9.x, 0.8.x) release notes, look [[here|Release Notes (Jangaroo 1)]].
 
+h3. Version 4.0.60
+
+07/28/2018
+
+This release fixes some aftermath of the new feature to add Sencha modules at runtime.
+Note that Ext AS 6.5.3-7, released on 07/29/2018, restores the API 'Ext.manifest.packageDependencyOrder' for backwards-compatibility, but still 'PackageLoader.loadPackageList()' is the new recommended API.
+
+"Fixed issues":http://jangaroo.myjetbrains.com/youtrack/issues/JOO?q=Fix+versions%3A+4.0.60
+
 h3. Version 4.0.59
 
 07/26/2018
