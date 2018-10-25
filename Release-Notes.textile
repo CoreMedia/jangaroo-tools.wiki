@@ -6,13 +6,19 @@ For Jangaroo 2 release notes, look [[here|Release Notes (Jangaroo 2)]].
 
 For Jangaroo 1 (1.0.x, 0.9.x, 0.8.x) release notes, look [[here|Release Notes (Jangaroo 1)]].
 
-h3. Version 4.0.61
+h3. Version 4.0.62
 
 10/25/2018
 
 This release fixes a critical bug in the new jangaroo-app-overlay packaging. If you want to use the new feature, you have to update to this version.
 
-"Fixed issues":http://jangaroo.myjetbrains.com/youtrack/issues/JOO?q=Fix+versions%3A+4.0.61
+"Fixed issues":http://jangaroo.myjetbrains.com/youtrack/issues/JOO?q=Fix+versions%3A+4.0.62
+
+h3. Version 4.0.61
+
+10/25/2018
+
+Trying to fix a bug broke this release. Please do not use.
 
 h3. Version 4.0.60
 
