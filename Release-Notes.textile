@@ -14,7 +14,7 @@ This release fixes a critical bug in the new jangaroo-app-overlay packaging. If 
 
 "Fixed issues":http://jangaroo.myjetbrains.com/youtrack/issues/JOO?q=Fix+versions%3A+4.0.62
 
-h3. Version 4.0.61
+h3. Version -4.0.61-
 
 10/25/2018
 
@@ -73,7 +73,7 @@ h3. Version 4.0.53
 
 09/27/2017
 
-Versions 4.0.51 and 4.0.52 contain MXML compiler bugs, so please do not use these.
+Versions -4.0.51- and -4.0.52- contain MXML compiler bugs, so please do not use these.
 
 Here are all aggregated bug fixes for 4.0.51, 52, and 53:
 
