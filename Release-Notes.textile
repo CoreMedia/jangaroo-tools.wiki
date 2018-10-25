@@ -10,8 +10,7 @@ h3. Version 4.0.61
 
 10/25/2018
 
-This release fixes a critical bug in the new jangaroo-app-overlay packaging. If you want to use the new
-feature, you have to update to this version.
+This release fixes a critical bug in the new jangaroo-app-overlay packaging. If you want to use the new feature, you have to update to this version.
 
 "Fixed issues":http://jangaroo.myjetbrains.com/youtrack/issues/JOO?q=Fix+versions%3A+4.0.61
 
