@@ -8,6 +8,14 @@ For Jangaroo 1 (1.0.x, 0.9.x, 0.8.x) release notes, look [[here|Release Notes (J
 
 h3. Version 4.0.64
 
+02/01/2019
+
+This release makes the new build process that sym-links directories (introduced in 4.0.59) work under Windows without additional user privileges (no more requires developer mode or "create symbolic links" policy).
+
+"Fixed issues":http://jangaroo.myjetbrains.com/youtrack/issues/JOO?q=Fix+versions%3A+4.0.65
+
+h3. Version 4.0.64
+
 12/19/2018
 
 This release fixes the Maven goal <code>jangaroo:run</code>, which was broken in 4.0.63.
