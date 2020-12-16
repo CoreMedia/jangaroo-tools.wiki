@@ -16,6 +16,9 @@ h3. Version 4.0.74
 
 11/26/2020
 
+Adds support for building application plugin artifacts.
+Please use at least 4.0.75, as it contains a relevant fix (see "JOO-150 comment":https://jangaroo.myjetbrains.com/youtrack/issue/JOO-150#focus=Comments-68-212.0-0).
+
 "Fixed issues":http://jangaroo.myjetbrains.com/youtrack/issues/JOO?q=Fix+versions%3A+4.0.74
 
 h3. Version 4.0.73
